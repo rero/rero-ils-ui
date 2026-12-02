@@ -60,7 +60,18 @@ describe('Entity', () => {
       sort: 'bestmatch',
       simple: '0',
     };
-    const link = '/records/documents?q=entity.pid:100&page=1&size=10&sort=bestmatch&simple=0';
+    const link = '/records/documents?q=entity.pid%3A100&page=1&size=10&sort=bestmatch&simple=0';
     expect(Entity.generateHrefLink(routerLink, queryParams)).toEqual(link);
+  });
+
+  it('should encode the query params of an external link', () => {
+    const link = Entity.generateHrefLink(['/', 'global', 'search', 'documents'], {
+      q: 'subjects.entity.authorized_access_point_fr:"Orcs & Gobelins"',
+      simple: '0',
+    });
+    expect(link.split('?')[0]).toEqual('/global/search/documents');
+    const params = new URLSearchParams(link.split('?')[1]);
+    expect(params.get('q')).toEqual('subjects.entity.authorized_access_point_fr:"Orcs & Gobelins"');
+    expect(params.get('simple')).toEqual('0');
   });
 });
