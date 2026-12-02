@@ -9,7 +9,7 @@ import { MessageService, PrimeTemplate } from '@openng/optimus-ui/api';
 import { AutoComplete } from '@openng/optimus-ui/autocomplete';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tooltip } from '@openng/optimus-ui/tooltip';
-import { CONFIG } from '@rero/ng-core';
+import { buildSearchUrl, CONFIG, toLucenePhrase } from '@rero/ng-core';
 import { AppStore } from '@rero/shared';
 
 @Component({
@@ -44,7 +44,10 @@ export class FilesCollectionsComponent {
 
   getCollectionLink(name: string): string {
     const viewcode = this.appStore.organisation().code;
-    return `/${viewcode}/search/documents?q=files.collections.raw:(${name})&simple=0`;
+    return buildSearchUrl(`/${viewcode}/search/documents`, {
+      q: `files.collections.raw:${toLucenePhrase(name)}`,
+      simple: 0,
+    });
   }
 
   save(): void {

@@ -19,9 +19,10 @@ import { InputGroupAddon } from '@openng/optimus-ui/inputgroupaddon';
 import { InputText } from '@openng/optimus-ui/inputtext';
 import { Paginator } from '@openng/optimus-ui/paginator';
 import { Tag } from '@openng/optimus-ui/tag';
-import { ApiService } from '@rero/ng-core';
+import { ApiService, toLucenePhrase } from '@rero/ng-core';
 import { catchError, forkJoin, map, Observable, of, switchMap, tap } from 'rxjs';
 
+import { Entity } from '../../../classes/entity';
 import type { EsResult } from '../../../model/es-result-model';
 import { FaIconClassPipe } from '../../../pipe/fa-icon-class.pipe';
 
@@ -143,18 +144,11 @@ export class FilesComponent {
   // PUBLIC FUNCTIONS =========================================================
 
   getQueryParams(collection: string): { q: string; simple: string } {
-    const escapedCollection = collection.replace(/[+\-&|!(){}[\]^"~*?:\\/]/g, '\\$&');
-    return { q: `files.collections.raw:(${escapedCollection})`, simple: '0' };
+    return { q: `files.collections.raw:${toLucenePhrase(collection)}`, simple: '0' };
   }
 
   getHref(collection: string): string {
-    const params = this.getQueryParams(collection);
-    const queryString = new URLSearchParams(params).toString();
-    const routerPath = [...this.routerPath()];
-    if (routerPath[0] === '/') {
-      routerPath[0] = '';
-    }
-    return `${routerPath.join('/')}?${queryString}`;
+    return Entity.generateHrefLink(this.routerPath(), this.getQueryParams(collection));
   }
 
   getResultsText(): Observable<string> {
