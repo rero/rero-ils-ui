@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-FileCopyrightText: UCLouvain
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import { buildSearchUrl, type UrlParams } from '@rero/ng-core';
 
 export enum EntityField$ref {
   CONTRIBUTION = 'contribution',
@@ -95,18 +96,11 @@ export class Entity {
    * @param queryParams - Object of parameters
    * @return the link string
    */
-  static generateHrefLink(routerLink: string[], queryParams: object): string {
+  static generateHrefLink(routerLink: string[], queryParams: UrlParams): string {
     let link = routerLink.join('/');
-    const params = [];
     if (link.startsWith('//')) {
       link = link.substring(1);
     }
-    const keyQueryParams = Object.keys(queryParams);
-    if (keyQueryParams.length > 0) {
-      link += '?';
-      keyQueryParams.forEach((param: string) => params.push(`${param}=${queryParams[param]}`));
-      link += params.join('&');
-    }
-    return link;
+    return buildSearchUrl(link, queryParams);
   }
 }
