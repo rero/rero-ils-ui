@@ -5,11 +5,18 @@ import { Component, computed, DOCUMENT, inject, input, OnDestroy, OnInit, signal
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router, UrlSegment } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { SearchAutocompleteComponent, UpperCaseFirstPipe, type AutoCompleteRecordType } from '@rero/ng-core';
+import {
+  buildSearchUrl,
+  SearchAutocompleteComponent,
+  UpperCaseFirstPipe,
+  type AutoCompleteData,
+  type AutoCompleteRecordType,
+} from '@rero/ng-core';
 import { filter, Subscription } from 'rxjs';
 
 import { AppStore } from '../../store/app.store';
 import { RemoteSearchConfig } from './remote-search-config.service';
+import { toSearchQuery } from './remote-search.utils';
 
 @Component({
   selector: 'shared-remote-search',
@@ -70,7 +77,7 @@ export class RemoteSearchComponent implements OnInit, OnDestroy {
     this.subscription.add(
       this.route.queryParamMap.subscribe((params: any) => this.value.set(params.get('q') ?? undefined)),
     );
-    this.recordTypes = this.remoteSearchBarConfig.getConfig(this.admin, this.viewcode(), +this.maxlengthsuggestion());
+    this.recordTypes = this.remoteSearchBarConfig.getConfig(this.viewcode(), +this.maxlengthsuggestion());
     this.hideSearchElement.set(this.hideSearchInput());
     this.subscription.add(
       this.router.events
@@ -83,10 +90,8 @@ export class RemoteSearchComponent implements OnInit, OnDestroy {
     this.subscription.unsubscribe();
   }
 
-  onSearch(query: any): void {
-    if (!(typeof query === 'string')) {
-      query = query.originalLabel;
-    }
+  onSearch(query: string | AutoCompleteData): void {
+    const q = toSearchQuery(query);
     const internalRoutingBaseURL = this.internalRoutingBaseURL();
     if (internalRoutingBaseURL) {
       this.router.navigate([internalRoutingBaseURL], {
@@ -94,12 +99,17 @@ export class RemoteSearchComponent implements OnInit, OnDestroy {
           page: '1',
           size: '10',
           organisation: this.appStore.currentOrganisationPid(),
-          q: query,
+          q,
           simple: 1,
         },
       });
     } else {
-      this.document.location.href = `/${this.viewcode()}/search/documents?q=${query}&page=1&size=10&sort=bestmatch`;
+      this.document.location.href = buildSearchUrl(`/${this.viewcode()}/search/documents`, {
+        q,
+        page: 1,
+        size: 10,
+        sort: 'bestmatch',
+      });
     }
   }
 
