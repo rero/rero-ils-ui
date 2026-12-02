@@ -16,15 +16,9 @@ export class RemoteSearchConfig {
   protected translateService: NgCoreTranslateService = inject(NgCoreTranslateService);
   protected appStore = inject(AppStore);
 
-  private isAdmin = false;
-
-  private viewCode: string | undefined;
-
   private maxLengthSuggestion: number;
 
-  getConfig(isAdmin: boolean, viewCode?: string, maxLengthSuggestion?: number): AutoCompleteRecordType[] {
-    this.isAdmin = isAdmin;
-    this.viewCode = viewCode;
+  getConfig(viewCode?: string, maxLengthSuggestion?: number): AutoCompleteRecordType[] {
     this.maxLengthSuggestion = maxLengthSuggestion || 100;
 
     return [
@@ -59,23 +53,14 @@ export class RemoteSearchConfig {
       values.push({
         label: this.highlightSearch(text, query),
         value: text,
-        originalLabel: text,
+        // The full title, searched as a phrase when the suggestion is selected
+        originalLabel: title,
         index: 'documents',
-        link: this.generateDocumentLink(title),
         iconClass: 'fa-solid fa-book',
       });
     });
 
     return values;
-  }
-
-  private generateDocumentLink(title: string): string {
-    const query = `${title}&page=1&size=10&sort=bestmatch`;
-    if (this.isAdmin) {
-      return `/records/documents?q=${query}&simple=1`;
-    } else {
-      return `/${this.viewCode}/search/documents?q=${query}`;
-    }
   }
 
   private processEntities(entities: any, query: any): any[] {
@@ -87,7 +72,6 @@ export class RemoteSearchConfig {
         value: text,
         originalLabel: text,
         index: 'entities',
-        link: this.generateEntityLink(hit.metadata),
         iconClass: `fa ${Entity.getIcon(hit.metadata.type)}`,
       });
     });
@@ -120,15 +104,6 @@ export class RemoteSearchConfig {
       const key = `authorized_access_point_${this.translateService.getCurrentLang()}`;
       const accessPointKey = Object.keys(metadata).includes(key) ? key : 'authorized_access_point';
       return metadata[accessPointKey];
-    }
-  }
-
-  private generateEntityLink(metadata: any): string {
-    const { pid, resource_type } = metadata;
-    if (this.isAdmin) {
-      return `/records/${resource_type}_entities/detail/${pid}`;
-    } else {
-      return `/${this.viewCode}/entities/${resource_type}/${pid}`;
     }
   }
 }

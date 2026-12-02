@@ -84,7 +84,15 @@ describe('EntityLinkComponent', () => {
     fixture.componentRef.setInput('external', true);
     fixture.componentRef.setInput('routerLinkParams', ['/', 'global', 'search', 'documents']);
     expect(component.externalHrefLink()).toEqual(
-      '/global/search/documents?q=contribution.entity.pids.remote:1&simple=0',
+      '/global/search/documents?q=contribution.entity.pids.remote%3A1&simple=0',
     );
+  });
+
+  it('should quote the access point as a phrase', () => {
+    fixture.componentRef.setInput('entity', { authorized_access_point: 'Orcs & "Gobelins"' });
+    expect(component.queryParams()).toEqual({
+      q: 'contribution.entity.authorized_access_point_fr:"Orcs & \\"Gobelins\\""',
+      simple: '0',
+    });
   });
 });
