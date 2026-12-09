@@ -9,6 +9,10 @@ admin-menu-app {
       padding-inline: 0.5rem;
     }
   }
+  // Tighten the rows of the dropdown menus.
+  .p-menubar-submenu .p-menubar-item-link {
+    padding-block: 0.25rem;
+  }
   p-menubarsub {
     ul.p-submenu-list {
       min-width: 250px;
