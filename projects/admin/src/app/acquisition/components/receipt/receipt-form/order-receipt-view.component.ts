@@ -9,7 +9,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
-import { ApiService, CONFIG, HttpPendingService } from '@rero/ng-core';
+import { ApiService, CONFIG, HttpPendingService, RecordUiService } from '@rero/ng-core';
 import { tap } from 'rxjs/operators';
 
 import { AcqReceiptApiService } from '../../../api/acq-receipt-api.service';
@@ -25,6 +25,7 @@ import { OrderReceiptForm } from './order-receipt-form';
 export class OrderReceiptViewComponent implements OnInit {
   private route: ActivatedRoute = inject(ActivatedRoute);
   private router: Router = inject(Router);
+  private recordUiService: RecordUiService = inject(RecordUiService);
   private orderReceipt: OrderReceipt = inject(OrderReceipt);
   private acqReceiptApiService: AcqReceiptApiService = inject(AcqReceiptApiService);
   private translateService: TranslateService = inject(TranslateService);
@@ -167,10 +168,12 @@ export class OrderReceiptViewComponent implements OnInit {
     }
   }
 
-  /** Redirect to order detail view */
+  /** Redirect to order detail view, without keeping this form in the history */
   redirectToOrder(): void {
-    this.router.navigate(['/acquisition', 'records', 'acq_orders', 'detail', this.orderPid()], {
-      queryParams: { tab: 'reception' },
-    });
+    this.recordUiService.leavePage(
+      this.router.createUrlTree(['/acquisition', 'records', 'acq_orders', 'detail', this.orderPid()], {
+        queryParams: { tab: 'reception' },
+      }),
+    );
   }
 }

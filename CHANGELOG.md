@@ -1,5 +1,26 @@
 # Changelog
 
+## [22.0.0](https://github.com/rero/rero-ils-ui/compare/v21.3.1...v22.0.0) (2026-12-02)
+
+### ⚠ BREAKING CHANGES
+
+* upgrade to Angular 22 and ng-core 22, and replace PrimeNG with Optimus UI 2 ([2641d93](https://github.com/rero/rero-ils-ui/commit/2641d93f5790da0b7f97f544b14d6c704fc6256b))
+* the rero-ils templates that host the public apps (`page.html`, `login_user.html`) must rename the `primeng` cascade layer to `optimus` in their `@layer` declaration, and the `data-primeng-style-id="layer-order"` attribute of the empty `<style>` tag to `data-optimus-style-id="layer-order"`; otherwise the Optimus UI styles override Bootstrap, the application styles and the utilities
+
+### Bug Fixes
+
+* **admin:** send the API requests with fetch ([48f55ac](https://github.com/rero/rero-ils-ui/commit/48f55ac56deecabbd3101609d52c7d7d1ec75012)), closes [rero/rero-ils#4247](https://github.com/rero/rero-ils/issues/4247)
+* **circulation:** accept fees under 0.10 ([56d5756](https://github.com/rero/rero-ils-ui/commit/56d57563e8841cc58b7600d04972de884c7e3d9a))
+* **circulation:** report unknown checkin barcodes ([2ffff5f](https://github.com/rero/rero-ils-ui/commit/2ffff5ff96dcb0b37b7bf2cdaaca88b65318004a))
+* **circulation:** show deleted operator as unknown ([1b89949](https://github.com/rero/rero-ils-ui/commit/1b899492e9a523ac949efd0222f491c57b6e931e))
+* **library:** save the default availability delay ([8289425](https://github.com/rero/rero-ils-ui/commit/82894250ebc784c6a0ba9ceb133b67fce68ebc2d)), closes [rero/rero-ils#4317](https://github.com/rero/rero-ils/issues/4317)
+* **menu:** keep the library switched to on logout ([c8c974f](https://github.com/rero/rero-ils-ui/commit/c8c974fecd20f1b5c299378453cbcd39797390f1))
+* **patron:** edit profile without patron record ([e24ecd5](https://github.com/rero/rero-ils-ui/commit/e24ecd5c5cae68530d77bb48cb5c48d90aea3484)), closes [rero/rero-ils#4310](https://github.com/rero/rero-ils/issues/4310)
+* **patron:** restore saving patron templates ([2b53514](https://github.com/rero/rero-ils-ui/commit/2b5351485da49347c7bd8e3d7d73b676326295fd)), closes [rero/rero-ils#4286](https://github.com/rero/rero-ils/issues/4286)
+* **patron:** show unmanaged affiliation libraries ([a904ac4](https://github.com/rero/rero-ils-ui/commit/a904ac47a855b4c497579f4932866c77f027f528))
+* remove spaces before punctuation ([fcca40e](https://github.com/rero/rero-ils-ui/commit/fcca40ee078277b9caf1e6a54884ec0b2d5c8f23)), references [rero/rero-ils#4244](https://github.com/rero/rero-ils/issues/4244)
+* **search:** keep focus on the page search input ([3e0e090](https://github.com/rero/rero-ils-ui/commit/3e0e090ddc6b050ead6b01d526a1a2b09ddaff3b)), closes [rero/rero-ils#4287](https://github.com/rero/rero-ils/issues/4287)
+
 ## [21.3.1](https://github.com/rero/rero-ils-ui/compare/v21.3.0...v21.3.1) (2026-10-29)
 
 ### Bug Fixes

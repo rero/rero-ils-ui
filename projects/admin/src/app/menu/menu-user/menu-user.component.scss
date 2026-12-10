@@ -1,0 +1,44 @@
+// SPDX-FileCopyrightText: Fondation RERO+
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+// The user menu sits at the right edge of the window: open its submenus
+// towards the left so that they stay inside the viewport.
+
+// Widest a list can grow: a long library name wraps instead of pushing the
+// list past the left edge of the window.
+$max-list-width: calc(100vw - 2rem);
+
+admin-menu-user .p-menubar:not(.p-menubar-mobile) {
+  // The root item is now the containing block of the dropdown: without an
+  // explicit width, the dropdown would shrink to the width of this item.
+  .p-menubar-submenu {
+    width: max-content;
+    max-width: $max-list-width;
+  }
+
+  // First level: align the dropdown on the right edge of its root item.
+  .p-menubar-root-list > .p-menubar-item {
+    position: relative;
+
+    > .p-menubar-submenu {
+      left: auto;
+      right: 0;
+    }
+  }
+
+  // Nested levels: open on the left side of the parent submenu.
+  .p-menubar-submenu > .p-menubar-item-active > .p-menubar-submenu {
+    left: auto;
+    right: 100%;
+  }
+}
+
+// Mobile mode: the menubar is reduced to its toggle button, so the default
+// full width of the list is the width of this button. Align the list on the
+// right edge of the button and size it to its content.
+admin-menu-user .p-menubar-mobile .p-menubar-root-list {
+  left: auto;
+  right: 0;
+  width: max-content;
+  max-width: $max-list-width;
+}

@@ -2,36 +2,36 @@
 // SPDX-FileCopyrightText: UCLouvain
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import { Component, inject, OnInit } from '@angular/core';
-import { ActivatedRoute, Router, UrlSerializer } from '@angular/router';
-import { RecordSearchPageComponent } from '@rero/ng-core';
+import { Component, computed, inject, Signal } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
+import { RecordSearchComponent, RecordSearchPageComponent, RecordSearchStore } from '@rero/ng-core';
 
 import { AppConfigService } from '../app-config.service';
 
 @Component({
   selector: 'public-search-document-record-search',
   templateUrl: './document-record-search.component.html',
-  imports: [RecordSearchPageComponent],
+  imports: [TranslatePipe, RecordSearchComponent],
+  providers: [RecordSearchStore],
 })
-export class DocumentRecordSearchComponent implements OnInit {
-  private appConfigService: AppConfigService = inject(AppConfigService);
-  private urlSerializer: UrlSerializer = inject(UrlSerializer);
-  private route: ActivatedRoute = inject(ActivatedRoute);
-  private router: Router = inject(Router);
+export class DocumentRecordSearchComponent extends RecordSearchPageComponent {
+  private readonly appConfigService = inject(AppConfigService);
+  private readonly viewcode: string = inject(ActivatedRoute).snapshot.paramMap.get('viewcode');
 
-  uriGlobalView: string;
+  /** Show a link to the search in global if the organisation search has no result. */
+  readonly showLink: Signal<boolean> = computed(
+    () =>
+      this.viewcode !== this.appConfigService.globalViewName &&
+      this.store.currentType() === 'documents' &&
+      !!this.store.q() &&
+      this.store.esResult() !== null &&
+      !this.store.isLoading() &&
+      this.store.total() === 0,
+  );
 
-  ngOnInit() {
-    this.uriGlobalView = this._convertUrlForGlobalView();
-  }
-
-  /** Convert url for global view redirect */
-  private _convertUrlForGlobalView() {
-    const { queryParams } = this.route.snapshot;
-    const segments = this.router.parseUrl(this.router.url).root.children.primary.segments.map((it) => it.path);
-    segments[0] = this.appConfigService.globalViewName;
-    const baseUri = '/' + segments.join('/');
-    const tree = this.router.createUrlTree([baseUri], { queryParams });
-    return this.urlSerializer.serialize(tree);
-  }
+  /** The current query in the global view. */
+  readonly globalViewUrl: Signal<string> = computed(
+    () => `/${this.appConfigService.globalViewName}/search/documents?q=${encodeURIComponent(this.store.q())}`,
+  );
 }

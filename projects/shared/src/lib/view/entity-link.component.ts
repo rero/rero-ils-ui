@@ -4,6 +4,7 @@ import { Component, computed, inject, input, Signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Params, RouterLink } from '@angular/router';
 import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
+import { toLucenePhrase } from '@rero/ng-core';
 import { map } from 'rxjs';
 
 import { Entity } from '../classes/entity';
@@ -62,7 +63,7 @@ export class EntityLinkComponent {
     const query =
       'resource_type' in entity
         ? `${this.resourceName()}.entity.pids.${entity.resource_type}:${entity.pids[entity.resource_type]}`
-        : `${this.resourceName()}.entity.authorized_access_point_${this.language()}:"${this.linkName()}"`;
+        : `${this.resourceName()}.entity.authorized_access_point_${this.language()}:${toLucenePhrase(this.linkName())}`;
     return { q: query, simple: '0' };
   });
 

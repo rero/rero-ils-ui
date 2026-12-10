@@ -8,6 +8,7 @@
 
 @use '../menu/menu-dashboard/menu-dashboard.component';
 @use '../menu/menu-app/menu-app.component';
+@use '../menu/menu-user/menu-user.component';
 @use '../record/detail-view/permission-detail-view/permission-detail-view.component';
 @use '../migration/conversion/record/detail-view/migration-data/migration-data.component';
 @use '../acquisition/components/account/account-detail-view/account-detail-view.component';
