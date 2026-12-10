@@ -8,7 +8,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <img
         class="ui:w-full ui:h-auto ui:border ui:border-surface ui:rounded-border ui:p-2"
         [alt]="'Cover' | translate"
-        [src]="coverUrl()" />
+        [src]="coverUrl()"
+        (error)="coverFailed.set(true)" />
       @for (type of record().metadata.type; track $index) {
         <figcaption class="ui:text-center ui:font-bold ui:text-sm ui:text-muted-color">
           {{ type.subtype ? (type.subtype | translate) : (type.main_type | translate) }}

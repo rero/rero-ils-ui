@@ -42,6 +42,7 @@ import { InputNoLabelWrapperComponent } from './acquisition/formly/wrapper/input
 import { routes } from './app.routes';
 import { userCurrentLibraryInterceptor } from './interceptor/user-current-library.interceptor';
 import { CountryCodeTranslatePipe } from './pipe/country-code-translate.pipe';
+import { registerImageUrlExtension } from './record/editor/extensions/image-url.extension';
 import { EntityAutocompleteComponent } from './record/editor/formly/primeng/entity-autocomplete/entity-autocomplete.component';
 import { remoteAutocompleteToken } from './record/editor/formly/primeng/remote-autocomplete/remote-autocomplete-factory.service';
 import { RemoteAutocompleteService as UiRemoteAutocompleteService } from './record/editor/formly/primeng/remote-autocomplete/remote-autocomplete.service';
@@ -97,6 +98,12 @@ export const appConfig: ApplicationConfig = {
       provide: FORMLY_CONFIG,
       multi: true,
       useFactory: registerFormlyExtension,
+      deps: [TranslateService],
+    },
+    {
+      provide: FORMLY_CONFIG,
+      multi: true,
+      useFactory: registerImageUrlExtension,
       deps: [TranslateService],
     },
     provideOptimus(optimusUIConfig),
