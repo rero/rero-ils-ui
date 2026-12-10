@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: UCLouvain
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { NgClass } from '@angular/common';
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, linkedSignal } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
@@ -22,6 +22,9 @@ export class ThumbnailComponent {
   /** Style for image container */
   readonly styleClass = input('ui:w-24');
 
+  /** Set when the cover image cannot be loaded; reset when the record changes */
+  readonly coverFailed = linkedSignal({ source: this.record, computation: () => false });
+
   readonly coverUrl = computed(() => {
     const record = this.record();
     if (!record?.metadata) return undefined;
@@ -29,6 +32,9 @@ export class ThumbnailComponent {
       (e: { content?: string; type: string; url: string }) =>
         e.content === 'coverImage' && e.type === 'relatedResource',
     );
-    return cover?.url ?? `/static/images/icon_${record.metadata.type[0].main_type}.svg`;
+    if (cover?.url && !this.coverFailed()) {
+      return cover.url;
+    }
+    return `/static/images/icon_${record.metadata.type[0].main_type}.svg`;
   });
 }
