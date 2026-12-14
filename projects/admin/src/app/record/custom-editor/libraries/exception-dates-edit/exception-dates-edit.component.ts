@@ -18,6 +18,7 @@ import { LibraryExceptionFormService } from '../library-exception-form.service';
 @Component({
   selector: 'admin-libraries-exception-dates-edit',
   templateUrl: './exception-dates-edit.component.html',
+  providers: [LibraryExceptionFormService],
   imports: [
     FormsModule,
     ReactiveFormsModule,
