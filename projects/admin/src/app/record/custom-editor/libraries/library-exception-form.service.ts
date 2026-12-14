@@ -1,14 +1,12 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { UntypedFormArray, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { ExceptionDates } from '@app/admin/classes/library';
 import { TimeValidator } from '@rero/ng-core';
 import { DateTime } from 'luxon';
 
-@Injectable({
-  providedIn: 'root',
-})
+@Service({ autoProvided: false })
 export class LibraryExceptionFormService {
   private fb: UntypedFormBuilder = inject(UntypedFormBuilder);
 
