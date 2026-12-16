@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
 import { AcqOrderStatus } from '@app/admin/acquisition/classes/order';
 import { RecordPermissions } from '@app/admin/classes/permissions';
 import { RecordPermissionService } from '@app/admin/service/record-permission.service';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
 import { ActionButtonComponent, AppStore, OpenCloseButtonComponent } from '@rero/shared';
@@ -35,7 +35,7 @@ import { ReceiptLineComponent } from '../receipt-line/receipt-line.component';
     NotesComponent,
     CurrencyPipe,
     I18nPluralPipe,
-    TranslatePipe,
+    TranslocoPipe,
     NoteBadgeColorPipe,
     ReceptionDatesPipe,
   ],

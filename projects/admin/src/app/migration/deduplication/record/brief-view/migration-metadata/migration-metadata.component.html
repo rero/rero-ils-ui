@@ -9,16 +9,16 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   [tableStyle]="{ 'min-width': '50rem', width: '100%', 'ui:font-size': '0.8em' }">
   <ng-template #header>
     <tr>
-      <th style="width: 10%">{{ 'Field' | translate }}</th>
-      <th style="width: 40%">{{ 'Record to Import' | translate }}</th>
-      <th style="width: 40%">{{ 'Candidate' | translate }}</th>
-      <th class="ui:text-right" style="width: 10%">{{ 'Score | Weight' | translate }}</th>
+      <th style="width: 10%">{{ 'Field' | transloco }}</th>
+      <th style="width: 40%">{{ 'Record to Import' | transloco }}</th>
+      <th style="width: 40%">{{ 'Candidate' | transloco }}</th>
+      <th class="ui:text-right" style="width: 10%">{{ 'Score | Weight' | transloco }}</th>
     </tr>
   </ng-template>
   <ng-template #body let-d>
     <tr>
       <td class="ui:align-top">
-        <strong>{{ d.label | translate }}</strong>
+        <strong>{{ d.label | transloco }}</strong>
       </td>
       @if (d.link) {
         <td class="ui:align-top">

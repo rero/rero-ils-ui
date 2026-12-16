@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, effect, inject, input, signal } from '@angular/core';
 import { IPatronPermission, PermissionApiService } from '@app/admin/api/permission-api.service';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { InputText } from '@openng/optimus-ui/inputtext';
 
@@ -12,7 +12,7 @@ import { PatronPermissionComponent } from './patron-permission/patron-permission
 @Component({
   selector: 'admin-patron-permissions',
   templateUrl: './patron-permissions.component.html',
-  imports: [Bind, InputText, PatronPermissionComponent, TranslatePipe],
+  imports: [Bind, InputText, PatronPermissionComponent, TranslocoPipe],
 })
 export class PatronPermissionsComponent {
   private permissionApiService = inject(PermissionApiService);

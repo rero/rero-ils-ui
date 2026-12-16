@@ -1,8 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { ActivatedRouteSnapshot, ResolveFn, Routes } from '@angular/router';
-import { _ } from '@ngx-translate/core';
-import { RecordSearchPageComponent, RecordType } from '@rero/ng-core';
+import { _, RecordSearchPageComponent, RecordType } from '@rero/ng-core';
 
 import { CollectionBriefComponent } from '../collection-brief/collection-brief.component';
 import { collectionAccessGuard } from '../guard/collection-access.guard';

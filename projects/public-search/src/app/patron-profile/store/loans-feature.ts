@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { computed, inject, type Signal } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { patchState, signalStoreFeature, type, withComputed, withHooks, withMethods, withState } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { _, TranslateService } from '@ngx-translate/core';
 import { MessageService } from '@openng/optimus-ui/api';
-import { CONFIG } from '@rero/ng-core';
+import { _, CONFIG } from '@rero/ng-core';
 import {
   catchError,
   concatMap,
@@ -56,7 +56,7 @@ export function withLoansFeature<_>() {
       (
         store,
         loanApiService = inject(LoanApiService),
-        translateService = inject(TranslateService),
+        transloco = inject(TranslocoService),
         messageService = inject(MessageService),
       ) => {
         /** Refresh the renewal permission of one loan after a renewal. */
@@ -124,15 +124,15 @@ export function withLoansFeature<_>() {
           if (success) {
             messageService.add({
               severity: 'success',
-              summary: translateService.instant(_('Success')),
-              detail: translateService.instant(_('The item has been renewed.')),
+              summary: transloco.translate(_('Success')),
+              detail: transloco.translate(_('The item has been renewed.')),
               life: CONFIG.MESSAGE_LIFE,
             });
           } else {
             messageService.add({
               severity: 'error',
-              summary: translateService.instant(_('Error')),
-              detail: translateService.instant(_('Error during the renewal of the item.')),
+              summary: transloco.translate(_('Error')),
+              detail: transloco.translate(_('Error during the renewal of the item.')),
               closable: true,
             });
           }
@@ -141,16 +141,15 @@ export function withLoansFeature<_>() {
         /**
          * Sentences reporting a bulk renewal outcome.
          * One key per grammatical number, as everywhere else in the catalogue:
-         * ngx-translate has no plural support, only interpolation.
+         * Transloco has no plural support without its messageformat plugin, only interpolation.
          */
         const renewedSentence = (count: number) =>
-          translateService.instant(
-            count === 1 ? _('{{ count }} item was renewed.') : _('{{ count }} items were renewed.'),
-            { count },
-          );
+          transloco.translate(count === 1 ? _('{{ count }} item was renewed.') : _('{{ count }} items were renewed.'), {
+            count,
+          });
 
         const notRenewedSentence = (count: number) =>
-          translateService.instant(
+          transloco.translate(
             count === 1 ? _('{{ count }} item could not be renewed.') : _('{{ count }} items could not be renewed.'),
             { count },
           );
@@ -271,7 +270,7 @@ export function withLoansFeature<_>() {
                     const success = failedCount === 0;
                     messageService.add({
                       severity: success ? 'success' : 'warn',
-                      summary: translateService.instant(success ? _('Success') : _('Warning')),
+                      summary: transloco.translate(success ? _('Success') : _('Warning')),
                       detail: success
                         ? renewedSentence(renewedCount)
                         : `${renewedSentence(renewedCount)} ${notRenewedSentence(failedCount)}`,
@@ -282,8 +281,8 @@ export function withLoansFeature<_>() {
                   catchError(() => {
                     messageService.add({
                       severity: 'error',
-                      summary: translateService.instant(_('Error')),
-                      detail: translateService.instant(_('Error during the renewal of the items.')),
+                      summary: transloco.translate(_('Error')),
+                      detail: transloco.translate(_('Error during the renewal of the items.')),
                       closable: true,
                     });
                     return of([]);

@@ -3,7 +3,8 @@
 
 import { HttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { testRecordPermission, testRolesPermissions } from '@rero/shared';
 import { of } from 'rxjs';
 
@@ -12,23 +13,23 @@ import { RecordPermissionService } from './record-permission.service';
 
 describe('RecordPermissionService', () => {
   let service: RecordPermissionService;
-  let translateService: TranslateService;
+  let transloco: TranslocoService;
 
   const httpClientSpy = { get: vi.fn() };
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         RecordPermissionService,
-        TranslateService,
+        TranslocoService,
         { provide: HttpClient, useValue: httpClientSpy },
       ],
     });
 
     service = TestBed.inject(RecordPermissionService);
-    translateService = TestBed.inject(TranslateService);
-    translateService.use('en');
+    transloco = TestBed.inject(TranslocoService);
+    transloco.setActiveLang('en');
   });
 
   it('should be created', () => {

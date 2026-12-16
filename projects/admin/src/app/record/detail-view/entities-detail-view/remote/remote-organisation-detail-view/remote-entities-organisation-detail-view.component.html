@@ -6,40 +6,40 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <dl class="metadata">
   <!-- AUTHORIZED ACCESS POINT -->
   @if (record().authorized_access_point) {
-    <dt>{{ 'Authorized access point' | translate }}</dt>
+    <dt>{{ 'Authorized access point' | transloco }}</dt>
     <dd>{{ record().authorized_access_point }}</dd>
   }
 
   <!-- DATE OF ESTABLISHMENT -->
   @if (record().date_of_establishment) {
-    <dt>{{ 'Date of establishment' | translate }}</dt>
+    <dt>{{ 'Date of establishment' | transloco }}</dt>
     <dd>{{ record().date_of_establishment }}</dd>
   }
   <!-- DATE OF TERMINATION -->
   @if (record().date_of_termination) {
-    <dt>{{ 'Date of termination' | translate }}</dt>
+    <dt>{{ 'Date of termination' | transloco }}</dt>
     <dd>{{ record().date_of_termination }}</dd>
   }
   <!-- LANGUAGE -->
   @if (record().language) {
-    <dt>{{ 'Language' | translate }}</dt>
+    <dt>{{ 'Language' | transloco }}</dt>
     <dd>
       <ul class="ui:list-none">
         @for (language of record().language; track $index) {
-          <li>{{ 'lang_' + language | translate }}</li>
+          <li>{{ 'lang_' + language | transloco }}</li>
         }
       </ul>
     </dd>
   }
   <!-- COUNTRY ASSOCIATED -->
   @if (record().country_associated) {
-    <dt>{{ 'Country associated' | translate }}</dt>
-    <dd>{{ 'country_' + record().country_associated | translate }}</dd>
+    <dt>{{ 'Country associated' | transloco }}</dt>
+    <dd>{{ 'country_' + record().country_associated | transloco }}</dd>
   }
 
   <!-- VARIANT NAME -->
   @if (record().variant_access_point) {
-    <dt>{{ 'Variant name' | translate }}</dt>
+    <dt>{{ 'Variant name' | transloco }}</dt>
     <dd>
       <ul class="ui:list-none">
         @for (variant_name of record().variant_access_point; track $index) {

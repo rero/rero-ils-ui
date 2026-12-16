@@ -3,9 +3,10 @@
 
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { _, TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
+import { _ } from '@rero/ng-core';
 import { map } from 'rxjs/operators';
 
 @Component({
@@ -28,13 +29,13 @@ import { map } from 'rxjs/operators';
             </ul>
           </div>
           <div class="ui:mt-4">
-            <p-button outlined [label]="'Back to dashboard' | translate" [routerLink]="['/']" />
+            <p-button outlined [label]="'Back to dashboard' | transloco" [routerLink]="['/']" />
           </div>
         </div>
       </div>
     </section>
   `,
-  imports: [Bind, Button, RouterLink, TranslatePipe],
+  imports: [Bind, Button, RouterLink, TranslocoPipe],
 })
 export class ErrorPageComponent implements OnInit {
   private route: ActivatedRoute = inject(ActivatedRoute);

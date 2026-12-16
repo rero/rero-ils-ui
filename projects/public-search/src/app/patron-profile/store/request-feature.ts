@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { computed, inject, type Signal } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { patchState, signalStoreFeature, type, withHooks, withMethods, withState } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { _, TranslateService } from '@ngx-translate/core';
 import { MessageService } from '@openng/optimus-ui/api';
 import { PaginatorState } from '@openng/optimus-ui/paginator';
-import { CONFIG } from '@rero/ng-core';
+import { _, CONFIG } from '@rero/ng-core';
 import { nextPager, Pager } from '@rero/shared';
 import { catchError, exhaustMap, finalize, of, pipe, switchMap, tap } from 'rxjs';
 
@@ -35,19 +35,19 @@ const initialRequestPager: Pager = {
   rowsPerPageOptions: [10, 20, 50],
 };
 
-const notifyCancellation = (success: boolean, translateService: TranslateService, messageService: MessageService) => {
+const notifyCancellation = (success: boolean, transloco: TranslocoService, messageService: MessageService) => {
   if (success) {
     messageService.add({
       severity: 'success',
-      summary: translateService.instant(_('Success')),
-      detail: translateService.instant(_('The request has been cancelled.')),
+      summary: transloco.translate(_('Success')),
+      detail: transloco.translate(_('The request has been cancelled.')),
       life: CONFIG.MESSAGE_LIFE,
     });
   } else {
     messageService.add({
       severity: 'error',
-      summary: translateService.instant(_('Error')),
-      detail: translateService.instant(_('Error during the cancellation of the request.')),
+      summary: transloco.translate(_('Error')),
+      detail: transloco.translate(_('Error during the cancellation of the request.')),
       closable: true,
     });
   }
@@ -74,7 +74,7 @@ export function withRequestsFeature<_>() {
       (
         store,
         loanApiService = inject(LoanApiService),
-        translateService = inject(TranslateService),
+        transloco = inject(TranslocoService),
         messageService = inject(MessageService),
       ) => ({
         /** Clear requests and restore the first page for another patron. */
@@ -124,7 +124,7 @@ export function withRequestsFeature<_>() {
               const patronPid = store.patronPid();
               const request = store.requests().find((request) => request.metadata?.pid === requestPid);
               if (!patronPid || !request) {
-                notifyCancellation(false, translateService, messageService);
+                notifyCancellation(false, transloco, messageService);
                 return of(undefined);
               }
 
@@ -145,10 +145,10 @@ export function withRequestsFeature<_>() {
                         requestsTotal: Math.max(0, store.requestsTotal() - 1),
                       });
                     }
-                    notifyCancellation(success, translateService, messageService);
+                    notifyCancellation(success, transloco, messageService);
                   }),
                   catchError(() => {
-                    notifyCancellation(false, translateService, messageService);
+                    notifyCancellation(false, transloco, messageService);
                     return of(undefined);
                   }),
                   finalize(() => patchState(store, { cancellingRequestPid: null })),

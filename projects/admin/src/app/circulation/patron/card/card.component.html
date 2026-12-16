@@ -25,7 +25,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                   <div id="patron-birth-date">
                     @if (patron().birth_date) {
                       {{ patron().birth_date | dateTranslate: 'mediumDate' }}
-                      ({{ patronAge() }} {{ 'years old' | translate }})
+                      ({{ patronAge() }} {{ 'years old' | transloco }})
                       @if (isBirthday()) {
                         &nbsp;
                         <i class="fa-solid fa-cake-candles text-warning ui:animate-pulse"></i>
@@ -59,7 +59,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               <ul class="ui:list-none">
                 @for (note of patron().notes; track $index) {
                   <li class="ui:my-1">
-                    <span class="ui:font-bold ui:text-xl">{{ note.type | translate | ucfirst }}</span>
+                    <span class="ui:font-bold ui:text-xl">{{ note.type | transloco | ucfirst }}</span>
                     <p [innerHTML]="note.content | nl2br"></p>
                   </li>
                 }

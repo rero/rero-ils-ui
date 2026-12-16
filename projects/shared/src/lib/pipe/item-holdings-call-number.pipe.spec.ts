@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
-import { RecordService } from '@rero/ng-core';
+import { provideCoreTranslateTesting, RecordService } from '@rero/ng-core';
 import { firstValueFrom, of } from 'rxjs';
 import { skip } from 'rxjs/operators';
 
@@ -18,7 +17,7 @@ describe('ItemHoldingsCallNumberPipe', () => {
     recordServiceSpy.getRecord.mockReset();
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         ItemHoldingsCallNumberPipe,
         { provide: RecordService, useValue: recordServiceSpy },
       ],

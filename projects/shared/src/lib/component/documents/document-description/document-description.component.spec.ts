@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { DocumentDescriptionComponent } from './document-description.component';
 import { ContentMediaCarrier } from './model/document-description-model';
@@ -25,7 +26,7 @@ describe('DocumentDescriptionComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [DocumentDescriptionComponent],
-      providers: [provideTranslateService({})],
+      providers: [provideCoreTranslateTesting({ en: {}, fr: { 'rdacarrier:1049': 'volume', 'rdaco:1020': 'texte' } })],
     }).compileComponents();
   });
 
@@ -486,9 +487,8 @@ describe('DocumentDescriptionComponent', () => {
     });
 
     it('should render the translated types', () => {
-      const translateService = TestBed.inject(TranslateService);
-      translateService.setTranslation('fr', { 'rdacarrier:1049': 'volume', 'rdaco:1020': 'texte' });
-      translateService.use('fr');
+      const transloco = TestBed.inject(TranslocoService);
+      transloco.setActiveLang('fr');
       withMetadata({ contentMediaCarrier: [{ carrierType: 'rdacarrier:1049', contentType: ['rdaco:1020'] }] });
       fixture.detectChanges();
       expect(fixture.nativeElement.textContent).toContain('volume (texte)');

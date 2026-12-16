@@ -7,49 +7,49 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <dl class="metadata">
       <!-- CONTACT_PERSON -->
       @if (addressType().contact_person) {
-        <dt>{{ 'Contact person' | translate }}</dt>
+        <dt>{{ 'Contact person' | transloco }}</dt>
         <dd>
           {{ addressType().contact_person }}
         </dd>
       }
       <!-- STREET -->
       @if (addressType().street) {
-        <dt>{{ 'Street' | translate }}</dt>
+        <dt>{{ 'Street' | transloco }}</dt>
         <dd>
           {{ addressType().street }}
         </dd>
       }
       <!-- POSTAL_CODE -->
       @if (addressType().postal_code) {
-        <dt>{{ 'Postal code' | translate }}</dt>
+        <dt>{{ 'Postal code' | transloco }}</dt>
         <dd>
           {{ addressType().postal_code }}
         </dd>
       }
       <!-- CITY -->
       @if (addressType().city) {
-        <dt>{{ 'City' | translate }}</dt>
+        <dt>{{ 'City' | transloco }}</dt>
         <dd>
           {{ addressType().city }}
         </dd>
       }
       <!-- COUNTRY -->
       @if (addressType().country) {
-        <dt>{{ 'Country' | translate }}</dt>
+        <dt>{{ 'Country' | transloco }}</dt>
         <dd>
           {{ addressType().country }}
         </dd>
       }
       <!-- PHONE -->
       @if (addressType().phone) {
-        <dt>{{ 'Phone' | translate }}</dt>
+        <dt>{{ 'Phone' | transloco }}</dt>
         <dd>
           {{ addressType().phone }}
         </dd>
       }
       <!-- EMAIL -->
       @if (addressType().email) {
-        <dt>{{ 'Email' | translate }}</dt>
+        <dt>{{ 'Email' | transloco }}</dt>
         <dd>
           {{ addressType().email }}
         </dd>

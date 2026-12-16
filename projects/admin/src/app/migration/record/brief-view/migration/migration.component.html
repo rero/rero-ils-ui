@@ -21,13 +21,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         [queryParams]="{ migration: record().id }"
         outlined
         size="small"
-        [label]="'Data conversion' | translate" />
+        [label]="'Data conversion' | transloco" />
       <p-button
         [routerLink]="['..', 'deduplication', 'migration_data']"
         [queryParams]="{ migration: record().id }"
         outlined
         size="small"
-        [label]="'Deduplication' | translate" />
+        [label]="'Deduplication' | transloco" />
     </div>
   </div>
 }

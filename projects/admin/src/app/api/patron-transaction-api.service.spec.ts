@@ -3,8 +3,7 @@
 
 import { HttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
-import { ApiService, RecordService } from '@rero/ng-core';
+import { ApiService, provideCoreTranslateTesting, RecordService } from '@rero/ng-core';
 import { of } from 'rxjs';
 
 import { FeeFormModel } from '../circulation/patron/patron-transactions/patron-fee/patron-fee.component';
@@ -66,7 +65,7 @@ describe('PatronTransactionApiService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         PatronTransactionApiService,
         { provide: HttpClient, useValue: httpClientSpy },
         { provide: RecordService, useValue: recordServiceSpy },

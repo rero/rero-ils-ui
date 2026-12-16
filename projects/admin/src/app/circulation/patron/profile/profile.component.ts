@@ -4,7 +4,7 @@ import { AsyncPipe, NgClass, NgPlural, NgPluralCase } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DialogService } from '@openng/optimus-ui/dynamicdialog';
@@ -30,13 +30,13 @@ import { ChangePasswordFormComponent } from '../change-password-form/change-pass
     DateTranslatePipe,
     GetRecordPipe,
     JoinPipe,
-    TranslatePipe,
+    TranslocoPipe,
   ],
 })
 export class ProfileComponent {
   private dialogService: DialogService = inject(DialogService);
   private recordPermission: RecordPermissionService = inject(RecordPermissionService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private store = inject(CirculationStore);
 
   readonly patron = this.store.patron;
@@ -59,7 +59,7 @@ export class ProfileComponent {
 
   updatePatronPassword(patron: any) {
     this.dialogService.open(ChangePasswordFormComponent, {
-      header: this.translateService.instant('Update Patron Password'),
+      header: this.transloco.translate('Update Patron Password'),
       modal: true,
       focusOnShow: false,
       width: '30vw',

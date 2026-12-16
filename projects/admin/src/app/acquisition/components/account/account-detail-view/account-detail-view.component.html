@@ -7,7 +7,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- ROLLOVER INFO -->
   @if (!account.is_active) {
     <p-message severity="warn" showTransitionOptions="0ms">
-      {{ 'Fiscal year closed' | translate }}
+      {{ 'Fiscal year closed' | transloco }}
     </p-message>
   }
   <h1>{{ account.name }}</h1>
@@ -15,17 +15,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <div class="ui:flex ui:flex-col ui:gap-y-4 ui:mt-5">
     <p-panel class="ui:pb-3">
       <ng-template #header>
-        <span class="ui:text-xl">{{ 'Details' | translate }}</span>
+        <span class="ui:text-xl">{{ 'Details' | transloco }}</span>
       </ng-template>
       <dl class="metadata ui:mx-4">
-        <dt>{{ 'Account number' | translate }}</dt>
+        <dt>{{ 'Account number' | transloco }}</dt>
         <dd>{{ account.number }}</dd>
-        <dt>{{ 'Budget' | translate }}</dt>
+        <dt>{{ 'Budget' | transloco }}</dt>
         <dd>{{ account.budget.pid | getRecord: 'budgets' : 'field' : 'name' | async }}</dd>
-        <dt>{{ 'Library' | translate }}</dt>
+        <dt>{{ 'Library' | transloco }}</dt>
         <dd>{{ account.library.pid | getRecord: 'libraries' : 'field' : 'name' | async }}</dd>
         @if (account.parent) {
-          <dt>{{ 'Parent account' | translate }}</dt>
+          <dt>{{ 'Parent account' | transloco }}</dt>
           <dd>
             <a [routerLink]="['/acquisition', 'records', 'acq_accounts', 'detail', account.parent.pid]">
               {{ account.parent.pid | getRecord: 'acq_accounts' : 'field' : 'name' | async }}
@@ -38,33 +38,33 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <!-- Account accounting information's -->
     <p-panel class="ui:pb-3">
       <ng-template #header>
-        <span class="ui:text-xl">{{ 'Accounting informations' | translate }}</span>
+        <span class="ui:text-xl">{{ 'Accounting informations' | transloco }}</span>
       </ng-template>
       <div class="ui:mx-3">
         <table class="ui:w-full ui:border-spacing-0">
           <tbody>
             <tr class="ui:p-2">
-              <td colspan="2" class="ui:font-bold">{{ 'Allocated amount' | translate }}</td>
+              <td colspan="2" class="ui:font-bold">{{ 'Allocated amount' | transloco }}</td>
               <td colspan="2" class="text-success ui:text-right">
                 {{ account.allocated_amount | currency: organisation.default_currency }}
               </td>
             </tr>
             <tr>
-              <td colspan="2" class="ui:font-bold">{{ 'Distribution' | translate }}</td>
+              <td colspan="2" class="ui:font-bold">{{ 'Distribution' | transloco }}</td>
               <td colspan="2" class="ui:text-right" [ngClass]="{ 'text-error': account.distribution > 0 }">
                 {{ account.distribution | negativeAmount | currency: organisation.default_currency }}
               </td>
             </tr>
             <tr>
-              <td class="ui:font-bold">{{ 'Current encumbrance' | translate }}</td>
-              <td class="ui:font-bold">{{ 'Self' | translate }}</td>
+              <td class="ui:font-bold">{{ 'Current encumbrance' | transloco }}</td>
+              <td class="ui:font-bold">{{ 'Self' | transloco }}</td>
               <td colspan="2" class="ui:text-right" [ngClass]="{ 'text-error': account.encumbrance_amount.self > 0 }">
                 {{ account.encumbrance_amount.self | negativeAmount | currency: organisation.default_currency }}
               </td>
             </tr>
             <tr>
               <td></td>
-              <td class="ui:font-bold">{{ 'Children' | translate }}</td>
+              <td class="ui:font-bold">{{ 'Children' | transloco }}</td>
               <td
                 colspan="2"
                 class="ui:text-right"
@@ -73,15 +73,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               </td>
             </tr>
             <tr>
-              <td class="ui:font-bold">{{ 'Current expenditure' | translate }}</td>
-              <td class="ui:font-bold">{{ 'Self' | translate }}</td>
+              <td class="ui:font-bold">{{ 'Current expenditure' | transloco }}</td>
+              <td class="ui:font-bold">{{ 'Self' | transloco }}</td>
               <td colspan="2" class="ui:text-right" [ngClass]="{ 'text-error': account.expenditure_amount.self > 0 }">
                 {{ account.expenditure_amount.self | negativeAmount | currency: organisation.default_currency }}
               </td>
             </tr>
             <tr>
               <td></td>
-              <td class="ui:font-bold">{{ 'Children' | translate }}</td>
+              <td class="ui:font-bold">{{ 'Children' | transloco }}</td>
               <td
                 colspan="2"
                 class="ui:text-right"
@@ -90,7 +90,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               </td>
             </tr>
             <tr class="ui:bg-surface-100">
-              <td colspan="2" class="ui:font-bold">{{ 'Balance' | translate }}</td>
+              <td colspan="2" class="ui:font-bold">{{ 'Balance' | transloco }}</td>
               <td
                 colspan="2"
                 class="ui:text-right"
@@ -102,14 +102,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               </td>
             </tr>
             <tr>
-              <td colspan="2" class="ui:font-bold">{{ 'Allowed encumbrance exceedance' | translate }}</td>
+              <td colspan="2" class="ui:font-bold">{{ 'Allowed encumbrance exceedance' | transloco }}</td>
               <td class="ui:text-right">{{ account.encumbrance_exceedance.value }}%</td>
               <td class="ui:text-right">
                 {{ account.encumbrance_exceedance.amount | currency: organisation.default_currency }}
               </td>
             </tr>
             <tr>
-              <td colspan="2" class="ui:font-bold">{{ 'Allowed expenditure exceedance' | translate }}</td>
+              <td colspan="2" class="ui:font-bold">{{ 'Allowed expenditure exceedance' | transloco }}</td>
               <td class="ui:text-right">{{ account.expenditure_exceedance.value }}%</td>
               <td class="ui:text-right">
                 {{ account.expenditure_exceedance.amount | currency: organisation.default_currency }}

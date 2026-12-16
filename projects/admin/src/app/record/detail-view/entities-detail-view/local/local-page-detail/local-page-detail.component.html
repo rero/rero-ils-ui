@@ -17,7 +17,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         (onClick)="search(record())"
         outlined
         icon="fa-solid fa-magnifying-glass"
-        [label]="'Search documents' | translate" />
+        [label]="'Search documents' | transloco" />
       @if (appStore.isLogVisible('local_entities') && record()?.metadata.pid) {
         <shared-operation-logs-dialog resourceType="local_entities" [resourcePid]="$any(record()?.metadata.pid)" />
       }

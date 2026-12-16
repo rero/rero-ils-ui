@@ -4,8 +4,7 @@ import { HttpClient, HttpErrorResponse, provideHttpClient } from '@angular/commo
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { NavigationEnd, Router, RouterModule, RouterStateSnapshot } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
-import { RecordService } from '@rero/ng-core';
+import { provideCoreTranslateTesting, RecordService } from '@rero/ng-core';
 import { cloneDeep } from 'lodash-es';
 import { filter, firstValueFrom, of, throwError } from 'rxjs';
 
@@ -48,7 +47,7 @@ describe('canAddOrderLineGuard', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [RouterModule.forRoot(routes)],
-      providers: [provideTranslateService(), provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideCoreTranslateTesting(), provideHttpClient(), provideHttpClientTesting()],
     });
     recordService = TestBed.inject(RecordService);
     router = TestBed.inject(Router);

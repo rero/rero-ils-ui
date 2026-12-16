@@ -9,14 +9,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <a [routerLink]="[detailUrl().link]">
         {{ record().metadata.document.title }}
       </a>
-      <p-tag [severity]="$any(tagSeverity())" [value]="record().metadata.status | translate" />
+      <p-tag [severity]="$any(tagSeverity())" [value]="record().metadata.status | transloco" />
     </div>
   </h5>
   @if (record().metadata.document.authors) {
     <div class="ui:mb-2">{{ record().metadata.document.authors }}</div>
   }
   <dl class="metadata">
-    <dt>{{ 'Requested by' | translate }}</dt>
+    <dt>{{ 'Requested by' | transloco }}</dt>
     <dd>
       @if (requester()?.patron?.barcode?.[0]) {
         <a [routerLink]="['/circulation', 'patron', requester()?.patron?.barcode?.[0]]">
@@ -26,10 +26,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           }
         </a>
       } @else {
-        <span>{{ 'Unknown' | translate }}</span>
+        <span>{{ 'Unknown' | transloco }}</span>
       }
     </dd>
-    <dt>{{ 'Request date' | translate }}</dt>
+    <dt>{{ 'Request date' | transloco }}</dt>
     <dd>{{ record().created | dateTranslate: 'medium' }}</dd>
   </dl>
 }

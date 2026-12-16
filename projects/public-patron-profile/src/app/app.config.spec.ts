@@ -4,7 +4,7 @@
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { LOCALE_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { CoreConfigService } from '@rero/ng-core';
 import { of } from 'rxjs';
 
@@ -15,7 +15,7 @@ import { appConfig } from './app.config';
 describe('appConfig', () => {
   beforeEach(() => {
     // The app initializer sets the language before LOCALE_ID is resolved.
-    vi.spyOn(TranslateService.prototype, 'getCurrentLang').mockReturnValue('fr');
+    vi.spyOn(TranslocoService.prototype, 'getActiveLang').mockReturnValue('fr');
     TestBed.configureTestingModule({
       providers: [
         ...appConfig.providers,

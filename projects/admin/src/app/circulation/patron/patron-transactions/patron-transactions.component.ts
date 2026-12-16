@@ -5,7 +5,7 @@ import { CurrencyPipe } from '@angular/common';
 import { Component, computed, inject, model, ModelSignal, Signal, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
 import { PatronTransaction, PatronTransactionStatus } from '@app/admin/classes/patron-transaction';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from '@openng/optimus-ui/accordion';
 import { MenuItem } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
@@ -39,14 +39,14 @@ import { PatronTransactionComponent } from './patron-transaction/patron-transact
     PatronTransactionComponent,
     OverdueTransactionComponent,
     CurrencyPipe,
-    TranslatePipe,
+    TranslocoPipe,
   ],
 })
 export class PatronTransactionsComponent {
   private dialogService: DialogService = inject(DialogService);
   private patronTransactionService: PatronTransactionService = inject(PatronTransactionService);
   private appStore = inject(AppStore);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   protected store = inject(CirculationStore);
 
   private dynamicDialogRef: DynamicDialogRef | undefined;
@@ -69,7 +69,7 @@ export class PatronTransactionsComponent {
 
   actions = computed<MenuItem[] | undefined>(() => [
     {
-      label: this.translateService.instant('for my library'),
+      label: this.transloco.translate('for my library'),
       command: () => this.payAllTransactionsInMyLibrary(),
       disabled: this.myLibraryEngagedFees().length === 0,
     },
@@ -106,7 +106,7 @@ export class PatronTransactionsComponent {
   payAllTransactions(): void {
     this.dialogService
       .open(PatronTransactionEventFormComponent, {
-        header: this.translateService.instant('Pay'),
+        header: this.transloco.translate('Pay'),
         modal: true,
         focusOnShow: false,
         width: '50vw',
@@ -121,7 +121,7 @@ export class PatronTransactionsComponent {
   payAllTransactionsInMyLibrary(): void {
     this.dialogService
       .open(PatronTransactionEventFormComponent, {
-        header: this.translateService.instant('Pay for my library'),
+        header: this.transloco.translate('Pay for my library'),
         modal: true,
         focusOnShow: false,
         width: '50vw',
@@ -137,7 +137,7 @@ export class PatronTransactionsComponent {
     const patron = this.store.patron() as any;
     if (!patron) return;
     this.dynamicDialogRef = this.dialogService.open(PatronFeeComponent, {
-      header: this.translateService.instant('New fee'),
+      header: this.transloco.translate('New fee'),
       modal: true,
       focusOnShow: false,
       width: '30vw',

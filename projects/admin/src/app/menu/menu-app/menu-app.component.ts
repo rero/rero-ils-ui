@@ -2,14 +2,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { NgClass } from '@angular/common';
 import { Component, computed, effect, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Menubar } from '@openng/optimus-ui/menubar';
 import { Ripple } from '@openng/optimus-ui/ripple';
+import { CoreLocaleService } from '@rero/ng-core';
 import { AppStore } from '@rero/shared';
-import { map, startWith } from 'rxjs/operators';
 
 import { MENU_APP } from '../menu-definition/menu-app';
 import { MenuUserComponent } from '../menu-user/menu-user.component';
@@ -22,18 +21,12 @@ import { MenuStore } from '../store/menu.store';
   imports: [Bind, Menubar, Ripple, RouterLink, NgClass, MenuUserComponent],
 })
 export class MenuAppComponent {
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private appStore = inject(AppStore);
   private menuStore = inject(MenuStore);
   private menuTranslateService: MenuTranslateService = inject(MenuTranslateService);
 
-  private readonly currentLanguage = toSignal(
-    this.translateService.onLangChange.pipe(
-      map(() => this.translateService.getCurrentLang()),
-      startWith(this.translateService.getCurrentLang()),
-    ),
-    { initialValue: this.translateService.getCurrentLang() },
-  );
+  private readonly currentLanguage = inject(CoreLocaleService).lang;
 
   readonly items = computed(() => {
     this.currentLanguage();

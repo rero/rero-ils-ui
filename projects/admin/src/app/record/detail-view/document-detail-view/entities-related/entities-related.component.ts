@@ -3,7 +3,7 @@
 import { KeyValuePipe } from '@angular/common';
 import { Component, computed, inject, input, Signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { UpperCaseFirstPipe } from '@rero/ng-core';
 import { Entity } from '@rero/shared';
 
@@ -12,10 +12,10 @@ import { IEntityRelated, RawRelatedEntity } from './entities-related.interface';
 @Component({
   selector: 'admin-entities-related',
   templateUrl: './entities-related.component.html',
-  imports: [RouterLink, KeyValuePipe, UpperCaseFirstPipe, TranslatePipe],
+  imports: [RouterLink, KeyValuePipe, UpperCaseFirstPipe, TranslocoPipe],
 })
 export class EntitiesRelatedComponent {
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   /** Record metadata */
   record = input<any>();
@@ -26,7 +26,7 @@ export class EntitiesRelatedComponent {
    * which only rebinds the input, without recreating this component — refreshes the list.
    */
   readonly entities: Signal<Record<string, IEntityRelated[]>> = computed(() => {
-    const language = this.translateService.getCurrentLang();
+    const language = this.transloco.getActiveLang();
     const metadata = this.record()?.metadata ?? {};
     const entities: Record<string, IEntityRelated[]> = {};
     Entity.FIELDS_WITH_REF.forEach((field: string) => {

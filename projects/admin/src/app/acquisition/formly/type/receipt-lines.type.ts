@@ -1,15 +1,15 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { FieldArrayType, FormlyModule } from '@ngx-formly/core';
-import { TranslatePipe } from '@ngx-translate/core';
 import { CheckboxModule } from '@openng/optimus-ui/checkbox';
 import { PanelModule } from '@openng/optimus-ui/panel';
 
 @Component({
   selector: 'admin-formly-receipt-lines',
   template: `
-    <p-panel [header]="'Add receipt line(s)' | translate" class="ui:my-3">
+    <p-panel [header]="'Add receipt line(s)' | transloco" class="ui:my-3">
       @if (field.fieldGroup.length > 0) {
         <div class="ui:grid ui:grid-cols-12 ui:gap-4  ui:px-4">
           @for (f of field.fieldGroup[0].fieldGroup; track f.id) {
@@ -20,7 +20,7 @@ import { PanelModule } from '@openng/optimus-ui/panel';
                     (onChange)="field.props.selectUnselect($event.checked ? 'select' : 'unselect', field.fieldGroup)"
                     [binary]="true" />
                 } @else {
-                  {{ f.props.label | translate }}
+                  {{ f.props.label | transloco }}
                   @if (f.props.required) {
                     &nbsp;*
                   }
@@ -39,6 +39,6 @@ import { PanelModule } from '@openng/optimus-ui/panel';
       }
     </p-panel>
   `,
-  imports: [FormlyModule, TranslatePipe, PanelModule, CheckboxModule],
+  imports: [FormlyModule, TranslocoPipe, PanelModule, CheckboxModule],
 })
 export class ReceiptLinesTypeComponent extends FieldArrayType {}

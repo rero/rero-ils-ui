@@ -4,9 +4,8 @@
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
-import { Error } from '@rero/ng-core';
+import { Error, provideCoreTranslateTesting } from '@rero/ng-core';
 import { AppStore, EsResult, testUserLibrarianWithSettings, User } from '@rero/shared';
 import { Observable, of, Subject } from 'rxjs';
 
@@ -30,7 +29,7 @@ describe('Holdings Store', () => {
     };
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         HoldingsStore,
         { provide: DocumentDetailStore, useValue: documentDetailStore },
         ConfirmationService,

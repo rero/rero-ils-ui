@@ -6,7 +6,7 @@ import { Component, computed, effect, inject, signal } from '@angular/core';
 import { AsyncValidatorFn, FormsModule, ReactiveFormsModule, UntypedFormArray, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CountryCodeTranslatePipe } from '@app/admin/pipe/country-code-translate.pipe';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from '@openng/optimus-ui/accordion';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Badge } from '@openng/optimus-ui/badge';
@@ -84,7 +84,7 @@ type SelectOption = { value: string; label: string; disabled?: boolean };
     Tag,
     TitleCasePipe,
     UpperCaseFirstPipe,
-    TranslatePipe,
+    TranslocoPipe,
     NotificationTypePipe,
     Badge,
   ],
@@ -98,7 +98,7 @@ export class LibraryComponent extends AbstractUnsavedChangesComponent {
   private recordUiService: RecordUiService = inject(RecordUiService);
   private appStore = inject(AppStore);
   private apiService: ApiService = inject(ApiService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private countryCodeTranslatePipe: CountryCodeTranslatePipe = inject(CountryCodeTranslatePipe);
   private messageService: MessageService = inject(MessageService);
   private dialogService: DialogService = inject(DialogService);
@@ -117,7 +117,7 @@ export class LibraryComponent extends AbstractUnsavedChangesComponent {
   readonly rolloverAccountTransferOptions = computed<SelectOption[]>(() =>
     this.libraryStore.rolloverAccountTransferOptions().map((option) => ({
       value: option,
-      label: this.translateService.instant(option),
+      label: this.transloco.translate(option),
     })),
   );
 
@@ -125,8 +125,8 @@ export class LibraryComponent extends AbstractUnsavedChangesComponent {
     const langs = this.libraryStore.availableCommunicationLanguages();
     if (!langs.length) return [];
     return [
-      { value: '', label: this.translateService.instant('Choose a language'), disabled: true },
-      ...langs.map((lang) => ({ value: lang, label: this.translateService.instant(`lang_${lang}`), disabled: false })),
+      { value: '', label: this.transloco.translate('Choose a language'), disabled: true },
+      ...langs.map((lang) => ({ value: lang, label: this.transloco.translate(`lang_${lang}`), disabled: false })),
     ];
   });
 
@@ -211,7 +211,7 @@ export class LibraryComponent extends AbstractUnsavedChangesComponent {
   addException(): void {
     this.dialogService
       .open(ExceptionDatesEditComponent, {
-        header: this.translateService.instant('Exception'),
+        header: this.transloco.translate('Exception'),
         modal: true,
         width: '50vw',
         closable: false,
@@ -257,8 +257,8 @@ export class LibraryComponent extends AbstractUnsavedChangesComponent {
           next: (record) => {
             this.messageService.add({
               severity: 'success',
-              summary: this.translateService.instant('libraries'),
-              detail: this.translateService.instant('Record Updated!'),
+              summary: this.transloco.translate('libraries'),
+              detail: this.transloco.translate('Record Updated!'),
               life: CONFIG.MESSAGE_LIFE,
             });
             this.recordUiService.redirectAfterSave(library.pid!, record, null, 'update', this.route);
@@ -268,8 +268,8 @@ export class LibraryComponent extends AbstractUnsavedChangesComponent {
               error.status === 409 || error.status === 412
                 ? {
                     severity: 'warn',
-                    summary: this.translateService.instant('Record conflict'),
-                    detail: this.translateService.instant(
+                    summary: this.transloco.translate('Record conflict'),
+                    detail: this.transloco.translate(
                       'This record has been modified by another user. Please reload the page — your local changes will be lost.',
                     ),
                     sticky: true,
@@ -277,7 +277,7 @@ export class LibraryComponent extends AbstractUnsavedChangesComponent {
                   }
                 : {
                     severity: 'error',
-                    summary: this.translateService.instant('libraries'),
+                    summary: this.transloco.translate('libraries'),
                     detail: error.title,
                     sticky: true,
                     closable: true,
@@ -296,8 +296,8 @@ export class LibraryComponent extends AbstractUnsavedChangesComponent {
           next: (record) => {
             this.messageService.add({
               severity: 'success',
-              summary: this.translateService.instant('libraries'),
-              detail: this.translateService.instant('Record created!'),
+              summary: this.transloco.translate('libraries'),
+              detail: this.transloco.translate('Record created!'),
               life: CONFIG.MESSAGE_LIFE,
             });
             this.recordUiService.redirectAfterSave(record.metadata.pid, record, null, 'create', this.route);
@@ -305,7 +305,7 @@ export class LibraryComponent extends AbstractUnsavedChangesComponent {
           error: (error) => {
             this.messageService.add({
               severity: 'error',
-              summary: this.translateService.instant('libraries'),
+              summary: this.transloco.translate('libraries'),
               detail: error.title,
               sticky: true,
               closable: true,

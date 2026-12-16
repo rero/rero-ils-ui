@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { DialogService, DynamicDialogModule } from '@openng/optimus-ui/dynamicdialog';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { AppStore } from '@rero/shared';
 import { Subject } from 'rxjs';
 
@@ -34,7 +35,11 @@ describe('TransactionsHistoryDialogComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [DynamicDialogModule, TransactionsHistoryDialogComponent],
-      providers: [provideTranslateService(), DialogService, { provide: AppStore, useValue: appStoreMock }],
+      providers: [
+        provideCoreTranslateTesting({ en: {}, de: { 'Operation history': 'Operationsverlauf' } }),
+        DialogService,
+        { provide: AppStore, useValue: appStoreMock },
+      ],
     }).compileComponents();
 
     dialogService = TestBed.inject(DialogService);
@@ -51,9 +56,7 @@ describe('TransactionsHistoryDialogComponent', () => {
   });
 
   it('should translate the label again when the language changes', () => {
-    const translateService = TestBed.inject(TranslateService);
-    translateService.setTranslation('de', { 'Operation history': 'Operationsverlauf' });
-    translateService.use('de');
+    TestBed.inject(TranslocoService).setActiveLang('de');
 
     expect(component['label']()).toBe('Operationsverlauf (Muller, Astrid)');
   });

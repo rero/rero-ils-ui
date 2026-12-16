@@ -15,14 +15,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <!-- LIBRARY AND LOCATION -->
     @if (context() === 'book') {
       <div class="ui:flex ui:flex-col ui:md:flex-row">
-        <div class="ui:font-bold ui:md:w-[30%] ui:w-[100%]">{{ 'Location' | translate }}</div>
+        <div class="ui:font-bold ui:md:w-[30%] ui:w-[100%]">{{ 'Location' | transloco }}</div>
         <div>{{ m.library.name }}: {{ m.location.name }}</div>
       </div>
     }
     <!-- CALL NUMBER -->
     @if (m?.call_number) {
       <div class="ui:flex ui:flex-col ui:md:flex-row">
-        <div class="ui:font-bold ui:md:w-[30%] ui:w-[100%]">{{ 'Call number' | translate }}</div>
+        <div class="ui:font-bold ui:md:w-[30%] ui:w-[100%]">{{ 'Call number' | transloco }}</div>
         <div>
           {{ m.call_number }}
           @if (m.second_call_number) {
@@ -34,7 +34,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <!-- ITEM IN COLLECTION -->
     @if (m?.in_collection) {
       <div class="ui:flex ui:flex-col ui:md:flex-row">
-        <div class="ui:font-bold ui:md:w-[30%] ui:w-[100%]">{{ 'Temporary location' | translate }}</div>
+        <div class="ui:font-bold ui:md:w-[30%] ui:w-[100%]">{{ 'Temporary location' | transloco }}</div>
         <div>
           @for (collection of m.in_collection; track $index; let last = $last) {
             <a href="/{{ collection.viewcode }}/collections/{{ collection.pid }}">{{ collection.title }}</a>
@@ -45,7 +45,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     } @else {
       @if (m?.temporary_location) {
         <div class="ui:flex ui:flex-col ui:md:flex-row">
-          <div class="ui:font-bold ui:md:w-[30%] ui:w-[100%]">{{ 'Temporary location' | translate }}</div>
+          <div class="ui:font-bold ui:md:w-[30%] ui:w-[100%]">{{ 'Temporary location' | transloco }}</div>
           <div>
             <i class="fa-solid fa-triangle-exclamation text-warning" aria-hidden="true"></i>
             {{ m.temporary_location.name }}
@@ -55,7 +55,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     }
     <!-- BARCODE -->
     <div class="ui:flex ui:flex-col ui:md:flex-row">
-      <div class="ui:font-bold ui:md:w-[30%] ui:w-[100%]">{{ 'Barcode' | translate }}</div>
+      <div class="ui:font-bold ui:md:w-[30%] ui:w-[100%]">{{ 'Barcode' | transloco }}</div>
       <div>
         {{ m?.barcode }}
       </div>
@@ -64,7 +64,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     @if (m?.notes && m?.notes.length > 0) {
       @for (note of m.notes | notesFilter: noteAuthorizedTypes; track $index) {
         <div class="ui:flex ui:flex-col ui:md:flex-row">
-          <div class="ui:font-bold ui:md:w-[30%] ui:w-[100%]">{{ note.type | translate }}</div>
+          <div class="ui:font-bold ui:md:w-[30%] ui:w-[100%]">{{ note.type | transloco }}</div>
           <div [innerHTML]="note.content | nl2br"></div>
         </div>
       }
@@ -72,7 +72,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <!-- URL -->
     @if (m?.url) {
       <div class="ui:flex ui:flex-col ui:md:flex-row">
-        <div class="ui:font-bold ui:md:w-[30%] ui:w-[100%]">{{ 'URL' | translate }}</div>
+        <div class="ui:font-bold ui:md:w-[30%] ui:w-[100%]">{{ 'URL' | transloco }}</div>
         <div>
           <a target="_blank" [href]="m.url | safeUrl">{{ m.url }}</a>
         </div>

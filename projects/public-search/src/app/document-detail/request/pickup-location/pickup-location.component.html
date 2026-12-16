@@ -6,7 +6,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <div class="ui:grid ui:grid-cols-12 ui:gap-4 ui:p-2" id="pickup-location-{{ record()?.metadata.pid }}">
     @if (recordType() === 'holding' && itemCount() > 0) {
       <p-message class="ui:col-span-12" severity="warn" showTransitionOptions="0ms">
-        {{ 'Please make sure that your requested issue is not listed above.' | translate }}
+        {{ 'Please make sure that your requested issue is not listed above.' | transloco }}
       </p-message>
     }
     <form class="ui:col-span-12" [formGroup]="form" (ngSubmit)="submit()">
@@ -16,7 +16,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       @if (!requestInProgress) {
         <p-button
           styleClass="ui:mb-2 ui:mr-2"
-          [label]="'Cancel' | translate"
+          [label]="'Cancel' | transloco"
           id="pickup-location-{{ record()?.metadata.pid }}-cancel-button"
           severity="danger"
           outlined
@@ -28,10 +28,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         type="submit"
         [disabled]="!form.valid || requestInProgress">
         @if (!requestInProgress) {
-          {{ 'Confirm your request' | translate }}
+          {{ 'Confirm your request' | transloco }}
         } @else {
           <i class="fa-solid fa-spin fa-spinner"></i>&nbsp;
-          {{ 'Request in progress' | translate }}
+          {{ 'Request in progress' | transloco }}
         }
       </p-button>
     </form>

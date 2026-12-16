@@ -4,42 +4,42 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 @defer (when patron() !== undefined) {
   <dl class="metadata">
-    <dt>{{ 'Username' | translate }}</dt>
+    <dt>{{ 'Username' | transloco }}</dt>
     <dd>
       {{ $any(patron()).username }}
     </dd>
-    <dt>{{ 'Street' | translate }}</dt>
+    <dt>{{ 'Street' | transloco }}</dt>
     <dd>
       {{ $any(patron()).street }}
     </dd>
-    <dt>{{ 'City' | translate }}</dt>
+    <dt>{{ 'City' | transloco }}</dt>
     <dd>{{ $any(patron()).postal_code }} {{ $any(patron()).city }}</dd>
     @if ($any(patron()).country) {
-      <dt>{{ 'Country' | translate }}</dt>
+      <dt>{{ 'Country' | transloco }}</dt>
       <dd>
-        {{ 'country_' + $any(patron()).country | translate }}
+        {{ 'country_' + $any(patron()).country | transloco }}
       </dd>
     }
     @if ($any(patron()).home_phone) {
-      <dt>{{ 'Home phone number' | translate }}</dt>
+      <dt>{{ 'Home phone number' | transloco }}</dt>
       <dd>
         {{ $any(patron()).home_phone }}
       </dd>
     }
     @if ($any(patron()).business_phone) {
-      <dt>{{ 'Business phone number' | translate }}</dt>
+      <dt>{{ 'Business phone number' | transloco }}</dt>
       <dd>
         {{ $any(patron()).business_phone }}
       </dd>
     }
     @if ($any(patron()).mobile_phone) {
-      <dt>{{ 'Mobile phone' | translate }}</dt>
+      <dt>{{ 'Mobile phone' | transloco }}</dt>
       <dd>
         {{ $any(patron()).mobile_phone }}
       </dd>
     }
     @if ($any(patron()).other_phone) {
-      <dt>{{ 'Other phone' | translate }}</dt>
+      <dt>{{ 'Other phone' | transloco }}</dt>
       <dd>
         {{ $any(patron()).other_phone }}
       </dd>
@@ -51,18 +51,18 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       </dd>
     }
     @if ($any(patron()).source) {
-      <dt>{{ 'Source' | translate }}</dt>
+      <dt>{{ 'Source' | transloco }}</dt>
       <dd>
         {{ $any(patron()).source }}
       </dd>
     }
     @if ($any(patron()).local_code) {
-      <dt>{{ 'Local code' | translate }}</dt>
+      <dt>{{ 'Local code' | transloco }}</dt>
       <dd>
         {{ $any(patron()).local_code }}
       </dd>
     }
-    <dt>{{ 'Keep history' | translate }}</dt>
+    <dt>{{ 'Keep history' | transloco }}</dt>
     <dd>
       <i
         [ngClass]="$any(patron()).keep_history ? 'fa-solid fa-check text-success' : 'fa-solid fa-xmark text-error'"
@@ -72,16 +72,16 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   </dl>
 
   @if ($any(patron()).second_address) {
-    <h4 class="ui:mt-4">{{ 'Second address' | translate }}</h4>
+    <h4 class="ui:mt-4">{{ 'Second address' | transloco }}</h4>
     <dl class="metadata">
       @if ($any(patron()).second_address.street) {
-        <dt>{{ 'Street' | translate }}</dt>
+        <dt>{{ 'Street' | transloco }}</dt>
         <dd>
           {{ $any(patron()).second_address.street }}
         </dd>
       }
       @if ($any(patron()).second_address.postal_code || $any(patron()).second_address.city) {
-        <dt>{{ 'City' | translate }}</dt>
+        <dt>{{ 'City' | transloco }}</dt>
         <dd>
           @if ($any(patron()).second_address.postal_code) {
             {{ $any(patron()).second_address.postal_code }}
@@ -92,54 +92,54 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         </dd>
       }
       @if ($any(patron()).second_address.country) {
-        <dt>{{ 'Country' | translate }}</dt>
+        <dt>{{ 'Country' | transloco }}</dt>
         <dd>
-          {{ 'country_' + $any(patron()).second_address.country | translate }}
+          {{ 'country_' + $any(patron()).second_address.country | transloco }}
         </dd>
       }
     </dl>
   }
 
   @if ($any(patron()).isLibrarian) {
-    <h4 class="ui:mt-4">{{ 'Librarian Information' | translate }}</h4>
+    <h4 class="ui:mt-4">{{ 'Librarian Information' | transloco }}</h4>
     <dl class="metadata">
-      <dt>{{ 'Library' | translate }}</dt>
+      <dt>{{ 'Library' | transloco }}</dt>
       <dd>
         {{ $any(patron()).library.pid | getRecord: 'libraries' : 'field' : 'name' | async }}
       </dd>
     </dl>
   }
   @if ($any(patron()).patron) {
-    <h4 class="ui:mt-4">{{ 'Patron Information' | translate }}</h4>
+    <h4 class="ui:mt-4">{{ 'Patron Information' | transloco }}</h4>
     <dl class="metadata">
       <dt>
         <span [ngPlural]="$any(patron()).roles.length">
-          <ng-template ngPluralCase="0">{{ 'Role' | translate }}</ng-template>
-          <ng-template ngPluralCase="=1">{{ 'Role' | translate }}</ng-template>
-          <ng-template ngPluralCase="other">{{ 'Roles' | translate }}</ng-template>
+          <ng-template ngPluralCase="0">{{ 'Role' | transloco }}</ng-template>
+          <ng-template ngPluralCase="=1">{{ 'Role' | transloco }}</ng-template>
+          <ng-template ngPluralCase="other">{{ 'Roles' | transloco }}</ng-template>
         </span>
       </dt>
       <dd>
         @for (role of $any(patron()).roles; track $index; let last = $last) {
-          {{ role | translate }}{{ last ? '' : ', ' }}
+          {{ role | transloco }}{{ last ? '' : ', ' }}
         }
       </dd>
-      <dt>{{ "Patron's barcodes or cards number" | translate }}</dt>
+      <dt>{{ "Patron's barcodes or cards number" | transloco }}</dt>
       <dd>
         <a [routerLink]="['/circulation', 'patron', $any(patron()).patron.barcode[0]]">
           {{ $any(patron()).patron.barcode | join: ', ' }}
         </a>
       </dd>
-      <dt>{{ 'Type' | translate }}</dt>
+      <dt>{{ 'Type' | transloco }}</dt>
       <dd>
         {{ $any(patron()).patron.type.pid | getRecord: 'patron_types' : 'field' : 'name' | async }}
       </dd>
-      <dt>{{ 'Account expiration' | translate }}</dt>
+      <dt>{{ 'Account expiration' | transloco }}</dt>
       <dd>
         {{ $any(patron()).patron.expiration_date | dateTranslate: 'mediumDate' }}
       </dd>
       @if ($any(patron()).libraries && $any(patron()).libraries.length > 0) {
-        <dt>{{ 'Affiliation libraries' | translate }}</dt>
+        <dt>{{ 'Affiliation libraries' | transloco }}</dt>
         <dd>
           <ul class="ui:list-none">
             @for (library of $any(patron()).libraries; track $index) {
@@ -155,14 +155,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <div class="ui:flex ui:gap-1 ui:mt-4">
       <p-button
         id="profile-change-password-button"
-        [label]="'Change Password' | translate"
+        [label]="'Change Password' | transloco"
         (onClick)="updatePatronPassword(patron())" />
       <p-button
         id="profile-edit-button"
-        [label]="'Edit' | translate"
+        [label]="'Edit' | transloco"
         [routerLink]="['/records', 'patrons', 'edit', $any(patron()).pid]" />
     </div>
   }
 } @placeholder {
-  <div class="ui:font-bold ui:mx-2 ui:my-6">{{ 'Loading in progress' | translate }}</div>
+  <div class="ui:font-bold ui:mx-2 ui:my-6">{{ 'Loading in progress' | transloco }}</div>
 }

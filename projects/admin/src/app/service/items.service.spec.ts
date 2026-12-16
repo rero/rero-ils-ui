@@ -3,8 +3,7 @@
 
 import { HttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
-import { ApiService, RecordService } from '@rero/ng-core';
+import { ApiService, provideCoreTranslateTesting, RecordService } from '@rero/ng-core';
 import { apiResponse, AppStore, ItemStatus } from '@rero/shared';
 import { of } from 'rxjs';
 
@@ -74,7 +73,7 @@ describe('ItemsService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         ItemsService,
         { provide: ApiService, useValue: { getEndpointByType: vi.fn().mockReturnValue('/api/') } },
         { provide: HttpClient, useValue: httpClientSpy },

@@ -40,7 +40,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <div class="ui:m-4 ui:pb-4">
         @if (log().metadata.loan.item.pid | getRecord: 'items' | async; as item) {
           <div class="ui:grid ui:grid-cols-12">
-            <div class="ui:col-span-2 ui:font-bold">{{ 'Item' | translate }}</div>
+            <div class="ui:col-span-2 ui:font-bold">{{ 'Item' | transloco }}</div>
             <div class="ui:col-span-10">
               <a [routerLink]="['/records', 'items', 'detail', $any(item).metadata.pid]">
                 @if (!$any(item).metadata.barcode && !$any(item).metadata.call_number) {
@@ -56,7 +56,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             </div>
           </div>
         }
-        <h6 class="ui:mt-2">{{ 'Transaction history' | translate }}</h6>
+        <h6 class="ui:mt-2">{{ 'Transaction history' | transloco }}</h6>
         <p-timeline [value]="events">
           <ng-template #marker let-event>
             <span
@@ -77,7 +77,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                       'fa-angles-right': event.type === 'Checkout',
                     }"></i>
                   <span>
-                    {{ event.type | translate }}
+                    {{ event.type | transloco }}
                   </span>
                 </div>
               </div>

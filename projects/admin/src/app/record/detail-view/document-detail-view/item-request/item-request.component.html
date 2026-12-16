@@ -12,7 +12,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             outlined
             [routerLink]="['/records', 'items', 'detail', recordPid]"
             (click)="closeModal()"
-            [label]="'Edit queue' | translate" />
+            [label]="'Edit queue' | transloco" />
         </div>
       }
     }
@@ -34,10 +34,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <div class="ui:flex ui:justify-end">
           <p-button id="new-request-button" type="submit" size="small" [disabled]="!form.valid || requestInProgress()">
             @if (!requestInProgress()) {
-              {{ 'New request' | translate }}
+              {{ 'New request' | transloco }}
             } @else {
               <i class="fa-solid fa-spinner fa-spin"></i>&nbsp;
-              {{ 'Request in progress' | translate }}
+              {{ 'Request in progress' | transloco }}
             }
           </p-button>
         </div>
@@ -45,5 +45,5 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </form>
   </div>
 } @placeholder {
-  <i class="fa-solid fa-spin fa-spinner"></i>&nbsp;{{ 'Loading in progress…' | translate }}
+  <i class="fa-solid fa-spin fa-spinner"></i>&nbsp;{{ 'Loading in progress…' | transloco }}
 }

@@ -4,7 +4,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, effect, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { AutoComplete } from '@openng/optimus-ui/autocomplete';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -20,7 +20,7 @@ export type RecipientType = 'to' | 'cc' | 'bcc' | 'reply_to';
 @Component({
   selector: 'admin-preview-email',
   templateUrl: './preview-email.component.html',
-  imports: [NgTemplateOutlet, Bind, Panel, Tag, Draggable, AutoComplete, Droppable, FormsModule, Button, TranslatePipe],
+  imports: [NgTemplateOutlet, Bind, Panel, Tag, Draggable, AutoComplete, Droppable, FormsModule, Button, TranslocoPipe],
 })
 export class PreviewEmailComponent {
   /** Suggested emails */

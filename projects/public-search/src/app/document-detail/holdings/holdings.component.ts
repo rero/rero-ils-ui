@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { I18nPluralPipe, NgClass } from '@angular/common';
 import { Component, computed, inject, input, OnInit } from '@angular/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from '@openng/optimus-ui/accordion';
 import { ButtonDirective } from '@openng/optimus-ui/button';
 import { Message } from '@openng/optimus-ui/message';
@@ -43,14 +43,14 @@ import { ItemsComponent } from './items/items.component';
     NgClass,
     ButtonDirective,
     I18nPluralPipe,
-    TranslatePipe,
+    TranslocoPipe,
     MultiSelect,
   ],
   providers: [HoldingsStore],
 })
 export class HoldingsComponent implements OnInit {
   protected holdingsApiService = inject(HoldingsApiService);
-  private translateService = inject(TranslateService);
+  private transloco = inject(TranslocoService);
   private appStore = inject(AppStore);
 
   protected store = inject(HoldingsStore);
@@ -58,7 +58,7 @@ export class HoldingsComponent implements OnInit {
   protected readonly isAuthenticated = computed(() => this.appStore.user()?.isAuthenticated ?? false);
   protected readonly isPatron = computed(() => this.appStore.user()?.hasRoles(['patron']) ?? false);
   protected get currentLang() {
-    return this.translateService.getCurrentLang();
+    return this.transloco.getActiveLang();
   }
 
   // COMPONENTS ATTRIBUTES ====================================================

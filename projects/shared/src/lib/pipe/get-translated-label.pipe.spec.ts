@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { GetTranslatedLabelPipe } from './get-translated-label.pipe';
 
@@ -16,36 +17,38 @@ describe('GetTranslatedLabelPipe', () => {
   const entriesDefault = [{ language: 'default', label: 'on_shelf' }];
 
   let getTranslatedLabelPipe: GetTranslatedLabelPipe;
-  let translateService: TranslateService;
+  let transloco: TranslocoService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideTranslateService(), GetTranslatedLabelPipe],
+      providers: [
+        provideCoreTranslateTesting({ en: {}, de: {}, fr: { on_shelf: 'en rayon' } }),
+        GetTranslatedLabelPipe,
+      ],
     });
     getTranslatedLabelPipe = TestBed.inject(GetTranslatedLabelPipe);
-    translateService = TestBed.inject(TranslateService);
+    transloco = TestBed.inject(TranslocoService);
   });
 
   it('found french label', () => {
-    vi.spyOn(translateService, 'getCurrentLang').mockReturnValue('fr');
+    vi.spyOn(transloco, 'getActiveLang').mockReturnValue('fr');
     expect(getTranslatedLabelPipe.transform(entries)).toEqual('mon étiquette');
   });
   it('found english label', () => {
-    vi.spyOn(translateService, 'getCurrentLang').mockReturnValue('fr');
+    vi.spyOn(transloco, 'getActiveLang').mockReturnValue('fr');
     expect(getTranslatedLabelPipe.transform(entries, 'en')).toEqual('my label');
   });
   it('found german label', () => {
-    vi.spyOn(translateService, 'getCurrentLang').mockReturnValue('de');
+    vi.spyOn(transloco, 'getActiveLang').mockReturnValue('de');
     expect(getTranslatedLabelPipe.transform(entries)).toEqual('mon étiquette');
   });
   it('found unknown label', () => {
-    vi.spyOn(translateService, 'getCurrentLang').mockReturnValue('fr');
+    vi.spyOn(transloco, 'getActiveLang').mockReturnValue('fr');
     expect(getTranslatedLabelPipe.transform(undefined)).toEqual(null);
   });
 
   it('found default value', () => {
-    translateService.setTranslation('fr', { on_shelf: 'en rayon' });
-    translateService.use('fr');
+    transloco.setActiveLang('fr');
     expect(getTranslatedLabelPipe.transform(entriesDefault)).toEqual('en rayon');
   });
 });

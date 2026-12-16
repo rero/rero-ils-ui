@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 @if (store.isFilterEnabled()) {
   <div class="my-2">
     <p-inputgroup>
-      <input pInputText [(ngModel)]="filter" [placeholder]="'Filter' | translate" />
+      <input pInputText [(ngModel)]="filter" [placeholder]="'Filter' | transloco" />
       <p-inputgroup-addon><i class="fa-solid fa-filter"></i></p-inputgroup-addon>
     </p-inputgroup>
     @if (store.total() > 0) {
@@ -13,12 +13,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         @if (store.filterTotal() <= 1) {
           {{
             '{{ total }} result of {{ remoteTotal }}'
-              | translate: { total: store.filterTotal(), remoteTotal: store.total() }
+              | transloco: { total: store.filterTotal(), remoteTotal: store.total() }
           }}
         } @else {
           {{
             '{{ total }} results of {{ remoteTotal }}'
-              | translate: { total: store.filterTotal(), remoteTotal: store.total() }
+              | transloco: { total: store.filterTotal(), remoteTotal: store.total() }
           }}
         }
       </small>
@@ -31,7 +31,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <public-search-item context="holding" [item]="item" [viewcode]="store.viewCode()" />
   </div>
 } @empty {
-  <div class="ui:my-3 ui:font-bold">{{ 'No item found.' | translate }}</div>
+  <div class="ui:my-3 ui:font-bold">{{ 'No item found.' | transloco }}</div>
 }
 
 @if (store.isPaginatorEnabled()) {

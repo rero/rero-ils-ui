@@ -6,7 +6,7 @@ import { Component, computed, effect, inject, input, model, signal } from '@angu
 import { RouterLink } from '@angular/router';
 import { ItemApiService } from '@app/admin/api/item-api.service';
 import { IssueService } from '@app/admin/service/issue.service';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Badge } from '@openng/optimus-ui/badge';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -69,7 +69,7 @@ import { ItemTransactionsComponent } from './item-transactions/item-transactions
     AsyncPipe,
     JsonPipe,
     CurrencyPipe,
-    TranslatePipe,
+    TranslocoPipe,
     DateTranslatePipe,
     GetRecordPipe,
     ItemHoldingsCallNumberPipe,

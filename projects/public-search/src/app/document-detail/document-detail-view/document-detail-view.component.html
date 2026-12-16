@@ -8,10 +8,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 @if (document) {
   <p-tabs [scrollable]="true" value="get">
     <p-tablist>
-      <p-tab value="get">{{ 'Get' | translate }}</p-tab>
-      <p-tab value="description">{{ 'Description' | translate }}</p-tab>
+      <p-tab value="get">{{ 'Get' | transloco }}</p-tab>
+      <p-tab value="description">{{ 'Description' | transloco }}</p-tab>
       @if (showinfo() !== 'false') {
-        <p-tab value="more">{{ 'More Info' | translate }}</p-tab>
+        <p-tab value="more">{{ 'More Info' | transloco }}</p-tab>
       }
     </p-tablist>
     <p-tabpanels>

@@ -4,7 +4,7 @@
 import { I18nPluralPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Badge } from '@openng/optimus-ui/badge';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -25,7 +25,7 @@ import { ReceiptSummaryComponent } from '../receipt-summary/receipt-summary.comp
     ReceiptSummaryComponent,
     I18nPluralPipe,
     Nl2brPipe,
-    TranslatePipe,
+    TranslocoPipe,
     TooltipModule,
     Panel,
     Badge,

@@ -9,34 +9,34 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <dl class="metadata">
         <!-- WEBSITE -->
         @if (record.metadata.website) {
-          <dt>{{ 'Website' | translate }}</dt>
+          <dt>{{ 'Website' | transloco }}</dt>
           <dd>
             <a target="_blank" [href]="record.metadata.website">{{ record.metadata.website }}</a>
           </dd>
         }
         <!-- COMMUNICATION_LANGUAGE -->
         @if (record.metadata.communication_language && record.metadata.communication_language.length > 0) {
-          <dt>{{ 'Communication language' | translate }}</dt>
+          <dt>{{ 'Communication language' | transloco }}</dt>
           <dd>
             {{ record.metadata.communication_language | translateLanguage: currentLanguage }}
           </dd>
         }
         <!-- CURRENCY -->
         @if (record.metadata.currency) {
-          <dt>{{ 'Currency' | translate }}</dt>
+          <dt>{{ 'Currency' | transloco }}</dt>
           <dd>{{ record.metadata.currency }}</dd>
         }
         <!-- VAT RATE -->
         @if (record.metadata.vat_rate) {
-          <dt>{{ 'VAT rate' | translate }}</dt>
+          <dt>{{ 'VAT rate' | transloco }}</dt>
           <dd>{{ record.metadata.vat_rate }}%</dd>
         }
         <!-- NOTE -->
         @if (record.metadata.notes) {
-          <dt>{{ 'Notes' | translate }}</dt>
+          <dt>{{ 'Notes' | transloco }}</dt>
           <dd>
             @for (note of record.metadata.notes; track $index) {
-              <div><p-tag severity="secondary" [value]="note.type | translate" />&nbsp;{{ note.content }}</div>
+              <div><p-tag severity="secondary" [value]="note.type | transloco" />&nbsp;{{ note.content }}</div>
             }
           </dd>
         }
@@ -50,13 +50,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <p-tabs [value]="tabSelected(record.metadata)">
         <p-tablist>
           @if (defaultContact) {
-            <p-tab value="default">{{ 'Default contact details' | translate }}</p-tab>
+            <p-tab value="default">{{ 'Default contact details' | transloco }}</p-tab>
           }
           @if (orderContact) {
-            <p-tab value="order">{{ 'Order contact details' | translate }}</p-tab>
+            <p-tab value="order">{{ 'Order contact details' | transloco }}</p-tab>
           }
           @if (serialContact) {
-            <p-tab value="serial">{{ 'Serial contact details' | translate }}</p-tab>
+            <p-tab value="serial">{{ 'Serial contact details' | transloco }}</p-tab>
           }
         </p-tablist>
         <p-tabpanels>

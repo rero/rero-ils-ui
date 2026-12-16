@@ -7,14 +7,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <ng-template #header>
     <div class="ui:w-full ui:flex ui:items-center ui:justify-between ui:gap-2">
       <span class="ui:text-bold ui:text-xl ui:flex ui:gap-2">
-        {{ numberOfReceipt | i18nPlural: { '=1': 'Receipt', other: 'Receipts' } | translate }}
+        {{ numberOfReceipt | i18nPlural: { '=1': 'Receipt', other: 'Receipts' } | transloco }}
         <p-badge [value]="numberOfReceipt" />
       </span>
       <p-button
         icon="fa-regular fa-square-plus"
         size="small"
         [outlined]="true"
-        [label]="'Add' | translate"
+        [label]="'Add' | transloco"
         [routerLink]="['/acquisition', 'records', 'acq_orders', 'receive', order()?.pid]"
         [queryParams]="{ order: order()?.pid }"
         [pTooltip]="tooltipContent"
@@ -33,6 +33,6 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       </div>
     }
   } @else {
-    <div class="ui:my-3 ui:mx-4">{{ 'No receipt' | translate }}</div>
+    <div class="ui:my-3 ui:mx-4">{{ 'No receipt' | transloco }}</div>
   }
 </p-panel>

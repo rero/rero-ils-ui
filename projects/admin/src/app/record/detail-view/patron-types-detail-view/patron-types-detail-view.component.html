@@ -7,16 +7,16 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <dl class="metadata">
     <!-- CODE -->
     @if (record.metadata.code) {
-      <dt>{{ 'Code' | translate }}</dt>
+      <dt>{{ 'Code' | transloco }}</dt>
       <dd>{{ record.metadata.code }}</dd>
     }
     <!-- DESCRIPTION -->
     @if (record.metadata.description) {
-      <dt>{{ 'Description' | translate }}</dt>
+      <dt>{{ 'Description' | transloco }}</dt>
       <dd>{{ record.metadata.description }}</dd>
     }
     <!-- YEARLY SUBSCRIPTION -->
-    <dt>{{ 'Yearly subscription' | translate }}</dt>
+    <dt>{{ 'Yearly subscription' | transloco }}</dt>
     <dd>
       <i
         class="fa-solid"
@@ -28,14 +28,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </dd>
     <!-- SUBSCRIPTION AMOUNT -->
     @if (record.metadata.subscription_amount) {
-      <dt>{{ 'Subscription amount' | translate }}</dt>
+      <dt>{{ 'Subscription amount' | transloco }}</dt>
       <dd>{{ record.metadata.subscription_amount | currency: organisation.default_currency }}</dd>
     }
   </dl>
   <!-- Limits -->
   @if (record.metadata.limits) {
     <section class="ui:flex ui:flex-col ui:gap-2 ui:mt-6">
-      <h2>{{ 'Limits' | translate }}</h2>
+      <h2>{{ 'Limits' | transloco }}</h2>
       <!-- Checkout limits -->
       <p-panel [collapsed]="!record?.metadata?.limits?.checkout_limits">
         <ng-template #header>
@@ -46,19 +46,19 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 'fa-solid text-success': record.metadata.limits.checkout_limits,
                 'fa-regular': !record.metadata.limits.checkout_limits,
               }"></i>
-            <span>{{ 'Limit by checkouts' | translate }}</span>
+            <span>{{ 'Limit by checkouts' | transloco }}</span>
           </div>
         </ng-template>
         @if (record?.metadata?.limits?.checkout_limits) {
           <dl class="metadata ui:ml-7 ui:mb-4">
-            <dt>{{ 'General limit' | translate }}</dt>
+            <dt>{{ 'General limit' | transloco }}</dt>
             <dd>{{ record.metadata.limits.checkout_limits.global_limit }}</dd>
             @if (record.metadata.limits.checkout_limits.library_limit) {
-              <dt>{{ 'Library limit' | translate }}</dt>
+              <dt>{{ 'Library limit' | transloco }}</dt>
               <dd>{{ record.metadata.limits.checkout_limits.library_limit }}</dd>
             }
             @if (record.metadata.limits.checkout_limits.library_exceptions) {
-              <dt>{{ 'Exceptions' | translate }}</dt>
+              <dt>{{ 'Exceptions' | transloco }}</dt>
               <dd class="ui:col-span-12">
                 <ul class="ui:list-none">
                   @for (exception of record.metadata.limits.checkout_limits.library_exceptions; track $index) {
@@ -87,19 +87,19 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 'fa-solid text-success': record.metadata.limits.request_limits,
                 'fa-regular': !record.metadata.limits.request_limits,
               }"></i>
-            <span>{{ 'Number of requests limit' | translate }}</span>
+            <span>{{ 'Number of requests limit' | transloco }}</span>
           </div>
         </ng-template>
         @if (record?.metadata?.limits?.request_limits) {
           <dl class="metadata ui:ml-7 ui:mb-4">
-            <dt>{{ 'General limit' | translate }}</dt>
+            <dt>{{ 'General limit' | transloco }}</dt>
             <dd>{{ record.metadata.limits.request_limits.global_limit }}</dd>
             @if (record.metadata.limits.request_limits.library_limit) {
-              <dt>{{ 'Library limit' | translate }}</dt>
+              <dt>{{ 'Library limit' | transloco }}</dt>
               <dd>{{ record.metadata.limits.request_limits.library_limit }}</dd>
             }
             @if (record.metadata.limits.request_limits.library_exceptions) {
-              <dt>{{ 'Exceptions' | translate }}</dt>
+              <dt>{{ 'Exceptions' | transloco }}</dt>
               <dd class="ui:col-span-12">
                 <ul class="ui:list-none">
                   @for (exception of record.metadata.limits.request_limits.library_exceptions; track $index) {
@@ -127,12 +127,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 'fa-solid text-success': record.metadata.limits.fee_amount_limits,
                 'fa-regular': !record.metadata.limits.fee_amount_limits,
               }"></i>
-            <span>{{ 'Limit by fee amount' | translate }}</span>
+            <span>{{ 'Limit by fee amount' | transloco }}</span>
           </div>
         </ng-template>
         @if (record.metadata.limits.fee_amount_limits) {
           <dl class="metadata ui:ml-7 ui:mb-4">
-            <dt>{{ 'Limit' | translate }}</dt>
+            <dt>{{ 'Limit' | transloco }}</dt>
             <dd>
               {{ record.metadata.limits.fee_amount_limits.default_value | currency: organisation.default_currency }}
             </dd>
@@ -149,12 +149,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 'fa-solid text-success': record.metadata.limits.overdue_items_limits,
                 'fa-regular': !record.metadata.limits.overdue_items_limits,
               }"></i>
-            <span>{{ 'Limit by overdue items' | translate }}</span>
+            <span>{{ 'Limit by overdue items' | transloco }}</span>
           </div>
         </ng-template>
         @if (record.metadata.limits.overdue_items_limits) {
           <dl class="metadata ui:ml-7 ui:mb-4">
-            <dt>{{ 'Limit' | translate }}</dt>
+            <dt>{{ 'Limit' | transloco }}</dt>
             <dd>{{ record.metadata.limits.overdue_items_limits.default_value }}</dd>
           </dl>
         }
@@ -169,7 +169,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 'fa-solid text-success': record.metadata.limits.unpaid_subscription,
                 'fa-regular': !record.metadata.limits.unpaid_subscription,
               }"></i>
-            <span>{{ 'Limit to unpaid subscription' | translate }}</span>
+            <span>{{ 'Limit to unpaid subscription' | transloco }}</span>
           </div>
         </ng-template>
       </p-panel>

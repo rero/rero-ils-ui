@@ -26,7 +26,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               <i
                 class="fa-regular fa-note-sticky text-{{ note | noteBadgeColor }}"
                 aria-hidden="true"
-                [title]="note.type | translate"></i>
+                [title]="note.type | transloco"></i>
             }
           </span>
         }
@@ -35,7 +35,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <p-tag severity="info">
           <i class="fa-solid fa-circle-check"></i>&nbsp;
           {{ receipt().quantity }}
-          {{ receipt().quantity | i18nPlural: { '=1': 'item', other: 'items' } | translate }}
+          {{ receipt().quantity | i18nPlural: { '=1': 'item', other: 'items' } | transloco }}
         </p-tag>
       }
     </div>
@@ -50,14 +50,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         @if (recordPermissions().update?.can) {
           <shared-action-button
             icon="fa-solid fa-pencil"
-            [title]="'Edit' | translate"
+            [title]="'Edit' | transloco"
             severity="primary"
             [routerLink]="['/', 'acquisition', 'records', 'acq_orders', 'receive', receipt().acq_order.pid]"
             [queryParams]="{ receipt: receipt().pid }" />
         }
         <shared-action-button
           icon="fa-solid fa-trash-can"
-          [title]="'Delete' | translate"
+          [title]="'Delete' | transloco"
           severity="danger"
           [disabled]="!recordPermissions().delete.can"
           [message]="deleteInfoMessage"
@@ -93,6 +93,6 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   </div>
 } @else {
   <div class="ui:my-3">
-    <i class="fa-solid fa-spinner ui:animate-spin"></i>&nbsp;{{ 'Loading in progress…' | translate }}
+    <i class="fa-solid fa-spinner ui:animate-spin"></i>&nbsp;{{ 'Loading in progress…' | transloco }}
   </div>
 }

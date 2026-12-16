@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { APP_BASE_HREF, CurrencyPipe, KeyValue, KeyValuePipe } from '@angular/common';
 import { afterNextRender, Component, effect, inject, model, OnInit, signal, untracked } from '@angular/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { BadgeModule } from '@openng/optimus-ui/badge';
 import { TabsModule } from '@openng/optimus-ui/tabs';
 import { TooltipModule } from '@openng/optimus-ui/tooltip';
@@ -51,7 +51,7 @@ type Tabs = {
   imports: [
     CurrencyPipe,
     KeyValuePipe,
-    TranslatePipe,
+    TranslocoPipe,
     BadgeModule,
     TabsModule,
     TooltipModule,
@@ -72,7 +72,7 @@ export class PatronProfileComponent implements OnInit {
   private appStore = inject(AppStore);
   protected store = inject(PatronProfileStore);
   private operationLogsApiService = inject(OperationLogsApiService);
-  private translateService = inject(TranslateService);
+  private transloco = inject(TranslocoService);
   private patronApiService = inject(PatronApiService);
   private baseHref = inject(APP_BASE_HREF);
 
@@ -89,20 +89,20 @@ export class PatronProfileComponent implements OnInit {
     loan: {
       loaded: false,
       count: 0,
-      title: this.translateService.instant('Loans'),
+      title: this.transloco.translate('Loans'),
       order: 0,
-      tooltip: this.translateService.instant('Fees to date'),
+      tooltip: this.transloco.translate('Fees to date'),
       display: true,
     },
     request: {
       loaded: false,
       count: 0,
-      title: this.translateService.instant('Requests'),
+      title: this.transloco.translate('Requests'),
       order: 1,
       display: true,
     },
     fee: {
-      title: this.translateService.instant('Fees'),
+      title: this.transloco.translate('Fees'),
       order: 2,
       feeTotal: 0,
       display: true,
@@ -110,19 +110,19 @@ export class PatronProfileComponent implements OnInit {
     illRequest: {
       loaded: false,
       count: 0,
-      title: this.translateService.instant('Interlibrary loan'),
+      title: this.transloco.translate('Interlibrary loan'),
       order: 4,
       display: true,
     },
     history: {
       loaded: false,
       count: 0,
-      title: this.translateService.instant('History'),
+      title: this.transloco.translate('History'),
       order: 3,
       display: true,
     },
     personalDetails: {
-      title: this.translateService.instant('Personal details'),
+      title: this.transloco.translate('Personal details'),
       order: 5,
       display: true,
     },

@@ -9,23 +9,23 @@ import {
 } from '@app/admin/shared/preview-email/component/preview-email/preview-email.component';
 import { IPreview, ISuggestions, ITypeEmail } from '@app/admin/shared/preview-email/IPreviewInterface';
 import { Tools } from '@app/admin/shared/preview-email/utils/tools';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { DynamicDialogConfig, DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
 import { Message } from '@openng/optimus-ui/message';
-import { CONFIG, NgCoreTranslateService } from '@rero/ng-core';
+import { CONFIG } from '@rero/ng-core';
 
 @Component({
   selector: 'admin-issue-email',
   templateUrl: './issue-email.component.html',
-  imports: [PreviewEmailComponent, TranslatePipe, Message],
+  imports: [PreviewEmailComponent, TranslocoPipe, Message],
 })
 export class IssueEmailComponent {
   private messageService: MessageService = inject(MessageService);
   private dynamicDialogConfig: DynamicDialogConfig = inject(DynamicDialogConfig);
   private dynamicDialogRef: DynamicDialogRef = inject(DynamicDialogRef);
   private itemApiService: ItemApiService = inject(ItemApiService);
-  private translateService: NgCoreTranslateService = inject(NgCoreTranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   private record = this.dynamicDialogConfig.data.record;
 
@@ -48,8 +48,8 @@ export class IssueEmailComponent {
           this.closeDialog(this.record);
           this.messageService.add({
             severity: 'error',
-            summary: this.translateService.instant('Claim'),
-            detail: this.translateService.instant(`An error has occurred.<br><em>Error: ${data.error}</em>`),
+            summary: this.transloco.translate('Claim'),
+            detail: this.transloco.translate(`An error has occurred.<br><em>Error: ${data.error}</em>`),
             sticky: true,
             closable: true,
           });
@@ -61,8 +61,8 @@ export class IssueEmailComponent {
       error: () =>
         this.messageService.add({
           severity: 'error',
-          summary: this.translateService.instant('Claim'),
-          detail: this.translateService.instant('An error has occurred'),
+          summary: this.transloco.translate('Claim'),
+          detail: this.transloco.translate('An error has occurred'),
           sticky: true,
           closable: true,
         }),
@@ -74,16 +74,16 @@ export class IssueEmailComponent {
       if (result) {
         this.messageService.add({
           severity: 'success',
-          summary: this.translateService.instant('Claim'),
-          detail: this.translateService.instant('A new claim has been created.'),
+          summary: this.transloco.translate('Claim'),
+          detail: this.transloco.translate('A new claim has been created.'),
           life: CONFIG.MESSAGE_LIFE,
         });
         this.itemApiService.getItem(this.record.metadata.pid).subscribe((record: any) => this.closeDialog(record));
       } else {
         this.messageService.add({
           severity: 'error',
-          summary: this.translateService.instant('Claim'),
-          detail: this.translateService.instant('An error has occurred. Please try again.'),
+          summary: this.transloco.translate('Claim'),
+          detail: this.transloco.translate('An error has occurred. Please try again.'),
           sticky: true,
           closable: true,
         });

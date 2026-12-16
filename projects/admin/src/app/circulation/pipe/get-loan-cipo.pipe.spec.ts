@@ -7,8 +7,8 @@ import { TestBed } from '@angular/core/testing';
 import { CircPolicy } from '@app/admin/classes/circ-policy';
 import { Loan, LoanState } from '@app/admin/classes/loans';
 import { LoanService } from '@app/admin/service/loan.service';
-import { provideTranslateService } from '@ngx-translate/core';
 import { ConfirmationService } from '@openng/optimus-ui/api';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { of } from 'rxjs';
 
 import { GetLoanCipoPipe } from './get-loan-cipo.pipe';
@@ -38,7 +38,7 @@ describe('GetLoanCipoPipe', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         GetLoanCipoPipe,
         LoanService,
         ConfirmationService,

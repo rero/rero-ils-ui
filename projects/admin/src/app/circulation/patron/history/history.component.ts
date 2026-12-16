@@ -3,7 +3,7 @@
 
 import { Component, inject } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { CardModule } from '@openng/optimus-ui/card';
 import { RecordService } from '@rero/ng-core';
 import { OperationLogsApiService } from '@rero/shared';
@@ -15,7 +15,7 @@ import { HistoryLogComponent } from './history-log/history-log.component';
 @Component({
   selector: 'admin-history',
   templateUrl: './history.component.html',
-  imports: [HistoryLogComponent, TranslatePipe, CardModule],
+  imports: [HistoryLogComponent, TranslocoPipe, CardModule],
 })
 export class HistoryComponent {
   private operationLogsApiService: OperationLogsApiService = inject(OperationLogsApiService);

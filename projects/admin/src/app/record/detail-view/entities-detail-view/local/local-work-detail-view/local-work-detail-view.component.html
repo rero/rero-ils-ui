@@ -7,12 +7,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <admin-entities-local-global [record]="record()">
   <!-- TITLE -->
   @if (record().title) {
-    <dt>{{ 'Title' | translate }}</dt>
+    <dt>{{ 'Title' | transloco }}</dt>
     <dd>{{ record().title }}</dd>
   }
   <!-- CREATOR -->
   @if (record().creator) {
-    <dt>{{ 'Creator' | translate }}</dt>
+    <dt>{{ 'Creator' | transloco }}</dt>
     <dd>{{ record().creator }}</dd>
   }
 </admin-entities-local-global>

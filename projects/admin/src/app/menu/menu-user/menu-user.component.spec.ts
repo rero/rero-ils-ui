@@ -4,9 +4,10 @@ import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MenuItem } from '@openng/optimus-ui/api';
 import { MenubarModule } from '@openng/optimus-ui/menubar';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { AppStore } from '@rero/shared';
 
 import { MENU_IDS } from '../menu-definition/menu-ids';
@@ -17,7 +18,7 @@ import { MenuUserComponent } from './menu-user.component';
 describe('AppMenuUserComponent', () => {
   let component: MenuUserComponent;
   let fixture: ComponentFixture<MenuUserComponent>;
-  let translateService: TranslateService;
+  let transloco: TranslocoService;
 
   beforeAll(() => {
     vi.stubGlobal('matchMedia', (query: string) => ({
@@ -101,13 +102,13 @@ describe('AppMenuUserComponent', () => {
       label: 'french',
       code: 'fr',
       id: 'lang-fr',
-      styleClass: translateService?.getCurrentLang() === 'fr' ? 'ui:font-bold' : '',
+      styleClass: transloco?.getActiveLang() === 'fr' ? 'ui:font-bold' : '',
     },
     {
       label: 'English',
       code: 'en',
       id: 'lang-en',
-      styleClass: translateService?.getCurrentLang() === 'en' ? 'ui:font-bold' : '',
+      styleClass: transloco?.getActiveLang() === 'en' ? 'ui:font-bold' : '',
     },
   ]);
 
@@ -127,21 +128,21 @@ describe('AppMenuUserComponent', () => {
     await TestBed.configureTestingModule({
       imports: [MenubarModule, MenuUserComponent],
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         { provide: MenuStore, useValue: menuStoreSpy },
         { provide: MenuTranslateService, useValue: menuTranslateServiceSpy },
         { provide: AppStore, useValue: appStoreSpy },
         { provide: Router, useValue: routerSpy },
-        TranslateService,
+        TranslocoService,
       ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(MenuUserComponent);
     component = fixture.componentInstance;
 
-    translateService = TestBed.inject(TranslateService);
+    transloco = TestBed.inject(TranslocoService);
     fixture.detectChanges();
-    translateService.use('en');
+    transloco.setActiveLang('en');
   });
 
   it('should create', () => {
@@ -181,7 +182,7 @@ describe('AppMenuUserComponent', () => {
         .items.find((item: MenuItem) => item.id === 'lang-en').styleClass,
     ).toEqual('ui:font-bold');
 
-    translateService.use('fr');
+    transloco.setActiveLang('fr');
     fixture.detectChanges();
     expect(
       component

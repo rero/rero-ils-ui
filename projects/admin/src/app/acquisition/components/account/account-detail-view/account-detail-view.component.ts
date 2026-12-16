@@ -6,7 +6,7 @@ import { AsyncPipe, CurrencyPipe, NgClass } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { MessageModule } from '@openng/optimus-ui/message';
 import { PanelModule } from '@openng/optimus-ui/panel';
 import { GetRecordPipe } from '@rero/ng-core';
@@ -25,7 +25,7 @@ import { NegativeAmountPipe } from '../../../pipes/negative-amount.pipe';
     AsyncPipe,
     CurrencyPipe,
     GetRecordPipe,
-    TranslatePipe,
+    TranslocoPipe,
     NegativeAmountPipe,
     MessageModule,
     PanelModule,

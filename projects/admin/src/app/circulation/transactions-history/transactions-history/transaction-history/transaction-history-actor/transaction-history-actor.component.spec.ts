@@ -10,7 +10,7 @@ import {
   TransactionScan,
 } from '@app/admin/circulation/model/circulation.model';
 import { Item } from '@app/admin/classes/items';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { ItemStatus } from '@rero/shared';
 
 import { TransactionHistoryActorComponent } from './transaction-history-actor.component';
@@ -47,7 +47,7 @@ describe('TransactionHistoryActorComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [TransactionHistoryActorComponent],
-      providers: [provideTranslateService(), provideRouter([])],
+      providers: [provideCoreTranslateTesting(), provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TransactionHistoryActorComponent);

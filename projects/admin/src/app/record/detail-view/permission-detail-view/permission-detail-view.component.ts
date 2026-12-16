@@ -4,7 +4,7 @@
 import { NgClass } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { InputText } from '@openng/optimus-ui/inputtext';
 
 import { PermissionApiService } from '../../../api/permission-api.service';
@@ -17,7 +17,7 @@ type IRole = {
 @Component({
   selector: 'admin-permission-detail-view',
   templateUrl: './permission-detail-view.component.html',
-  imports: [InputText, NgClass, TranslatePipe],
+  imports: [InputText, NgClass, TranslocoPipe],
 })
 export class PermissionDetailViewComponent {
   private readonly permissionApiService = inject(PermissionApiService);

@@ -4,7 +4,7 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { getTagSeverityFromStatus } from '@app/admin/utils/utils';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { Tag } from '@openng/optimus-ui/tag';
@@ -24,7 +24,7 @@ import { JournalVolumePipe, OpenCloseButtonComponent } from '@rero/shared';
     Nl2brPipe,
     TruncateTextPipe,
     JournalVolumePipe,
-    TranslatePipe,
+    TranslocoPipe,
   ],
 })
 export class IllRequestItemComponent {

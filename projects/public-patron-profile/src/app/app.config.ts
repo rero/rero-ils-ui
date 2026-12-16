@@ -12,12 +12,18 @@ import {
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { patronProfileRoutes } from '@app/public-search/routes/patron-profile-routes';
+import { TranslocoService } from '@jsverse/transloco';
 import { provideLoadingBarInterceptor } from '@ngx-loading-bar/http-client';
-import { provideTranslateLoader, provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
 import { provideOptimus } from '@openng/optimus-ui/config';
-import { CoreConfigService, NgCoreTranslateService, optimusUIConfig, TranslateLanguageService } from '@rero/ng-core';
-import { AppTranslateLanguageService, AppTranslateLoader, AppTranslateService } from '@rero/shared';
+import {
+  CoreConfigService,
+  optimusUIConfig,
+  provideCore,
+  TranslateLanguageService,
+  withTranslations,
+} from '@rero/ng-core';
+import { APP_LANGUAGES, APP_LOCALES, AppTranslateLanguageService, AppTranslateLoader } from '@rero/shared';
 
 import { AppConfigService } from './app-config-service.service';
 import { AppInitializerService } from './app-initializer.service';
@@ -27,11 +33,8 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     provideRouter(patronProfileRoutes),
     provideHttpClient(withInterceptorsFromDi()),
+    provideCore(withTranslations({ availableLangs: APP_LANGUAGES, loader: AppTranslateLoader, locales: APP_LOCALES })),
     provideOptimus(optimusUIConfig),
-    provideTranslateService({
-      loader: provideTranslateLoader(AppTranslateLoader),
-    }),
-    { provide: NgCoreTranslateService, useExisting: AppTranslateService },
     { provide: TranslateLanguageService, useExisting: AppTranslateLanguageService },
     provideLoadingBarInterceptor(),
     provideAppInitializer(() => {
@@ -43,11 +46,10 @@ export const appConfig: ApplicationConfig = {
       useFactory: (s: PlatformLocation) => s.getBaseHrefFromDOM(),
       deps: [PlatformLocation],
     },
-    { provide: TranslateService, useExisting: NgCoreTranslateService },
     {
       provide: LOCALE_ID,
-      useFactory: (translate: TranslateService) => translate.getCurrentLang(),
-      deps: [TranslateService],
+      useFactory: (transloco: TranslocoService) => transloco.getActiveLang(),
+      deps: [TranslocoService],
     },
     { provide: CoreConfigService, useExisting: AppConfigService },
     ConfirmationService,

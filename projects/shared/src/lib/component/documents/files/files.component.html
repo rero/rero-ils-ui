@@ -9,7 +9,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     @if (collections().length) {
       <div class="ui:flex ui:gap-2">
         @for (collection of collections(); track collection) {
-          <p-tag severity="info" [title]="'Digital collection' | translate">
+          <p-tag severity="info" [title]="'Digital collection' | transloco">
             <i class="fa-solid fa-bookmark"></i>
             @if (useHref()) {
               <a role="link" tabindex="0" [href]="getHref(collection)">{{ collection }}</a>
@@ -30,7 +30,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               id="filter"
               type="text"
               pInputText
-              [placeholder]="'filter' | translate"
+              [placeholder]="'filter' | transloco"
               [ngModel]="filterText()"
               (ngModelChange)="filterText.set($event)" />
             <p-inputgroup-addon>

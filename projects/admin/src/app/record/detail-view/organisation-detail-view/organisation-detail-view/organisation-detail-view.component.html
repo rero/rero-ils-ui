@@ -14,19 +14,19 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <dl class="metadata">
           @if (metadata.code) {
             <dt>
-              <i class="fa-solid fa-code"></i>&nbsp;<span>{{ 'Code' | translate }}</span>
+              <i class="fa-solid fa-code"></i>&nbsp;<span>{{ 'Code' | transloco }}</span>
             </dt>
             <dd>{{ metadata.code }}</dd>
           }
           @if (metadata.address) {
             <dt>
-              <i class="fa-solid fa-house"></i>&nbsp;<span>{{ 'Address' | translate }}</span>
+              <i class="fa-solid fa-house"></i>&nbsp;<span>{{ 'Address' | transloco }}</span>
             </dt>
             <dd>{{ metadata.address }}</dd>
           }
           @if (metadata.default_currency) {
             <dt>
-              <i class="fa-solid fa-money-bill-wave"></i>&nbsp;<span>{{ 'Default currency' | translate }}</span>
+              <i class="fa-solid fa-money-bill-wave"></i>&nbsp;<span>{{ 'Default currency' | transloco }}</span>
             </dt>
             <dd>{{ metadata.default_currency }}</dd>
           }
@@ -42,7 +42,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <p-accordion-header>
         <div class="ui:flex ui:w-full ui:items-center ui:justify-between ui:mr-2">
           <div>
-            <i class="fa-solid fa-user-xmark"></i>&nbsp;<span>{{ 'Patron cleanup configuration' | translate }}</span>
+            <i class="fa-solid fa-user-xmark"></i>&nbsp;<span>{{ 'Patron cleanup configuration' | transloco }}</span>
           </div>
         </div>
       </p-accordion-header>
@@ -51,15 +51,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           @if (metadata.patron_cleanup; as cleanup) {
             <dl class="metadata">
               @if (cleanup.expiration_years) {
-                <dt>{{ 'Expiration threshold (years)' | translate }}</dt>
+                <dt>{{ 'Expiration threshold (years)' | transloco }}</dt>
                 <dd>{{ cleanup.expiration_years }}</dd>
               }
               @if (cleanup.inactivity_years) {
-                <dt>{{ 'Inactivity threshold (years)' | translate }}</dt>
+                <dt>{{ 'Inactivity threshold (years)' | transloco }}</dt>
                 <dd>{{ cleanup.inactivity_years }}</dd>
               }
               @if (cleanup.excluded_patron_types?.length) {
-                <dt>{{ 'Excluded patron types' | translate }}</dt>
+                <dt>{{ 'Excluded patron types' | transloco }}</dt>
                 <dd>{{ cleanup.excluded_patron_types.join(', ') }}</dd>
               }
             </dl>
@@ -76,7 +76,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <p-accordion-header>
             <div class="ui:flex ui:w-full ui:items-center ui:justify-between ui:mr-2">
               <div>
-                <i class="fa-solid fa-bullhorn"></i>&nbsp;<span>{{ 'Slogan' | translate }}</span>
+                <i class="fa-solid fa-bullhorn"></i>&nbsp;<span>{{ 'Slogan' | transloco }}</span>
               </div>
             </div>
           </p-accordion-header>
@@ -102,7 +102,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <p-accordion-header>
             <div class="ui:flex ui:w-full ui:items-center ui:justify-between ui:mr-2">
               <div>
-                <i class="fa-solid fa-magnifying-glass"></i>&nbsp;<span>{{ 'Placeholder' | translate }}</span>
+                <i class="fa-solid fa-magnifying-glass"></i>&nbsp;<span>{{ 'Placeholder' | transloco }}</span>
               </div>
             </div>
           </p-accordion-header>
@@ -129,7 +129,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             <p-accordion-panel [value]="block.key">
               <p-accordion-header>
                 <div class="ui:flex ui:w-full ui:items-center ui:justify-between ui:mr-2">
-                  <div><i class="fa-solid fa-table-cells-large"></i>&nbsp;<span [translate]="block.label"></span></div>
+                  <div>
+                    <i class="fa-solid fa-table-cells-large"></i>&nbsp;<span>{{ block.label | transloco }}</span>
+                  </div>
                 </div>
               </p-accordion-header>
               <p-accordion-content>

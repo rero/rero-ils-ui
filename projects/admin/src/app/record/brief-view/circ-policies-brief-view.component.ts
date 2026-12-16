@@ -3,7 +3,7 @@
 
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
 import { Nl2brPipe } from '@rero/ng-core';
@@ -16,9 +16,9 @@ import { Nl2brPipe } from '@rero/ng-core';
         <a [routerLink]="[detailUrl().link]">{{ record().metadata.name }}</a>
         <p-tag class="ui:align-bottom" severity="secondary">
           @if (record().metadata.policy_library_level) {
-            {{ 'Library' | translate }}
+            {{ 'Library' | transloco }}
           } @else {
-            {{ 'Organisation' | translate }}
+            {{ 'Organisation' | transloco }}
           }
         </p-tag>
       </div>
@@ -27,7 +27,7 @@ import { Nl2brPipe } from '@rero/ng-core';
       <span [innerHtml]="record().metadata.description | nl2br"></span>
     }
   `,
-  imports: [RouterLink, Bind, Tag, TranslatePipe, Nl2brPipe],
+  imports: [RouterLink, Bind, Tag, TranslocoPipe, Nl2brPipe],
 })
 export class CircPoliciesBriefViewComponent {
   record = input<any>();

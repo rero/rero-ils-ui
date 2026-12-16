@@ -4,8 +4,8 @@ import { CurrencyPipe } from '@angular/common';
 import { Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { HotkeysService } from '@ngneat/hotkeys';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MenuItem } from '@openng/optimus-ui/api';
 import { BadgeModule } from '@openng/optimus-ui/badge';
 import { Bind } from '@openng/optimus-ui/bind';
@@ -31,7 +31,7 @@ import { CardComponent } from '../card/card.component';
     RouterLink,
     RouterOutlet,
     CurrencyPipe,
-    TranslatePipe,
+    TranslocoPipe,
     BadgeModule,
     TransactionsHistoryDialogComponent,
   ],
@@ -41,7 +41,7 @@ export class MainComponent {
   private router: Router = inject(Router);
   protected appStore = inject(AppStore);
   private hotKeysService: HotkeysService = inject(HotkeysService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   protected store = inject(CirculationStore);
 
@@ -56,32 +56,32 @@ export class MainComponent {
     const items: MenuItem[] = [
       {
         id: 'loan',
-        label: this.translateService.instant('On loan'),
+        label: this.transloco.translate('On loan'),
         routerLink: ['/circulation', 'patron', barcode, 'loan'],
       },
       {
         id: 'pickup',
-        label: this.translateService.instant('To pick up'),
+        label: this.transloco.translate('To pick up'),
         routerLink: ['/circulation', 'patron', barcode, 'pickup'],
       },
       {
         id: 'pending',
-        label: this.translateService.instant('Pending'),
+        label: this.transloco.translate('Pending'),
         routerLink: ['/circulation', 'patron', barcode, 'pending'],
       },
       {
         id: 'ill',
-        label: this.translateService.instant('Interlibrary loan'),
+        label: this.transloco.translate('Interlibrary loan'),
         routerLink: ['/circulation', 'patron', barcode, 'ill'],
       },
       {
         id: 'profile',
-        label: this.translateService.instant('Profile'),
+        label: this.transloco.translate('Profile'),
         routerLink: ['/circulation', 'patron', barcode, 'profile'],
       },
       {
         id: 'fees',
-        label: this.translateService.instant('Fees'),
+        label: this.transloco.translate('Fees'),
         routerLink: ['/circulation', 'patron', barcode, 'fees'],
         severity: 'warn',
         withCurrency: true,
@@ -90,7 +90,7 @@ export class MainComponent {
     if (patron.keep_history) {
       items.push({
         id: 'history',
-        label: this.translateService.instant('History'),
+        label: this.transloco.translate('History'),
         routerLink: ['/circulation', 'patron', barcode, 'history'],
       });
     }
@@ -108,31 +108,31 @@ export class MainComponent {
   readonly shortcuts = computed(() => {
     const patron = this.store.patron();
     if (!patron) return [];
-    const group = this.translateService.instant('Patron profile shortcuts');
+    const group = this.transloco.translate('Patron profile shortcuts');
     const nav = (tab: string) => () => this.router.navigate(['/circulation', 'patron', this.barcode(), tab]);
     const base = [
       {
         keys: '1',
         group,
-        description: this.translateService.instant('Go to "circulation" tab'),
+        description: this.transloco.translate('Go to "circulation" tab'),
         callback: nav('loan'),
       },
-      { keys: '2', group, description: this.translateService.instant('Go to "pickup" tab'), callback: nav('pickup') },
-      { keys: '3', group, description: this.translateService.instant('Go to "pending" tab'), callback: nav('pending') },
-      { keys: '4', group, description: this.translateService.instant('Go to "ILL" tab'), callback: nav('ill') },
+      { keys: '2', group, description: this.transloco.translate('Go to "pickup" tab'), callback: nav('pickup') },
+      { keys: '3', group, description: this.transloco.translate('Go to "pending" tab'), callback: nav('pending') },
+      { keys: '4', group, description: this.transloco.translate('Go to "ILL" tab'), callback: nav('ill') },
       {
         keys: '5',
         group,
-        description: this.translateService.instant('Go to "patron profile" tab'),
+        description: this.transloco.translate('Go to "patron profile" tab'),
         callback: nav('profile'),
       },
-      { keys: '6', group, description: this.translateService.instant('Go to "fees" tab'), callback: nav('fees') },
+      { keys: '6', group, description: this.transloco.translate('Go to "fees" tab'), callback: nav('fees') },
     ];
     if (patron.keep_history) {
       base.push({
         keys: '7',
         group,
-        description: this.translateService.instant('Go to "history" tab'),
+        description: this.transloco.translate('Go to "history" tab'),
         callback: nav('history'),
       });
     }
