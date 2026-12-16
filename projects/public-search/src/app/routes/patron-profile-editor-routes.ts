@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Routes } from '@angular/router';
 import { registerFormlyExtension } from '@app/admin/acquisition/formly/extension';
+import { TranslocoService } from '@jsverse/transloco';
 import { FORMLY_CONFIG, provideFormlyCore } from '@ngx-formly/core';
-import { _, TranslateService } from '@ngx-translate/core';
+import { _ } from '@rero/ng-core';
 import { registerNgCoreFormlyExtension, withNgCoreFormly } from '@rero/ng-core/editor';
 
 import {
@@ -27,13 +28,13 @@ export const patronProfileEditorRoutes: Routes = [
         provide: FORMLY_CONFIG,
         multi: true,
         useFactory: registerNgCoreFormlyExtension,
-        deps: [TranslateService],
+        deps: [TranslocoService],
       },
       {
         provide: FORMLY_CONFIG,
         multi: true,
         useFactory: registerFormlyExtension,
-        deps: [TranslateService],
+        deps: [TranslocoService],
       },
     ],
     children: [

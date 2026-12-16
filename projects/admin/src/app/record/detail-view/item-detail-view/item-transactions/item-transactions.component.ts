@@ -4,7 +4,7 @@
 import { Component, computed, DestroyRef, effect, inject, input, output, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { LoanService } from '@app/admin/service/loan.service';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -20,13 +20,13 @@ import { ItemTransactionComponent } from '../item-transaction/item-transaction.c
 @Component({
   selector: 'admin-item-transactions',
   templateUrl: './item-transactions.component.html',
-  imports: [Bind, Panel, PermissionsDirective, ItemTransactionComponent, Button, TranslatePipe],
+  imports: [Bind, Panel, PermissionsDirective, ItemTransactionComponent, Button, TranslocoPipe],
 })
 export class ItemTransactionsComponent {
   private messageService: MessageService = inject(MessageService);
   private dialogService: DialogService = inject(DialogService);
   private loanService: LoanService = inject(LoanService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private appStore = inject(AppStore);
 
   readonly itemPid = input<string>();
@@ -58,7 +58,7 @@ export class ItemTransactionsComponent {
    */
   addRequest(): void {
     const ref = this.dialogService.open(ItemRequestComponent, {
-      header: this.translateService.instant('Item request'),
+      header: this.transloco.translate('Item request'),
       modal: true,
       width: '40vw',
       closable: true,
@@ -82,8 +82,8 @@ export class ItemTransactionsComponent {
       .subscribe((_itemData: any) => {
         this.messageService.add({
           severity: 'warn',
-          summary: this.translateService.instant('Request'),
-          detail: this.translateService.instant('The pending request has been cancelled.'),
+          summary: this.transloco.translate('Request'),
+          detail: this.transloco.translate('The pending request has been cancelled.'),
           life: CONFIG.MESSAGE_LIFE,
         });
         this.requestEvent.emit(null);
@@ -101,8 +101,8 @@ export class ItemTransactionsComponent {
       .subscribe((_result) => {
         this.messageService.add({
           severity: 'success',
-          summary: this.translateService.instant('Request'),
-          detail: this.translateService.instant('The pickup location has been changed.'),
+          summary: this.transloco.translate('Request'),
+          detail: this.transloco.translate('The pickup location has been changed.'),
           life: CONFIG.MESSAGE_LIFE,
         });
         this._refreshRequestList();

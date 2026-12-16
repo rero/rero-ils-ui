@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Routes } from '@angular/router';
-import { _ } from '@ngx-translate/core';
+import { _ } from '@rero/ng-core';
 
 import { PatronProfileComponent } from '../patron-profile/patron-profile.component';
 

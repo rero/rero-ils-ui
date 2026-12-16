@@ -4,7 +4,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { NavigationEnd, Router, RouterModule, RouterStateSnapshot } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { filter, firstValueFrom } from 'rxjs';
 
 import { ErrorPageComponent } from '../../../error/error-page/error-page.component';
@@ -26,7 +26,7 @@ describe('canAddAccountGuard', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [RouterModule.forRoot(routes)],
-      providers: [provideTranslateService(), provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideCoreTranslateTesting(), provideHttpClient(), provideHttpClientTesting()],
     });
     router = TestBed.inject(Router);
   });

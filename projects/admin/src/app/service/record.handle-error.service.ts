@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { RecordHandleErrorService as CoreRecordHandleErrorService } from '@rero/ng-core';
 import { NgxSpinnerService } from 'ngx-spinner';
@@ -14,7 +14,7 @@ import { NEVER, Observable } from 'rxjs';
 export class RecordHandleErrorService extends CoreRecordHandleErrorService {
   private spinner: NgxSpinnerService = inject(NgxSpinnerService);
   private messageService = inject(MessageService);
-  protected translateService: TranslateService = inject(TranslateService);
+  protected transloco: TranslocoService = inject(TranslocoService);
 
   /**
    * Http handle Error
@@ -26,8 +26,8 @@ export class RecordHandleErrorService extends CoreRecordHandleErrorService {
     if (resourceName?.startsWith('import_')) {
       this.messageService.add({
         severity: 'error',
-        summary: this.translateService.instant('Import from the web'),
-        detail: this.translateService.instant(
+        summary: this.transloco.translate('Import from the web'),
+        detail: this.transloco.translate(
           'Your request to the external server has failed. Try again later ({{ statusCode }}).',
           {
             statusCode: error.status,

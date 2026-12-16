@@ -13,25 +13,25 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <h1>{{ rec.name }}</h1>
         <dl class="metadata">
           <dt>
-            <i class="fa-solid fa-code"></i>&nbsp;<span>{{ 'Code' | translate }}</span>
+            <i class="fa-solid fa-code"></i>&nbsp;<span>{{ 'Code' | transloco }}</span>
           </dt>
           <dd>{{ rec.code }}</dd>
           @if (rec.email) {
             <dt>
-              <i class="fa-solid fa-at"></i>&nbsp;<span>{{ 'Email' | translate }}</span>
+              <i class="fa-solid fa-at"></i>&nbsp;<span>{{ 'Email' | transloco }}</span>
             </dt>
             <dd>{{ rec.email }}</dd>
           }
           @if (rec.address) {
             <dt>
-              <i class="fa-solid fa-house"></i>&nbsp;<span>{{ 'Address' | translate }}</span>
+              <i class="fa-solid fa-house"></i>&nbsp;<span>{{ 'Address' | transloco }}</span>
             </dt>
             <dd>{{ rec.address }}</dd>
           }
           <dt>
-            <i class="fa-solid fa-language"></i>&nbsp;<span>{{ 'Language' | translate }}</span>
+            <i class="fa-solid fa-language"></i>&nbsp;<span>{{ 'Language' | transloco }}</span>
           </dt>
-          <dd>{{ 'lang_' + rec.communication_language | translate | ucfirst }}</dd>
+          <dd>{{ 'lang_' + rec.communication_language | transloco | ucfirst }}</dd>
         </dl>
       </div>
     </div>
@@ -43,12 +43,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <p-accordion-header>
         <div class="ui:flex ui:w-full ui:items-center ui:justify-between ui:mr-2">
           <div>
-            <i class="fa-solid fa-location-dot"></i>&nbsp;<span>{{ 'Locations' | translate }}</span>
+            <i class="fa-solid fa-location-dot"></i>&nbsp;<span>{{ 'Locations' | transloco }}</span>
           </div>
           <p-button
             [hidden]="!(isUserCanAddLocation() && locTab.active())"
             icon="fa-regular fa-square-plus"
-            [label]="'Add' | translate"
+            [label]="'Add' | transloco"
             outlined
             [routerLink]="['/', 'records', 'locations', 'new']"
             [queryParams]="{ library: rec.pid }"
@@ -65,7 +65,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             }
           </ul>
         } @else {
-          <p>{{ 'no location' | translate }}</p>
+          <p>{{ 'no location' | transloco }}</p>
         }
       </p-accordion-content>
     </p-accordion-panel>
@@ -75,7 +75,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <div class="ui:flex ui:w-full ui:items-center ui:justify-between ui:mr-2">
           <div>
             <i class="fa-regular fa-clock"></i>&nbsp;
-            <span>{{ 'Opening Hours' | translate }}</span>
+            <span>{{ 'Opening Hours' | transloco }}</span>
           </div>
           <div class="ui:flex ui:gap-1">
             @for (day of rec.opening_hours; track $index) {
@@ -103,7 +103,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <div class="ui:flex ui:w-full ui:items-center ui:justify-between ui:mr-2">
             <div>
               <i class="fa-solid fa-triangle-exclamation"></i>&nbsp;
-              <span>{{ 'Exceptions (holidays, etc.)' | translate }}</span>
+              <span>{{ 'Exceptions (holidays, etc.)' | transloco }}</span>
             </div>
             <p-badge [value]="rec.exception_dates.length" />
           </div>
@@ -124,7 +124,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <p-accordion-header>
         <div>
           <i class="fa-regular fa-envelope"></i>&nbsp;
-          <span>{{ 'Notification settings' | translate }}</span>
+          <span>{{ 'Notification settings' | transloco }}</span>
         </div>
       </p-accordion-header>
       <p-accordion-content>
@@ -132,12 +132,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           @if (rec.notification_settings; as notificationSettings) {
             <dl class="metadata">
               @for (setting of notificationSettings; track $index) {
-                <dt>{{ setting.type | translate | ucfirst }}</dt>
+                <dt>{{ setting.type | transloco | ucfirst }}</dt>
                 <dd>
                   {{ setting.email }}
                   @if (setting.delay) {
-                    ; {{ 'Delay' | translate }}: {{ setting.delay }}
-                    {{ setting.delay > 1 ? ('minutes' | translate) : ('minute' | translate) }}
+                    ; {{ 'Delay' | transloco }}: {{ setting.delay }}
+                    {{ setting.delay > 1 ? ('minutes' | transloco) : ('minute' | transloco) }}
                   }
                 </dd>
               }
@@ -151,7 +151,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <p-accordion-header>
         <div>
           <i class="fa-solid fa-cart-arrow-down ui:mr-2"></i>&nbsp;
-          <span>{{ 'Acquisition settings' | translate }}</span>
+          <span>{{ 'Acquisition settings' | transloco }}</span>
         </div>
       </p-accordion-header>
       <p-accordion-content>
@@ -160,7 +160,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             <p-divider align="left">
               <div>
                 <i class="fa-solid fa-book"></i>&nbsp;
-                <span>{{ 'Default acquisition settings' | translate }}</span>
+                <span>{{ 'Default acquisition settings' | transloco }}</span>
               </div>
             </p-divider>
             <div class="ui:grid ui:grid-cols-12 ui:gap-4">
@@ -168,7 +168,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <ng-container
                   [ngTemplateOutlet]="address_block"
                   [ngTemplateOutletContext]="{
-                    label: 'Shipping informations' | translate,
+                    label: 'Shipping informations' | transloco,
                     data: acqInfos,
                     icon: 'fa-solid fa-truck-fast',
                   }" />
@@ -177,7 +177,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <ng-container
                   [ngTemplateOutlet]="address_block"
                   [ngTemplateOutletContext]="{
-                    label: 'Billing informations' | translate,
+                    label: 'Billing informations' | transloco,
                     data: acqInfos,
                     icon: 'fa-solid fa-money-bill-wave',
                   }" />
@@ -188,7 +188,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             <p-divider align="left">
               <div>
                 <i class="fa-solid fa-newspaper"></i>&nbsp;
-                <span>{{ 'Serial acquisition settings' | translate }}</span>
+                <span>{{ 'Serial acquisition settings' | transloco }}</span>
               </div>
             </p-divider>
             <div class="ui:grid ui:grid-cols-12 ui:gap-4 ui:justify-start">
@@ -196,7 +196,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <ng-container
                   [ngTemplateOutlet]="address_block"
                   [ngTemplateOutletContext]="{
-                    label: 'Shipping informations' | translate,
+                    label: 'Shipping informations' | transloco,
                     data: acqInfos,
                     icon: 'fa-solid fa-truck-fast',
                   }" />
@@ -205,7 +205,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <ng-container
                   [ngTemplateOutlet]="address_block"
                   [ngTemplateOutletContext]="{
-                    label: 'Billing informations' | translate,
+                    label: 'Billing informations' | transloco,
                     data: acqInfos,
                     icon: 'fa-solid fa-money-bill-wave',
                   }" />
@@ -222,7 +222,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <div class="ui:flex ui:w-full ui:items-center ui:justify-between ui:mr-2">
             <div>
               <i class="fa-solid fa-wrench ui:mr-2"></i>&nbsp;
-              <span>{{ 'Rollover settings' | translate }}</span>
+              <span>{{ 'Rollover settings' | transloco }}</span>
             </div>
             <i
               class="fa-solid"
@@ -235,8 +235,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <p-accordion-content>
           <div class="ui:mt-2 ui:mx-2">
             <dl class="metadata">
-              <dt>{{ 'Account transfer' | translate }}</dt>
-              <dd>{{ rec.rollover_settings.account_transfer | translate }}</dd>
+              <dt>{{ 'Account transfer' | transloco }}</dt>
+              <dd>{{ rec.rollover_settings.account_transfer | transloco }}</dd>
             </dl>
           </div>
         </p-accordion-content>

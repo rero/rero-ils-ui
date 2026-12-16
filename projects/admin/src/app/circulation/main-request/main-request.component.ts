@@ -3,16 +3,23 @@
 import { Component, computed, inject, Injector, linkedSignal, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { _, TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Select } from '@openng/optimus-ui/select';
 import { ToggleSwitch } from '@openng/optimus-ui/toggleswitch';
-import { CONFIG, ExportButtonComponent, IExportOption, SearchInputComponent } from '@rero/ng-core';
+import {
+  _,
+  CONFIG,
+  CoreLocaleService,
+  ExportButtonComponent,
+  IExportOption,
+  SearchInputComponent,
+} from '@rero/ng-core';
 import { AppStore } from '@rero/shared';
 import { DateTime } from 'luxon';
 import { interval, of } from 'rxjs';
-import { map, startWith, switchMap } from 'rxjs/operators';
+import { startWith, switchMap } from 'rxjs/operators';
 
 import { LoanState } from '../../classes/loans';
 import { ItemsService } from '../../service/items.service';
@@ -54,7 +61,7 @@ type RequestedLoanItem = {
     ToggleSwitch,
     FormsModule,
     RequestedItemsListComponent,
-    TranslatePipe,
+    TranslocoPipe,
     Select,
     ExportButtonComponent,
   ],
@@ -62,7 +69,7 @@ type RequestedLoanItem = {
 export class MainRequestComponent {
   private appStore = inject(AppStore);
   private itemsService: ItemsService = inject(ItemsService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private messageService = inject(MessageService);
 
   // COMPONENT ATTRIBUTES ==================================================================
@@ -77,51 +84,45 @@ export class MainRequestComponent {
   ];
 
   /** options used to sort requested items list */
-  private readonly currentLanguage = toSignal(
-    this.translateService.onLangChange.pipe(
-      map(() => this.translateService.getCurrentLang()),
-      startWith(this.translateService.getCurrentLang()),
-    ),
-    { initialValue: this.translateService.getCurrentLang() },
-  );
+  private readonly currentLanguage = inject(CoreLocaleService).lang;
 
   readonly sortingCriteria = computed<SortOption[]>(() => {
     this.currentLanguage();
     return [
       {
         value: 'requestdate',
-        label: this.translateService.instant('Request date (oldest)'),
+        label: this.transloco.translate('Request date (oldest)'),
         icon: 'fa-solid fa-arrow-down-1-9',
       },
       {
         value: '-requestdate',
-        label: this.translateService.instant('Request date (newest)'),
+        label: this.transloco.translate('Request date (newest)'),
         icon: 'fa-solid fa-arrow-down-9-1',
       },
       {
         value: 'callnumber',
-        label: this.translateService.instant('Call number (A-Z)'),
+        label: this.transloco.translate('Call number (A-Z)'),
         icon: 'fa-solid fa-arrow-down-a-z',
       },
       {
         value: '-callnumber',
-        label: this.translateService.instant('Call number (Z-A)'),
+        label: this.transloco.translate('Call number (Z-A)'),
         icon: 'fa-solid fa-arrow-down-z-a',
       },
-      { value: 'location', label: this.translateService.instant('Location (A-Z)'), icon: 'fa-solid fa-arrow-down-a-z' },
+      { value: 'location', label: this.transloco.translate('Location (A-Z)'), icon: 'fa-solid fa-arrow-down-a-z' },
       {
         value: '-location',
-        label: this.translateService.instant('Location (Z-A)'),
+        label: this.transloco.translate('Location (Z-A)'),
         icon: 'fa-solid fa-arrow-down-z-a',
       },
       {
         value: 'pickuplocation',
-        label: this.translateService.instant('Pick-up location (A-Z)'),
+        label: this.transloco.translate('Pick-up location (A-Z)'),
         icon: 'fa-solid fa-arrow-down-a-z',
       },
       {
         value: '-pickuplocation',
-        label: this.translateService.instant('Pick-up location (Z-A)'),
+        label: this.transloco.translate('Pick-up location (Z-A)'),
         icon: 'fa-solid fa-arrow-down-z-a',
       },
     ];
@@ -152,7 +153,7 @@ export class MainRequestComponent {
     }
     const disabled = !this.rawItems()?.length;
     this.currentLanguage();
-    const disabled_message = disabled ? this.translateService.instant('Result list is empty.') : undefined;
+    const disabled_message = disabled ? this.transloco.translate('Result list is empty.') : undefined;
     return [
       { label: 'JSON', format: 'json' },
       { label: 'CSV', format: 'csv' },
@@ -264,8 +265,8 @@ export class MainRequestComponent {
     if (item === undefined) {
       this.messageService.add({
         severity: 'warn',
-        summary: this.translateService.instant('request'),
-        detail: this.translateService.instant('No request corresponding to the given item has been found.'),
+        summary: this.transloco.translate('request'),
+        detail: this.transloco.translate('No request corresponding to the given item has been found.'),
         life: CONFIG.MESSAGE_LIFE,
       });
       this._resetSearchInput();
@@ -279,8 +280,8 @@ export class MainRequestComponent {
         this.itemOverrides.update((overrides) => new Map(overrides).set(newItem.pid, newItem));
         this.messageService.add({
           severity: 'warn',
-          summary: this.translateService.instant('request'),
-          detail: this.translateService.instant('The item is ').concat(this.translateService.instant(newItem.status)),
+          summary: this.transloco.translate('request'),
+          detail: this.transloco.translate('The item is ').concat(this.transloco.translate(newItem.status)),
           life: CONFIG.MESSAGE_LIFE,
         });
         this._resetSearchInput();

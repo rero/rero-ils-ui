@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { I18nPluralPipe, NgClass, NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ButtonModule } from '@openng/optimus-ui/button';
 import { TagModule } from '@openng/optimus-ui/tag';
 import { TooltipModule } from '@openng/optimus-ui/tooltip';
@@ -19,7 +19,7 @@ import { PatronProfileStore } from '../../store/patron-profile.store';
   templateUrl: './patron-profile-loan.component.html',
   imports: [
     NgClass,
-    TranslatePipe,
+    TranslocoPipe,
     DateTranslatePipe,
     I18nPluralPipe,
     ArrayTranslatePipe,

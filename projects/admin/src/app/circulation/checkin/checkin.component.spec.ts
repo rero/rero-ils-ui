@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { DialogService } from '@openng/optimus-ui/dynamicdialog';
 import { RecordService } from '@rero/ng-core';
@@ -30,7 +30,7 @@ describe('CheckinComponent', () => {
         { provide: RecordService, useValue: recordService },
         { provide: ItemsService, useValue: itemsService },
         { provide: Router, useValue: {} },
-        { provide: TranslateService, useValue: { instant: (key: string) => key } },
+        { provide: TranslocoService, useValue: { translate: (key: string) => key } },
         { provide: PatronService, useValue: {} },
       ],
     });

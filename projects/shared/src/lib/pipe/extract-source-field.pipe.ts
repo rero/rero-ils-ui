@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject, Pipe, PipeTransform } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 
 import { AppStore } from '../store/app.store';
 
@@ -11,7 +11,7 @@ import { AppStore } from '../store/app.store';
 })
 export class ExtractSourceFieldPipe implements PipeTransform {
   protected appStore = inject(AppStore);
-  protected translateService: TranslateService = inject(TranslateService);
+  protected transloco: TranslocoService = inject(TranslocoService);
 
   /**
    * Transform
@@ -26,7 +26,7 @@ export class ExtractSourceFieldPipe implements PipeTransform {
     } catch {
       return null;
     }
-    const language = this.translateService.getCurrentLang();
+    const language = this.transloco.getActiveLang();
     const agentLabelOrder =
       language in contributionsLabel ? contributionsLabel[language] : contributionsLabel[contributionsLabel.fallback];
     for (const source of agentLabelOrder) {

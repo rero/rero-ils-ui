@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { ResolveFn, Routes } from '@angular/router';
 import { FormlyFieldConfig } from '@ngx-formly/core';
-import { _ } from '@ngx-translate/core';
 import {
+  _,
   ActionStatus,
   DetailComponent,
   JSONSchema7,

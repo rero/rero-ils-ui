@@ -4,7 +4,7 @@
 import { AsyncPipe, JsonPipe, KeyValuePipe } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { CallbackArrayFilterPipe, GetRecordPipe } from '@rero/ng-core';
 import {
   ContributionComponent,
@@ -18,7 +18,7 @@ import {
   selector: 'admin-collection-items',
   templateUrl: './collection-items.component.html',
   imports: [
-    TranslatePipe,
+    TranslocoPipe,
     ThumbnailComponent,
     RouterLink,
     ContributionComponent,

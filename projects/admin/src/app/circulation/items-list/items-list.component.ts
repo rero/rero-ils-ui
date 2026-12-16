@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { Component, input, output, signal } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { CardModule } from '@openng/optimus-ui/card';
@@ -14,7 +14,7 @@ import { ItemComponent } from '../item/item.component';
 @Component({
   selector: 'admin-circulation-items-list',
   templateUrl: './items-list.component.html',
-  imports: [OpenCloseButtonComponent, Bind, Button, ItemComponent, IdAttributePipe, TranslatePipe, CardModule],
+  imports: [OpenCloseButtonComponent, Bind, Button, ItemComponent, IdAttributePipe, TranslocoPipe, CardModule],
 })
 export class ItemsListComponent {
   // COMPONENT ATTRIBUTES =====================================================

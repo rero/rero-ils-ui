@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: Fondation RERO+
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 @if (items()) {
-  <h4>{{ 'Items' | translate }}</h4>
+  <h4>{{ 'Items' | transloco }}</h4>
   <ul class="ui:list-none">
     @for (item of items(); track item.pid) {
       @let itemData = item.pid | getRecord: 'items' | async;
@@ -42,20 +42,20 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 }
               </div>
               <dl class="metadata ui:mt-2">
-                <dt>{{ 'Barcode' | translate }}</dt>
+                <dt>{{ 'Barcode' | transloco }}</dt>
                 <dd>
                   <a [routerLink]="['/records', 'items', 'detail', item.pid]">{{ $any(itemData).metadata.barcode }}</a>
                 </dd>
                 @if (itemData | itemHoldingsCallNumber | async; as callNumber) {
                   @if ((callNumber.first | json) !== '{}' || (callNumber.second | json) !== '{}') {
-                    <dt>{{ 'Call number' | translate }}</dt>
+                    <dt>{{ 'Call number' | transloco }}</dt>
                     <dd>
                       <shared-inherited-call-number [item]="itemData" />
                     </dd>
                   }
                 }
                 @if ($any(itemData).metadata.location.pid | getRecord: 'locations' | async; as location) {
-                  <dt>{{ 'Library' | translate }}</dt>
+                  <dt>{{ 'Library' | transloco }}</dt>
                   <dd>
                     @if ($any(location).metadata.library.pid | getRecord: 'libraries' | async; as library) {
                       {{ $any(library).metadata.name }} - {{ $any(location).metadata.name }}

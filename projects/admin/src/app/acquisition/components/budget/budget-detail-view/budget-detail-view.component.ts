@@ -4,7 +4,7 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { MessageModule } from '@openng/optimus-ui/message';
 import { AppStore } from '@rero/shared';
 import { filter, switchMap } from 'rxjs';
@@ -14,7 +14,7 @@ import { AcqBudgetApiService } from '../../../api/acq-budget-api.service';
 @Component({
   selector: 'admin-budget-detail-view',
   templateUrl: './budget-detail-view.component.html',
-  imports: [CurrencyPipe, TranslatePipe, MessageModule],
+  imports: [CurrencyPipe, TranslocoPipe, MessageModule],
 })
 export class BudgetDetailViewComponent {
   private budgetApiService: AcqBudgetApiService = inject(AcqBudgetApiService);

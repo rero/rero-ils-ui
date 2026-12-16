@@ -3,25 +3,25 @@ SPDX-FileCopyrightText: Fondation RERO+
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 @if (record(); as rec) {
-  <h1>{{ 'ILL request' | translate }} #{{ rec.metadata.pid }}</h1>
+  <h1>{{ 'ILL request' | transloco }} #{{ rec.metadata.pid }}</h1>
   <div class="ui:flex ui:flex-col ui:gap-3 ui:mt-5">
     <!-- DOCUMENT INFORMATION'S -->
     <p-panel>
       <ng-template #header>
         <span class="ui:text-xl">
           <i class="fa-solid fa-book"></i>&nbsp;
-          {{ 'Document information' | translate }}
+          {{ 'Document information' | transloco }}
         </span>
       </ng-template>
       <dl class="metadata ui:m-3">
-        <dt>{{ 'Title' | translate }}</dt>
+        <dt>{{ 'Title' | transloco }}</dt>
         <dd>{{ rec.metadata.document.title }}</dd>
         @if (rec.metadata.document.authors; as authors) {
-          <dt>{{ 'Authors' | translate }}</dt>
+          <dt>{{ 'Authors' | transloco }}</dt>
           <dd>{{ authors }}</dd>
         }
         @if (rec.metadata.document.publisher || rec.metadata.document.year) {
-          <dt>{{ 'Edition' | translate }}</dt>
+          <dt>{{ 'Edition' | transloco }}</dt>
           <dd>
             @if (rec.metadata.document.publisher; as publisher) {
               {{ publisher }}
@@ -32,11 +32,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           </dd>
         }
         @if (rec.metadata.document.identifier; as identifier) {
-          <dt>{{ 'Identifiers' | translate }}</dt>
+          <dt>{{ 'Identifiers' | transloco }}</dt>
           <dd>{{ identifier }}</dd>
         }
         @if (rec.metadata.document.source; as source) {
-          <dt>{{ 'Published in' | translate }}</dt>
+          <dt>{{ 'Published in' | transloco }}</dt>
           <dd>
             {{ source.journal_title }}
             @if (sourceNumbering()) {
@@ -52,12 +52,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <ng-template #header>
         <span class="ui:text-xl">
           <i class="fa-solid fa-circle-info"></i>&nbsp;
-          {{ 'Request additional informations' | translate }}
+          {{ 'Request additional informations' | transloco }}
         </span>
       </ng-template>
       <dl class="metadata ui:m-3">
         @if (rec.metadata.found_in; as source) {
-          <dt>{{ 'Found in' | translate }}</dt>
+          <dt>{{ 'Found in' | transloco }}</dt>
           <dd>
             {{ source.source }} &mdash;
             <a [title]="source.url" class="rero-ils-external-link" href="{{ source.url }}">
@@ -65,7 +65,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             </a>
           </dd>
         }
-        <dt>{{ 'Requester' | translate }}</dt>
+        <dt>{{ 'Requester' | transloco }}</dt>
         <dd>
           @if (requester(); as req) {
             @if (req.patron?.barcode?.[0]; as barcode) {
@@ -77,39 +77,39 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               </a>
             }
           } @else {
-            <span>{{ 'Unknown' | translate }}</span>
+            <span>{{ 'Unknown' | transloco }}</span>
           }
         </dd>
-        <dt>{{ 'Request date' | translate }}</dt>
+        <dt>{{ 'Request date' | transloco }}</dt>
         <dd>{{ rec.created | dateTranslate: 'medium' }}</dd>
-        <dt>{{ 'Request status' | translate }}</dt>
+        <dt>{{ 'Request status' | transloco }}</dt>
         <dd>
           <p-tag [severity]="$any(tagSeverity())">
-            {{ rec.metadata.status | translate }}
+            {{ rec.metadata.status | transloco }}
           </p-tag>
         </dd>
         @if (rec.metadata.loan_status) {
-          <dt>{{ 'Loan status' | translate }}</dt>
+          <dt>{{ 'Loan status' | transloco }}</dt>
           <dd>
             <p-tag [severity]="$any(loanTagSeverity())">
-              {{ rec.metadata.loan_status | translate }}
+              {{ rec.metadata.loan_status | transloco }}
             </p-tag>
           </dd>
         }
-        <dt>{{ 'Pickup location' | translate }}</dt>
+        <dt>{{ 'Pickup location' | transloco }}</dt>
         <dd>
-          {{ pickupName() || 'Unknown' | translate }}
+          {{ pickupName() || 'Unknown' | transloco }}
         </dd>
-        <dt>{{ 'Scope' | translate }}</dt>
+        <dt>{{ 'Scope' | transloco }}</dt>
         <dd>
           @if (rec.metadata.copy) {
-            <span>{{ 'Copy' | translate }}</span>
+            <span>{{ 'Copy' | transloco }}</span>
           } @else {
-            <span>{{ 'Loan' | translate }}</span>
+            <span>{{ 'Loan' | transloco }}</span>
           }
         </dd>
         @if (rec.metadata.copy) {
-          <dt>{{ 'Pages' | translate }}</dt>
+          <dt>{{ 'Pages' | transloco }}</dt>
           <dd>{{ rec.metadata.pages }}</dd>
         }
       </dl>
@@ -121,12 +121,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <ng-template #header>
           <span class="ui:text-xl">
             <i class="fa-regular fa-note-sticky"></i>&nbsp;
-            {{ 'Notes' | translate }}
+            {{ 'Notes' | transloco }}
           </span>
         </ng-template>
         <dl class="metadata ui:m-3">
           @for (note of rec.metadata.notes; track $index) {
-            <dt>{{ note.type | translate }}</dt>
+            <dt>{{ note.type | transloco }}</dt>
             <dd [innerHTML]="note.content | nl2br"></dd>
           }
         </dl>

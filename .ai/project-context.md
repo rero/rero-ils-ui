@@ -11,7 +11,7 @@
   `strict` as a side effect
 - Vitest for testing (all projects but `search-bar`, via
   `@angular/build:unit-test`, in jsdom)
-- Optimus UI 2 (components and theme), ngx-translate 18, Formly 11
+- Optimus UI 2 (components and theme), Transloco 8, Formly 11
 - `@rero/ng-core` 22, with its `@rero/ng-core/editor` secondary entry point
 - Node 24 (matches `.github/workflows/`)
 - pnpm 12, pinned by the `packageManager` field of `package.json`

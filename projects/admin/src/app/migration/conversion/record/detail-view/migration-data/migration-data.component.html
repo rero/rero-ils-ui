@@ -7,10 +7,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     {{ record().id }}&nbsp;
     <p-tag
       [severity]="$any(status() === 'complete' ? 'success' : status().endsWith('error') ? 'danger' : 'secondary')"
-      [value]="record().conversion.status | translate" />
+      [value]="record().conversion.status | transloco" />
   </h5>
   <div class="ui:text-xs ui:italic">
-    <span>{{ 'Modification date' | translate }}</span>:&nbsp;{{ record()?.updated_at | dateTranslate: 'medium' }}
+    <span>{{ 'Modification date' | transloco }}</span>:&nbsp;{{ record()?.updated_at | dateTranslate: 'medium' }}
   </div>
   <div class="ui:my-3">
     @for (message of messages(); track $index) {

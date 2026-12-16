@@ -5,7 +5,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Router, RouterModule, RouterStateSnapshot, UrlTree } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { AppStore } from '@rero/shared';
 import { cloneDeep } from 'lodash-es';
 import { firstValueFrom } from 'rxjs';
@@ -35,7 +35,7 @@ describe('libraryGuard', () => {
     TestBed.configureTestingModule({
       imports: [RouterModule.forRoot(routes)],
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         { provide: AppStore, useValue: appStoreSpy },
         provideHttpClient(),
         provideHttpClientTesting(),

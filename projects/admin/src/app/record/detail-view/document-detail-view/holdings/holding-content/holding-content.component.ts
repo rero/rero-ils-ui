@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, effect, inject, input, model } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { InputGroup } from '@openng/optimus-ui/inputgroup';
 import { InputGroupAddon } from '@openng/optimus-ui/inputgroupaddon';
@@ -26,7 +26,7 @@ import { ItemsStore } from '../store/items-store';
     SerialHoldingItemComponent,
     DefaultHoldingItemComponent,
     PaginatorComponent,
-    TranslatePipe,
+    TranslocoPipe,
     SafeUrlPipe,
   ],
 })

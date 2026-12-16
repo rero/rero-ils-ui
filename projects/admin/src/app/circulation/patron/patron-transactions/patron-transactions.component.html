@@ -7,7 +7,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <p-accordion-panel value="0">
       <p-accordion-header>
         <div class="ui:flex ui:items-center ui:w-full">
-          <h6 class="ui:flex ui:grow">{{ 'Engaged fees' | translate }}</h6>
+          <h6 class="ui:flex ui:grow">{{ 'Engaged fees' | transloco }}</h6>
           @if (statistics()['feesEngaged'] > 0) {
             <p-tag severity="warn" class="ui:mr-2">
               {{ statistics()['feesEngaged'] | currency: organisation.default_currency }}
@@ -20,24 +20,24 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <p-button
             size="small"
             icon="fa-regular fa-square-plus"
-            [label]="'Add a fee' | translate"
+            [label]="'Add a fee' | transloco"
             (onClick)="addFee()" />
         </div>
         @if (tabs.engagedFees.transactions().length > 0) {
           <div
             class="ui:grid ui:grid-cols-12 ui:gap-4 ui:py-4 ui:px-2 ui:my-1 ui:text-lg ui:font-bold ui:items-center ui:border-t ui:border-surface">
-            <div class="ui:col-span-2">{{ 'Date' | translate }}</div>
-            <div class="ui:col-span-2">{{ 'Category' | translate }}</div>
-            <div class="ui:col-span-2">{{ 'Library' | translate }}</div>
-            <div class="ui:col-span-2">{{ 'Transaction library' | translate }}</div>
+            <div class="ui:col-span-2">{{ 'Date' | transloco }}</div>
+            <div class="ui:col-span-2">{{ 'Category' | transloco }}</div>
+            <div class="ui:col-span-2">{{ 'Library' | transloco }}</div>
+            <div class="ui:col-span-2">{{ 'Transaction library' | transloco }}</div>
             <div class="ui:col-span-2 ui:text-right">
-              {{ 'Total amount' | translate }}:
+              {{ 'Total amount' | transloco }}:
               {{ statistics()['feesEngaged'] | currency: organisation.default_currency }}
             </div>
             <div class="ui:col-span-2 ui:flex ui:justify-end">
               <p-splitButton
                 size="small"
-                [label]="'Pay all' | translate"
+                [label]="'Pay all' | transloco"
                 [disabled]="statistics()['feesEngaged'] <= 0"
                 [model]="actions()"
                 (onClick)="payAllTransactions()"
@@ -53,7 +53,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           </div>
         } @else {
           <div class="ui:mt-4 ui:font-bold">
-            {{ 'No pending fee for this patron' | translate }}
+            {{ 'No pending fee for this patron' | transloco }}
           </div>
         }
       </p-accordion-content>
@@ -61,7 +61,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <p-accordion-panel value="1">
       <p-accordion-header>
         <div class="ui:flex ui:items-center ui:w-full">
-          <h6 class="ui:flex ui:grow">{{ 'Overdue preview fees' | translate }}</h6>
+          <h6 class="ui:flex ui:grow">{{ 'Overdue preview fees' | transloco }}</h6>
           @if (statistics().overdueFees > 0) {
             <p-tag severity="secondary" class="ui:mr-2">
               {{ statistics().overdueFees | currency: organisation.default_currency }}
@@ -73,10 +73,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         @if (tabs.overduePreviewFees.transactions().length > 0) {
           <div
             class="ui:grid ui:grid-cols-12 ui:gap-4 ui:py-4 ui:px-2 ui:my-1 ui:text-lg ui:font-bold ui:items-center ui:border-t ui:border-b ui:border-surface">
-            <div class="ui:col-span-2">{{ 'Due date' | translate }}</div>
-            <div class="ui:col-span-8">{{ 'Document' | translate }}</div>
+            <div class="ui:col-span-2">{{ 'Due date' | transloco }}</div>
+            <div class="ui:col-span-8">{{ 'Document' | transloco }}</div>
             <div class="ui:col-span-2 ui:text-right">
-              {{ 'Total amount' | translate }}: {{ statistics().overdueFees | currency: organisation.default_currency }}
+              {{ 'Total amount' | transloco }}: {{ statistics().overdueFees | currency: organisation.default_currency }}
             </div>
             <div class="ui:col-span-1"></div>
           </div>
@@ -89,23 +89,23 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           </div>
         } @else {
           <div class="ui:mt-4">
-            {{ 'No overdue fees for this patron' | translate }}
+            {{ 'No overdue fees for this patron' | transloco }}
           </div>
         }
       </p-accordion-content>
     </p-accordion-panel>
     <p-accordion-panel value="2">
       <p-accordion-header>
-        <h6>{{ 'History' | translate }}</h6>
+        <h6>{{ 'History' | transloco }}</h6>
       </p-accordion-header>
       <p-accordion-content>
         @if (tabs.historyFees.transactions().length > 0) {
           <div class="ui:grid ui:grid-cols-12 ui:gap-4 ui:py-4 ui:my-1 ui:text-lg ui:font-bold ui:items-center">
-            <div class="ui:col-span-2">{{ 'Date' | translate }}</div>
-            <div class="ui:col-span-2">{{ 'Category' | translate }}</div>
-            <div class="ui:col-span-2">{{ 'Library' | translate }}</div>
-            <div class="ui:col-span-2">{{ 'Transaction library' | translate }}</div>
-            <div class="ui:col-span-2 ui:flex ui:justify-end">{{ 'Amount' | translate }}</div>
+            <div class="ui:col-span-2">{{ 'Date' | transloco }}</div>
+            <div class="ui:col-span-2">{{ 'Category' | transloco }}</div>
+            <div class="ui:col-span-2">{{ 'Library' | transloco }}</div>
+            <div class="ui:col-span-2">{{ 'Transaction library' | transloco }}</div>
+            <div class="ui:col-span-2 ui:flex ui:justify-end">{{ 'Amount' | transloco }}</div>
             <div class="ui:col-span-2"></div>
           </div>
           <div>
@@ -117,7 +117,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           </div>
         } @else {
           <div class="ui:mt-4">
-            {{ 'No fee history for this patron' | translate }}
+            {{ 'No fee history for this patron' | transloco }}
           </div>
         }
       </p-accordion-content>

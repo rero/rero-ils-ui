@@ -8,8 +8,8 @@ import { CAN_ACCESS_ACTIONS, canAccessGuard } from '@app/admin/guard/can-access.
 import { permissionGuard } from '@app/admin/guard/permission.guard';
 import { BaseRoute } from '@app/admin/routes/base-route';
 import { FormlyFieldConfig } from '@ngx-formly/core';
-import { _ } from '@ngx-translate/core';
 import {
+  _,
   DetailComponent,
   JSONSchema7,
   RecordData,
@@ -125,7 +125,7 @@ class AccountsRoute extends BaseRoute implements RouteDataTypesInterface {
     const org = this.routeToolService.appStore.organisation();
     if (org) {
       field.props.addonLeft = [
-        Tools.currencySymbol(this.routeToolService.translateService.getCurrentLang(), org.default_currency),
+        Tools.currencySymbol(this.routeToolService.transloco.getActiveLang(), org.default_currency),
       ];
     }
     return field;

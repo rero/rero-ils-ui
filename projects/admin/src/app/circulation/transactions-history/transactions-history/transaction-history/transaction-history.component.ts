@@ -19,7 +19,7 @@ import { computeTotalTransactionsAmount } from '@app/admin/circulation/utils/tra
 import { Item } from '@app/admin/classes/items';
 import { TransactionStatusPipe } from '@app/admin/pipe/transaction-status.pipe';
 import { ItemsService } from '@app/admin/service/items.service';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Button } from '@openng/optimus-ui/button';
 import { ScrollPanel } from '@openng/optimus-ui/scrollpanel';
 import { Skeleton } from '@openng/optimus-ui/skeleton';
@@ -48,7 +48,7 @@ import { TransactionHistoryDocumentComponent } from './transaction-history-docum
     TransactionHistoryDetailsComponent,
     TransactionHistoryDocumentComponent,
     TransactionStatusPipe,
-    TranslatePipe,
+    TranslocoPipe,
   ],
   templateUrl: './transaction-history.component.html',
 })

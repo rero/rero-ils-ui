@@ -102,11 +102,25 @@ Prefer:
 - Remove `.mockName('...')` from `vi.fn()` chains (causes TS errors).
 - `.compileComponents()` is unnecessary.
 
-## @ngx-translate/core in tests
+## Transloco in tests
 
-`@ngx-translate/core` 18 is standalone only — `TranslateModule` no longer
-exists. Register it with `provideTranslateService()` in `providers`, and use
-`setFallbackLang()` instead of the removed `setDefaultLang()`.
+Register Transloco with `provideCoreTranslateTesting(translations?, lang?)`
+from `@rero/ng-core`: its translations are synchronous and loaded
+beforehand, without HTTP request.
+
+```ts
+TestBed.configureTestingModule({
+  imports: [MyComponent],
+  providers: [provideCoreTranslateTesting({ en: {}, fr: { Search: 'Rechercher' } })],
+});
+TestBed.inject(TranslocoService).setActiveLang('fr');
+```
+
+A missing key renders as itself. Give the translations through the helper
+rather than `TranslocoService.setTranslation()`, and list there every
+language the spec switches to (`{ de: {} }` if it has no translation): a
+language missing from the available languages is resolved as a scope
+(`de.Key`).
 
 ## setTimeout in tests
 

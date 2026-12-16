@@ -2,11 +2,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { Component, computed, DOCUMENT, inject, input, OnDestroy, OnInit, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router, UrlSegment } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import {
   buildSearchUrl,
+  CoreLocaleService,
   SearchAutocompleteComponent,
   UpperCaseFirstPipe,
   type AutoCompleteData,
@@ -38,7 +38,8 @@ export class RemoteSearchComponent implements OnInit, OnDestroy {
   private remoteSearchBarConfig: RemoteSearchConfig = inject(RemoteSearchConfig);
   private document: Document = inject(DOCUMENT);
   private appStore = inject(AppStore);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
+  private localeService = inject(CoreLocaleService);
 
   // You must use lowercase variable names for this to work in a web component.
   // Use @Input in this case, as the web component does not work with input (signal).
@@ -50,20 +51,17 @@ export class RemoteSearchComponent implements OnInit, OnDestroy {
   readonly styleclass = input<string | undefined>(undefined);
   readonly internalRoutingBaseURL = input<string | undefined>(undefined);
 
-  /** Bumped on every language switch so the placeholder re-resolves. */
-  private languageChange = toSignal(this.translateService.onLangChange, { initialValue: null });
-
   /**
    * The placeholder can be provided as a translation key (the default `search`
    * used in the admin view) or as an already-localized string coming from the DB
-   * (public homepage config). `instant()` handles both — known keys are translated,
-   * unknown strings are returned verbatim — and, unlike the `translate` pipe's async
-   * `get()`, it never yields an empty value while the web component is still loading.
+   * (public homepage config). `translate()` handles both: known keys are translated,
+   * unknown strings are returned verbatim. Reading `lang()` translates again once the
+   * translations of a new language are loaded.
    */
   readonly translatedPlaceholder = computed(() => {
-    this.languageChange();
+    this.localeService.lang();
     const value = this.placeholder();
-    return value ? this.translateService.instant(value) : value;
+    return value ? this.transloco.translate(value) : value;
   });
 
   admin = false;
@@ -79,7 +77,7 @@ export class RemoteSearchComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     const language = this.language();
     if (language) {
-      this.translateService.use(language);
+      this.transloco.setActiveLang(language);
     }
     this.admin = Boolean(this.internalRoutingBaseURL());
     this.subscription.add(

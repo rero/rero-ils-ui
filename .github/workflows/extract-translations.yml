@@ -77,7 +77,7 @@ jobs:
             'projects/admin/translations/messages.json'
             'projects/public-search/translations/messages.json'
           )
-          # Unlike pybabel, ngx-translate-extract writes no timestamp header, so a
+          # Unlike pybabel, the Transloco keys manager writes no timestamp header, so a
           # plain diff is enough to skip content-free commits.
           if git diff --quiet -- "${TEMPLATES[@]}"; then
             echo "No template changes."; exit 0

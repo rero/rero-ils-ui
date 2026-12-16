@@ -3,7 +3,7 @@
 
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { TableModule } from '@openng/optimus-ui/table';
 import { MainTitlePipe } from '@rero/shared';
@@ -11,11 +11,11 @@ import { MainTitlePipe } from '@rero/shared';
 @Component({
   selector: 'admin-migration-metadata',
   templateUrl: './migration-metadata.component.html',
-  imports: [Bind, TableModule, RouterLink, TranslatePipe],
+  imports: [Bind, TableModule, RouterLink, TranslocoPipe],
 })
 export class MigrationMetadataBriefComponent {
   // services
-  protected translateService: TranslateService = inject(TranslateService);
+  protected transloco: TranslocoService = inject(TranslocoService);
   // pipes
   protected mainTitlePipe: MainTitlePipe = inject(MainTitlePipe);
 
@@ -80,8 +80,8 @@ export class MigrationMetadataBriefComponent {
         label: 'pid',
       },
       {
-        field: data?.type ? data.type.map((v) => this.translateService.instant(v.main_type)).join('; ') : '',
-        c_field: c_data?.type ? c_data.type.map((v) => this.translateService.instant(v.main_type)).join('; ') : '',
+        field: data?.type ? data.type.map((v) => this.transloco.translate(v.main_type)).join('; ') : '',
+        c_field: c_data?.type ? c_data.type.map((v) => this.transloco.translate(v.main_type)).join('; ') : '',
         label: 'Type',
         score: this.getScore(scores?.main_type),
       },

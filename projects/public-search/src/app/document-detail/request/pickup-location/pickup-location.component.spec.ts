@@ -7,7 +7,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserModule } from '@angular/platform-browser';
 import { provideFormlyCore } from '@ngx-formly/core';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { withNgCoreFormly } from '@rero/ng-core/editor';
 import { of } from 'rxjs';
 
@@ -41,7 +41,7 @@ describe('PickupLocationComponent', () => {
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
       imports: [BrowserModule, FormsModule, ReactiveFormsModule],
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         provideFormlyCore(withNgCoreFormly()),
         { provide: LocationApiService, useValue: locationServiceSpy },
         { provide: ItemApiService, useValue: itemServiceSpy },

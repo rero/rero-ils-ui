@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { ApiService, RecordService } from '@rero/ng-core';
 import { IQueryOptions, ISuggestionItem } from '@rero/ng-core/editor';
 import { AppStore, Entity } from '@rero/shared';
@@ -15,7 +15,7 @@ import { IRemoteAutocomplete } from './i-remote-autocomplete';
 })
 export class MefRemoteService implements IRemoteAutocomplete {
   private httpClient: HttpClient = inject(HttpClient);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private appStore = inject(AppStore);
   private recordService: RecordService = inject(RecordService);
   private apiService: ApiService = inject(ApiService);
@@ -159,7 +159,7 @@ export class MefRemoteService implements IRemoteAutocomplete {
   ): string {
     // Type of entity
     const icon = Entity.getIcon(entity.type);
-    const title = this.translateService.instant(entity.type);
+    const title = this.transloco.translate(entity.type);
     let output = `<i class="${icon} ui:mr-1" title="${title}"></i>`;
     output += entity?.uri
       ? `<a href="${entity.uri}" target="_blank">${entity.label} <i class="fa-solid fa-up-right-from-square"></i></a>`
@@ -244,7 +244,7 @@ export class MefRemoteService implements IRemoteAutocomplete {
    * @return array of sources
    */
   public sources(): string[] {
-    const language = this.translateService.getCurrentLang();
+    const language = this.transloco.getActiveLang();
     const order: any = this.appStore.settings()?.agentLabelOrder;
     const key = language in order ? language : 'fallback';
     const agentSources = key === 'fallback' ? order[order[key]] : order[key];

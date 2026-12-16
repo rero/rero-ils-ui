@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: UCLouvain
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, inject, input, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { UIChart } from '@openng/optimus-ui/chart';
 import { AppStore } from '@rero/shared';
@@ -16,7 +16,7 @@ import { PaymentData } from '../../interfaces';
 })
 export class PaymentDataPieComponent implements OnInit {
   private appStore = inject(AppStore);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   // COMPONENT ATTRIBUTES =====================================================
   /** The payment data to display. */
@@ -38,7 +38,7 @@ export class PaymentDataPieComponent implements OnInit {
         ],
       };
       data.subtypes.map((subtype) => {
-        this.values.labels.push(this.translateService.instant(subtype.name));
+        this.values.labels.push(this.transloco.translate(subtype.name));
         this.values.datasets[0].data.push(subtype.total);
       });
     }

@@ -14,10 +14,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     (closeDialog)="closeDialog()"
     (data)="confirmOrder($event)">
     <ng-container headerMessage>
-      <p>{{ "You're about to send the order." | translate }}</p>
+      <p>{{ "You're about to send the order." | transloco }}</p>
     </ng-container>
     <ng-container previewBottomMessage>
-      <p>{{ 'Below you can find the preview message that will be sent' | translate }}</p>
+      <p>{{ 'Below you can find the preview message that will be sent' | transloco }}</p>
     </ng-container>
   </admin-preview-email>
 }

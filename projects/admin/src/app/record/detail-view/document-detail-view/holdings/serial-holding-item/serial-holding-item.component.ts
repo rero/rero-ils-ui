@@ -3,7 +3,7 @@
 import { AsyncPipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { Tooltip } from '@openng/optimus-ui/tooltip';
@@ -30,7 +30,7 @@ import { HoldingItemTemporaryItemTypeComponent } from '../holding-item-temporary
     HoldingItemNoteComponent,
     HoldingItemTemporaryItemTypeComponent,
     AsyncPipe,
-    TranslatePipe,
+    TranslocoPipe,
     GetRecordPipe,
     Nl2brPipe,
     ItemInCollectionPipe,

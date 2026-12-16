@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { ApiService, HttpPendingService, RecordUiService } from '@rero/ng-core';
 import { of } from 'rxjs';
@@ -22,7 +22,7 @@ describe('OrderReceiptViewComponent', () => {
       MessageService,
       OrderReceipt,
       OrderReceiptForm,
-      TranslateService,
+      TranslocoService,
     ];
     TestBed.configureTestingModule({
       providers: [

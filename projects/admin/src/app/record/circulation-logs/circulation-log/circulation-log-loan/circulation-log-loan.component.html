@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 @let status = record() | transactionStatus;
 <admin-circulation-log [record]="record()" [isHighlight]="isHighlight()" [separator]="separator()">
-  <p-tag badge severity="info" [icon]="status.icon" [value]="status.label | translate" />
+  <p-tag badge severity="info" [icon]="status.icon" [value]="status.label | transloco" />
   <div collapsedContent class="ui:grid ui:grid-cols-12 ui:gap-4">
     <!-- Location -->
     <div class="ui:col-span-8">
@@ -28,13 +28,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           </a>
         }
       } @else {
-        {{ 'Patron type' | translate }}: {{ record().metadata.loan.patron.type }}
+        {{ 'Patron type' | transloco }}: {{ record().metadata.loan.patron.type }}
       }
     </div>
   </div>
   <dl class="metadata" expandedContent>
     <!-- Library -->
-    <dt><i class="fa-solid fa-building-columns"></i>&nbsp;{{ 'Library' | translate }}</dt>
+    <dt><i class="fa-solid fa-building-columns"></i>&nbsp;{{ 'Library' | transloco }}</dt>
     <dd>
       @if (record().metadata.loan.transaction_location) {
         @if (record().metadata.loan.transaction_location.pid | getRecord: 'locations' | async; as location) {
@@ -46,11 +46,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </dd>
 
     <!-- Location -->
-    <dt><i class="fa-solid fa-location-dot"></i>&nbsp;{{ 'Pickup location' | translate }}</dt>
+    <dt><i class="fa-solid fa-location-dot"></i>&nbsp;{{ 'Pickup location' | transloco }}</dt>
     <dd>{{ record().metadata.loan.pickup_location.name }}</dd>
 
     <!-- Patron -->
-    <dt><i class="fa-solid fa-user"></i>&nbsp;{{ 'Patron' | translate }}</dt>
+    <dt><i class="fa-solid fa-user"></i>&nbsp;{{ 'Patron' | transloco }}</dt>
     <dd>
       @if (record().metadata.loan.patron.pid) {
         @if (record().metadata.loan.patron.pid | getRecord: 'patrons' | async; as patron) {
@@ -59,16 +59,16 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           </a>
         }
       } @else {
-        {{ 'Patron type' | translate }}: {{ record().metadata.loan.patron.type }}
+        {{ 'Patron type' | transloco }}: {{ record().metadata.loan.patron.type }}
       }
     </dd>
 
     <!-- Operator -->
-    <dt><i class="fa-solid fa-circle-user"></i>&nbsp;{{ 'Operator' | translate }}</dt>
+    <dt><i class="fa-solid fa-circle-user"></i>&nbsp;{{ 'Operator' | transloco }}</dt>
     <dd>
       {{ record().metadata.user_name }}
       @if (record().metadata.loan.auto_extend) {
-        ({{ 'automatic renewal' | translate }})
+        ({{ 'automatic renewal' | transloco }})
       }
     </dd>
   </dl>

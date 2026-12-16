@@ -3,8 +3,8 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PatronTransactionApiService } from '@app/admin/api/patron-transaction-api.service';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -16,14 +16,14 @@ import { DateTime } from 'luxon';
 @Component({
   selector: 'admin-patron-fee',
   templateUrl: './patron-fee.component.html',
-  imports: [FormsModule, ReactiveFormsModule, FormlyModule, Bind, Button, TranslatePipe],
+  imports: [FormsModule, ReactiveFormsModule, FormlyModule, Bind, Button, TranslocoPipe],
 })
 export class PatronFeeComponent implements OnInit {
   private messageService = inject(MessageService);
   private dynamicDialogConfig: DynamicDialogConfig = inject(DynamicDialogConfig);
   private dynamicDialogRef: DynamicDialogRef = inject(DynamicDialogRef);
   private recordService: RecordService = inject(RecordService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private appStore = inject(AppStore);
   private patronTransactionApiService: PatronTransactionApiService = inject(PatronTransactionApiService);
   private apiService: ApiService = inject(ApiService);
@@ -63,16 +63,16 @@ export class PatronFeeComponent implements OnInit {
         this.closeModal();
         this.messageService.add({
           severity: 'success',
-          summary: this.translateService.instant('Patron transaction'),
-          detail: this.translateService.instant('Added a new fee.'),
+          summary: this.transloco.translate('Patron transaction'),
+          detail: this.transloco.translate('Added a new fee.'),
           life: CONFIG.MESSAGE_LIFE,
         });
       },
       error: () =>
         this.messageService.add({
           severity: 'error',
-          summary: this.translateService.instant('Patron transaction'),
-          detail: this.translateService.instant('An error has occurred. Please try again.'),
+          summary: this.transloco.translate('Patron transaction'),
+          detail: this.transloco.translate('An error has occurred. Please try again.'),
           sticky: true,
           closable: true,
         }),
@@ -105,7 +105,7 @@ export class PatronFeeComponent implements OnInit {
           label: 'Amount',
           required: true,
           addonLeft: [
-            Tools.currencySymbol(this.translateService.getCurrentLang(), this.appStore.organisation().default_currency),
+            Tools.currencySymbol(this.transloco.getActiveLang(), this.appStore.organisation().default_currency),
           ],
         },
       },
@@ -131,7 +131,7 @@ export class PatronFeeComponent implements OnInit {
     // Default model value
     this.model = {
       type: {
-        label: this.translateService.instant(properties.type.default),
+        label: this.transloco.translate(properties.type.default),
         value: properties.type.default,
         data: properties.type.default,
       },

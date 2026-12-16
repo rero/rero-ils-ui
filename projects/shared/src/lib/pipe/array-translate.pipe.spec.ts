@@ -1,21 +1,22 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { ArrayTranslatePipe } from './array-translate.pipe';
 
 describe('ArrayTranslatePipe', () => {
   let pipe: ArrayTranslatePipe;
 
-  const translateServiceSpy = { instant: vi.fn().mockReturnValue('foobar') };
+  const translateServiceSpy = { translate: vi.fn().mockReturnValue('foobar') };
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         ArrayTranslatePipe,
-        { provide: TranslateService, useValue: translateServiceSpy },
+        { provide: TranslocoService, useValue: translateServiceSpy },
       ],
     });
     pipe = TestBed.inject(ArrayTranslatePipe);

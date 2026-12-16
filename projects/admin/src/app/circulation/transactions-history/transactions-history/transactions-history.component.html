@@ -5,7 +5,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <div class="ui:flex ui:flex-col ui:gap-2">
   <div class="ui:self-end">
     {{ store.total() ?? 0 }}
-    {{ store.total() ?? 0 | i18nPlural: { '=1': 'transaction' | translate, other: 'transactions' | translate } }}
+    {{ store.total() ?? 0 | i18nPlural: { '=1': 'transaction' | transloco, other: 'transactions' | transloco } }}
   </div>
 
   <div>

@@ -2,7 +2,7 @@
 SPDX-FileCopyrightText: Fondation RERO+
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
-<h1>{{ 'Holdings' | translate }}</h1>
+<h1>{{ 'Holdings' | transloco }}</h1>
 <div class="ui:mb-4">
   @if (holding().metadata._masked) {
     <admin-record-masked [record]="holding()" [withLabel]="true"></admin-record-masked>
@@ -29,16 +29,16 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <p-tablist>
     <p-tab value="issue" class="ui:flex ui:items-center ui:!gap-2">
       <i class="fa-solid fa-list-ul"></i>
-      <span>{{ 'Issues' | translate }}</span>
+      <span>{{ 'Issues' | transloco }}</span>
     </p-tab>
     <p-tab value="detail" class="ui:flex ui:items-center ui:!gap-2">
       <i class="fa-solid fa-bars"></i>
-      <span>{{ 'Details' | translate }}</span>
+      <span>{{ 'Details' | transloco }}</span>
     </p-tab>
     @if (store.showLocalFieldsTab()) {
       <p-tab value="local" class="ui:flex ui:items-center ui:!gap-2">
         <i class="fa-solid fa-building-columns"></i>
-        <span>{{ 'Local fields' | translate }}</span>
+        <span>{{ 'Local fields' | transloco }}</span>
       </p-tab>
     }
   </p-tablist>
@@ -47,12 +47,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       @if (holding().metadata.patterns) {
         <div class="ui:flex ui:flex-col ui:gap-2">
           <div class="ui:flex">
-            <h4>{{ 'Prediction' | translate }}</h4>
+            <h4>{{ 'Prediction' | transloco }}</h4>
             <div class="ui:flex ui:flex-1 ui:justify-end">
               <p-button
                 icon="fa-regular fa-circle-up"
                 size="small"
-                label="{{ 'Show more' | translate }} &hellip;"
+                label="{{ 'Show more' | transloco }} &hellip;"
                 [outlined]="true"
                 (onClick)="store.moreIssues(3)" />
             </div>
@@ -67,14 +67,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                       <p-button
                         icon="fa-regular fa-square-check"
                         size="small"
-                        [title]="'Quick receive' | translate"
+                        [title]="'Quick receive' | transloco"
                         [outlined]="true"
                         (onClick)="store.quickIssueReceive()"
                         [disabled]="store.quickReceiveDisableButton()" />
                       <p-button
                         icon="fa-solid fa-pen-to-square"
                         size="small"
-                        [title]="'Receive and edit this issue' | translate"
+                        [title]="'Receive and edit this issue' | transloco"
                         [outlined]="true"
                         [routerLink]="['/records', 'items', 'new']"
                         [queryParams]="{
@@ -95,7 +95,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
       <div class="ui:flex ui:flex-col ui:gap-2" [class]="{ 'ui:mt-6': holding().metadata.patterns }">
         <div class="ui:flex">
-          <h4>{{ 'Issues' | translate }}</h4>
+          <h4>{{ 'Issues' | transloco }}</h4>
           @if (store.isAllowIssueCreation()) {
             <div class="ui:flex ui:flex-1 ui:justify-end">
               <p-button
@@ -108,7 +108,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                   redirectTo: 'records/holdings/detail/' + holding().metadata.pid,
                 }"
                 icon="fa-regular fa-square-plus"
-                label="{{ 'Add irregular issue' | translate }} &hellip;" />
+                label="{{ 'Add irregular issue' | transloco }} &hellip;" />
             </div>
           }
         </div>
@@ -117,7 +117,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           @if (store.isFilterEnabled()) {
             <div class="ui:my-2">
               <p-inputgroup>
-                <input pInputText [(ngModel)]="filter" [placeholder]="'Filter' | translate" />
+                <input pInputText [(ngModel)]="filter" [placeholder]="'Filter' | transloco" />
                 <p-inputgroup-addon><i class="fa-solid fa-filter"></i></p-inputgroup-addon>
               </p-inputgroup>
               @if (store.receivedItemsCount() > 0) {
@@ -125,12 +125,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                   @if (store.filterTotal() <= 1) {
                     {{
                       '{{ total }} result of {{ remoteTotal }}'
-                        | translate: { total: store.filterTotal(), remoteTotal: store.receivedItemsCount() }
+                        | transloco: { total: store.filterTotal(), remoteTotal: store.receivedItemsCount() }
                     }}
                   } @else {
                     {{
                       '{{ total }} results of {{ remoteTotal }}'
-                        | translate: { total: store.filterTotal(), remoteTotal: store.receivedItemsCount() }
+                        | transloco: { total: store.filterTotal(), remoteTotal: store.receivedItemsCount() }
                     }}
                   }
                 </small>

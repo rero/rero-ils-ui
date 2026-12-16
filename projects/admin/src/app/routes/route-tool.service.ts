@@ -4,7 +4,7 @@ import { DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { AbstractType, inject, Injectable, InjectionToken, Injector, Type } from '@angular/core';
 import { ActivatedRoute, Router, UrlSerializer } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { ActionStatus, ApiService, RecordService, type JsonObject, type RecordData } from '@rero/ng-core';
 import { AppStore } from '@rero/shared';
 import { Observable, of, Subscriber } from 'rxjs';
@@ -29,10 +29,10 @@ export class RouteToolService {
 
   /**
    * Proxy for translate service
-   * @return TranslateService
+   * @return TranslocoService
    */
-  get translateService() {
-    return this.injector.get(TranslateService);
+  get transloco() {
+    return this.injector.get(TranslocoService);
   }
 
   /**

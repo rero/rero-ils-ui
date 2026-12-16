@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, effect, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ButtonModule } from '@openng/optimus-ui/button';
 import { PanelModule } from '@openng/optimus-ui/panel';
 import { Select } from '@openng/optimus-ui/select';
@@ -16,7 +16,7 @@ import { PatronProfileLoanComponent } from './patron-profile-loan/patron-profile
   templateUrl: './patron-profile-loans.component.html',
   imports: [
     FormsModule,
-    TranslatePipe,
+    TranslocoPipe,
     NgxSpinnerComponent,
     ButtonModule,
     Select,
@@ -26,7 +26,7 @@ import { PatronProfileLoanComponent } from './patron-profile-loan/patron-profile
 })
 export class PatronProfileLoansComponent {
   protected store = inject(PatronProfileStore);
-  private translateService = inject(TranslateService);
+  private transloco = inject(TranslocoService);
   private spinner = inject(NgxSpinnerService);
 
   constructor() {
@@ -41,12 +41,12 @@ export class PatronProfileLoansComponent {
     return [
       {
         value: 'duedate',
-        label: this.translateService.instant('Due date (earliest)'),
+        label: this.transloco.translate('Due date (earliest)'),
         icon: 'fa-solid fa-arrow-down-1-9',
       },
       {
         value: '-duedate',
-        label: this.translateService.instant('Due date (latest)'),
+        label: this.transloco.translate('Due date (latest)'),
         icon: 'fa-solid fa-arrow-down-9-1',
       },
     ];

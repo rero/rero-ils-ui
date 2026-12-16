@@ -4,10 +4,10 @@
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
 import { MessageService } from '@openng/optimus-ui/api';
 import { DialogService, DynamicDialogModule, DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
 import { MessageModule } from '@openng/optimus-ui/message';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { IssueItemStatus } from '@rero/shared';
 
 import { IssueEmailComponent } from '../components/issues/issue-email/issue-email.component';
@@ -26,7 +26,7 @@ describe('IssueService', () => {
     TestBed.configureTestingModule({
       imports: [DynamicDialogModule, MessageModule, IssueEmailComponent],
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         IssueService,
         DialogService,
         MessageService,

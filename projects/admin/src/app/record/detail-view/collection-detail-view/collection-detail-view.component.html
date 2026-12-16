@@ -14,11 +14,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     }
     <dl class="metadata">
       @if (rec.metadata.description) {
-        <dt>{{ 'Description' | translate }}</dt>
+        <dt>{{ 'Description' | transloco }}</dt>
         <dd [innerHtml]="rec.metadata.description | nl2br"></dd>
       }
       @if (rec.metadata.teachers) {
-        <dt>{{ 'Teachers' | translate }}</dt>
+        <dt>{{ 'Teachers' | transloco }}</dt>
         <dd>
           @for (teacher of rec.metadata.teachers; track $index; let last = $last) {
             {{ teacher.name }} {{ last ? '' : ', ' }}
@@ -26,15 +26,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         </dd>
       }
       @if (rec.metadata.collection_id) {
-        <dt>{{ 'Collection ID' | translate }}</dt>
+        <dt>{{ 'Collection ID' | transloco }}</dt>
         <dd>{{ rec.metadata.collection_id }}</dd>
       }
       @if (rec.metadata.collection_type) {
-        <dt>{{ 'Type' | translate }}</dt>
+        <dt>{{ 'Type' | transloco }}</dt>
         <dd>{{ rec.metadata.collection_type }}</dd>
       }
       @if (rec.metadata.libraries) {
-        <dt>{{ 'Libraries' | translate }}</dt>
+        <dt>{{ 'Libraries' | transloco }}</dt>
         <dd>
           <ul class="ui:list-none">
             @for (library of rec.metadata.libraries; track $index; let last = $last) {
@@ -43,21 +43,21 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           </ul>
         </dd>
       }
-      <dt>{{ 'Date' | translate }}</dt>
+      <dt>{{ 'Date' | transloco }}</dt>
       <dd>
         {{ rec.metadata.start_date | dateTranslate: 'mediumDate' }}
         - {{ rec.metadata.end_date | dateTranslate: 'mediumDate' }}
       </dd>
-      <dt>{{ 'Status' | translate }}</dt>
+      <dt>{{ 'Status' | transloco }}</dt>
       <dd>
         <i
           class="fa-solid fa-circle ui:mr-1"
           aria-hidden="true"
           [ngClass]="{ 'text-success': rec.metadata.published, 'text-error': !rec.metadata.published }"></i>
         @if (rec.metadata.published) {
-          {{ 'published' | translate }}
+          {{ 'published' | transloco }}
         } @else {
-          {{ 'unpublished' | translate }}
+          {{ 'unpublished' | transloco }}
         }
       </dd>
     </dl>

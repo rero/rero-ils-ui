@@ -37,7 +37,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             class="ui:pointer-events-auto"
             icon="fa-solid fa-basket-shopping"
             size="small"
-            [title]="'Item request' | translate"
+            [title]="'Item request' | transloco"
             outlined
             (onClick)="addRequest(editableItem().metadata.pid, 'item')"
             [pTooltip]="cannotRequestTooltipContent"
@@ -51,7 +51,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             <p-button
               icon="fa-solid fa-pencil"
               size="small"
-              [title]="'Edit' | translate"
+              [title]="'Edit' | transloco"
               outlined
               [routerLink]="['/records', 'items', 'edit', editableItem().metadata.pid]" />
           }
@@ -60,7 +60,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             class="ui:pointer-events-auto"
             size="small"
             severity="danger"
-            [title]="'Delete' | translate"
+            [title]="'Delete' | transloco"
             outlined
             [pTooltip]="deleteTooltipContent"
             tooltipPosition="top"
@@ -83,7 +83,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <!-- TEMPORARY LOCATION -->
       @if (permissions() && editableItem().metadata.temporary_location) {
         <dl class="metadata">
-          <dt>{{ 'Temporary location' | translate }}</dt>
+          <dt>{{ 'Temporary location' | transloco }}</dt>
           <dd>
             {{ editableItem().metadata.temporary_location.pid | getRecord: 'locations' : 'field' : 'name' | async }}
           </dd>
@@ -95,7 +95,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         @let collections = itemPid | itemInCollection | async;
         @if (collections && collections.length > 0) {
           <dl class="metadata">
-            <dt>{{ 'Exhibition/course' | translate }}</dt>
+            <dt>{{ 'Exhibition/course' | transloco }}</dt>
             <dd>
               @for (collection of collections; track $any(collection).metadata.pid; let last = $last) {
                 <a [routerLink]="['/records', 'collections', 'detail', $any(collection).metadata.pid]">

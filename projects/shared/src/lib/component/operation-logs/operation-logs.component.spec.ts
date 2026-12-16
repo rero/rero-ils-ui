@@ -4,22 +4,16 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { LOCALE_ID, Pipe, PipeTransform } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideTranslateService, TranslateLoader } from '@ngx-translate/core';
 import { ButtonModule } from '@openng/optimus-ui/button';
 import { DynamicDialogConfig, DynamicDialogModule, DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
 import { TableModule } from '@openng/optimus-ui/table';
-import { DateTranslatePipe, NgCoreTranslateService } from '@rero/ng-core';
-import { Observable, of } from 'rxjs';
+import { DateTranslatePipe, provideCoreTranslateTesting } from '@rero/ng-core';
+import { of } from 'rxjs';
 
 import { OperationLogsApiService } from '../../api/operation-logs-api.service';
 import { AppStore } from '../../store/app.store';
 import { OperationLogsComponent } from './operation-logs.component';
 
-class FakeLoader implements TranslateLoader {
-  getTranslation(_lang: string): Observable<any> {
-    return of({});
-  }
-}
 @Pipe({
   name: 'dateTranslate',
 })
@@ -68,9 +62,8 @@ describe('OperationLogsComponent', () => {
     await TestBed.configureTestingModule({
       imports: [DynamicDialogModule, TableModule, ButtonModule, OperationLogsComponent],
       providers: [
-        provideTranslateService({ loader: { provide: TranslateLoader, useClass: FakeLoader } }),
+        provideCoreTranslateTesting(),
         { provide: LOCALE_ID, useValue: 'en-US' },
-        { provide: NgCoreTranslateService, useValue: { instant: vi.fn((x: string) => x) } },
         { provide: AppStore, useValue: appStoreSpy },
         { provide: OperationLogsApiService, useValue: operationLogsApiServiceSpy },
         provideHttpClient(),

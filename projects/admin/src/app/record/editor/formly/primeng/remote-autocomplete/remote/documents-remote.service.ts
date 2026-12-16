@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { APP_BASE_HREF } from '@angular/common';
 import { inject, Injectable } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { ApiService, RecordService } from '@rero/ng-core';
 import { IQueryOptions, ISuggestionItem } from '@rero/ng-core/editor';
 import { Entity, MainTitlePipe } from '@rero/shared';
@@ -14,7 +14,7 @@ import { IRemoteAutocomplete } from './i-remote-autocomplete';
   providedIn: 'root',
 })
 export class DocumentsRemoteService implements IRemoteAutocomplete {
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private recordService: RecordService = inject(RecordService);
   private mainTitlePipe: MainTitlePipe = inject(MainTitlePipe);
   private apiService: ApiService = inject(ApiService);
@@ -77,7 +77,7 @@ export class DocumentsRemoteService implements IRemoteAutocomplete {
       ),
       catchError(() =>
         of(
-          `<span class="ui:text-muted-color"><i class="fa-solid fa-triangle-exclamation"></i>&nbsp;${this.translateService.instant('Unknown document')} (pid ${pid})</span>`,
+          `<span class="ui:text-muted-color"><i class="fa-solid fa-triangle-exclamation"></i>&nbsp;${this.transloco.translate('Unknown document')} (pid ${pid})</span>`,
         ),
       ),
     );
@@ -102,12 +102,12 @@ export class DocumentsRemoteService implements IRemoteAutocomplete {
 
   private processContribution(contributions: any): string | undefined {
     const authorized = 'authorized_access_point';
-    const key = `${authorized}_${this.translateService.getCurrentLang()}`;
+    const key = `${authorized}_${this.transloco.getActiveLang()}`;
     const contrib: string[] = [];
     contributions.map((contribution: any) => {
       const keys = Object.keys(contribution.entity);
       if (contribution.entity && (keys.includes(key) || keys.includes(authorized))) {
-        const icon = `<i class="${Entity.getIcon(contribution.entity.type)}" title="${this.translateService.instant(contribution.entity.type)}"></i>`;
+        const icon = `<i class="${Entity.getIcon(contribution.entity.type)}" title="${this.transloco.translate(contribution.entity.type)}"></i>`;
         if (keys.includes(key)) {
           contrib.push(`${icon} ` + contribution.entity[keys.includes(key) ? key : authorized]);
         }

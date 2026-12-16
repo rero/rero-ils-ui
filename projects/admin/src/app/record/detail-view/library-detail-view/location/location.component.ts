@@ -4,7 +4,7 @@ import { Component, computed, inject, input, output } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { RecordPermissionService } from '@app/admin/service/record-permission.service';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { Tooltip } from '@openng/optimus-ui/tooltip';
@@ -14,7 +14,7 @@ import { filter, switchMap } from 'rxjs/operators';
 @Component({
   selector: 'admin-location',
   templateUrl: './location.component.html',
-  imports: [RouterLink, Tooltip, Bind, Button, TranslatePipe],
+  imports: [RouterLink, Tooltip, Bind, Button, TranslocoPipe],
 })
 export class LocationComponent {
   private recordUiService: RecordUiService = inject(RecordUiService);

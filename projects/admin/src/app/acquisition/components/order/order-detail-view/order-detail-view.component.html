@@ -8,7 +8,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <!-- ROLLOVER INFO -->
     @if (!o.is_current_budget) {
       <p-message severity="warn" showTransitionOptions="0ms">
-        {{ 'Fiscal year closed' | translate }}
+        {{ 'Fiscal year closed' | transloco }}
       </p-message>
     }
 
@@ -23,7 +23,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               severity="primary"
               [disabled]="!store.canPlaceOrder()"
               icon="fa-solid fa-paper-plane"
-              [label]="'Place order' | translate" />
+              [label]="'Place order' | transloco" />
           </section>
         }
       }
@@ -31,12 +31,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <!-- ORDER SUMMARY -->
     <admin-order-summary>
       @if (o.notes && o.notes.length > 0) {
-        <dt>{{ 'Notes' | translate }}</dt>
+        <dt>{{ 'Notes' | transloco }}</dt>
         <dd>
           @for (note of o.notes; track $index) {
             <a href (click)="scrollTo($event, 'notes'); notesCollapsed = false">
               <p-tag [severity]="$any(note | noteBadgeColor)">
-                {{ note.type | translate }}
+                {{ note.type | transloco }}
               </p-tag>
             </a>
           }
@@ -46,9 +46,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
     <p-tabs class="ui:mt-3" [value]="tabActiveIndex()" (valueChange)="onTabChange($any($event))">
       <p-tablist>
-        <p-tab value="order">{{ 'Order' | translate }}</p-tab>
-        <p-tab value="reception" [disabled]="store.disabledReceipts()">{{ 'Reception' | translate }}</p-tab>
-        <p-tab value="history">{{ 'History' | translate }}</p-tab>
+        <p-tab value="order">{{ 'Order' | transloco }}</p-tab>
+        <p-tab value="reception" [disabled]="store.disabledReceipts()">{{ 'Reception' | transloco }}</p-tab>
+        <p-tab value="history">{{ 'History' | transloco }}</p-tab>
       </p-tablist>
       <p-tabpanels>
         <p-tabpanel value="order">
@@ -58,14 +58,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <p-accordion-panel value="lines">
                   <p-accordion-header>
                     <div class="ui:w-full ui:flex ui:justify-between ui:gap-2 ui:pr-3">
-                      <span class="ui:text-bold ui:text-xl">{{ 'Order lines' | translate }}</span>
+                      <span class="ui:text-bold ui:text-xl">{{ 'Order lines' | transloco }}</span>
                       @if (store.canAddLine()) {
                         <p-button
                           (click)="$event.stopPropagation()"
                           icon="fa-regular fa-square-plus"
                           size="small"
                           [outlined]="true"
-                          [label]="'Add' | translate"
+                          [label]="'Add' | transloco"
                           [routerLink]="['/acquisition', 'records', 'acq_order_lines', 'new']"
                           [queryParams]="{ order: o.pid }" />
                       }
@@ -105,7 +105,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     <div class="ui:w-full ui:flex ui:mr-2 ui:items-center">
                       @let orderNotesSize = o.notes?.length || 0;
                       <span class="ui:grow ui:text-bold ui:text-xl">
-                        {{ orderNotesSize | i18nPlural: { '=0': 'Note', '=1': 'Note', other: 'Notes' } | translate }}
+                        {{ orderNotesSize | i18nPlural: { '=0': 'Note', '=1': 'Note', other: 'Notes' } | transloco }}
                       </span>
                       <p-badge [value]="orderNotesSize" />
                     </div>

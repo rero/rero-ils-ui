@@ -51,7 +51,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   </div>
   <!-- debug information -->
   <div class="ui:col-span-12" [hidden]="!debugMode || isCollapsed">
-    <h5 class="text-error"><i class="fa-solid fa-bug"></i>&nbsp;{{ 'Debug' | translate }}</h5>
+    <h5 class="text-error"><i class="fa-solid fa-bug"></i>&nbsp;{{ 'Debug' | transloco }}</h5>
     <p-scrollPanel class="ui:w-full" [style]="{ height: '300px' }">
       <pre class="ui:text-sm">{{ record() | json }}</pre>
     </p-scrollPanel>

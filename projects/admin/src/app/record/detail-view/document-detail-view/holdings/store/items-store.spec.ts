@@ -4,8 +4,8 @@
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { EsRecord, EsResult } from '@rero/shared';
 import { Observable, of } from 'rxjs';
 
@@ -28,7 +28,7 @@ describe('Items Store', () => {
     holdingsStore = { removeHiddenStandardHolding: vi.fn() };
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         ItemsStore,
         { provide: DocumentDetailStore, useValue: documentDetailStore },
         { provide: HoldingsStore, useValue: holdingsStore },

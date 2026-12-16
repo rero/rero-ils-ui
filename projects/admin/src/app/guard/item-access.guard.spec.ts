@@ -3,9 +3,8 @@
 
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRouteSnapshot, Router, RouterModule, RouterStateSnapshot, UrlTree } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
 import { MessageService, ToastMessageOptions } from '@openng/optimus-ui/api';
-import { RecordService } from '@rero/ng-core';
+import { provideCoreTranslateTesting, RecordService } from '@rero/ng-core';
 import { apiResponse, AppStore } from '@rero/shared';
 import { firstValueFrom, of } from 'rxjs';
 
@@ -52,7 +51,7 @@ describe('itemAccessGuard', () => {
     TestBed.configureTestingModule({
       imports: [RouterModule.forRoot(routes)],
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         MessageService,
         { provide: AppStore, useValue: appStoreSpy },
         { provide: RecordService, useValue: recordServiceSpy },

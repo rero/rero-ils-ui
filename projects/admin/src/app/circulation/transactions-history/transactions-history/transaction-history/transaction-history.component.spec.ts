@@ -12,8 +12,7 @@ import {
 } from '@app/admin/circulation/model/circulation.model';
 import { PatronTransactionService } from '@app/admin/circulation/services/patron-transaction.service';
 import { ItemsService } from '@app/admin/service/items.service';
-import { provideTranslateService } from '@ngx-translate/core';
-import { RecordService } from '@rero/ng-core';
+import { provideCoreTranslateTesting, RecordService } from '@rero/ng-core';
 import { AppStore } from '@rero/shared';
 import { of, throwError } from 'rxjs';
 
@@ -139,7 +138,7 @@ describe('TransactionHistoryComponent', () => {
     await TestBed.configureTestingModule({
       imports: [TransactionHistoryComponent],
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         provideRouter([]),
         { provide: RecordService, useValue: recordServiceMock },
         { provide: ItemsService, useValue: itemsServiceMock },

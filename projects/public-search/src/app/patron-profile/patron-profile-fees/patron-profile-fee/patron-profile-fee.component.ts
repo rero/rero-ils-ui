@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { CurrencyPipe } from '@angular/common';
 import { Component, inject, input, OnDestroy, OnInit, signal } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { PanelModule } from '@openng/optimus-ui/panel';
 import { TagModule } from '@openng/optimus-ui/tag';
 import { TimelineModule } from '@openng/optimus-ui/timeline';
@@ -20,7 +20,7 @@ import { Fee } from '../types';
   styleUrl: './patron-profile-fee.component.scss',
   imports: [
     CurrencyPipe,
-    TranslatePipe,
+    TranslocoPipe,
     DateTranslatePipe,
     MainTitlePipe,
     OpenCloseButtonComponent,

@@ -41,7 +41,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <div class="ui:grid ui:grid-cols-12 ui:gap-4">
           <div class="ui:col-span-4">
             <i class="fa-regular fa-note-sticky"></i>&nbsp;
-            {{ 'Note' | translate }}
+            {{ 'Note' | transloco }}
           </div>
           <div class="ui:col-span-8">{{ event.note }}</div>
         </div>
@@ -52,9 +52,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <div class="ui:grid ui:grid-cols-12 ui:gap-4">
             <div class="ui:col-span-4">
               <i class="fa-solid fa-user"></i>&nbsp;
-              {{ 'Operator' | translate }}
+              {{ 'Operator' | transloco }}
             </div>
-            <div class="ui:col-span-8">{{ operatorName || ('Unknown' | translate) }}</div>
+            <div class="ui:col-span-8">{{ operatorName || ('Unknown' | transloco) }}</div>
           </div>
         }
       }
@@ -63,7 +63,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <div class="ui:grid ui:grid-cols-12 ui:gap-4">
             <div class="ui:col-span-4">
               <i class="fa-solid fa-location-dot"></i>&nbsp;
-              {{ 'Library' | translate }}
+              {{ 'Library' | transloco }}
             </div>
             <div class="ui:col-span-8">{{ $any(library).metadata.name }}</div>
           </div>
@@ -75,7 +75,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             <div class="ui:col-span-4">
               @if (first) {
                 <i class="fa-solid fa-cubes"></i>&nbsp;
-                {{ 'Steps' | translate }}
+                {{ 'Steps' | transloco }}
               }
             </div>
             <div class="ui:col-span-6">{{ step.timestamp | dateTranslate: 'shortDate' }}</div>

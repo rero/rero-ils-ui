@@ -9,12 +9,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <div class="ui:col-span-3">
           <div class="ui:flex ui:gap-2 ui:items-center">
             <shared-open-close-button (status)="isCollapsed = $event" [collapsed]="isCollapsed" />
-            <span>{{ 'Item' | translate }}</span>
+            <span>{{ 'Item' | transloco }}</span>
           </div>
         </div>
-        <div class="ui:col-span-4">{{ 'Document' | translate }}</div>
-        <div class="ui:col-span-2">{{ 'Call number' | translate }}</div>
-        <div class="ui:col-span-2">{{ 'Request date' | translate }}</div>
+        <div class="ui:col-span-4">{{ 'Document' | transloco }}</div>
+        <div class="ui:col-span-2">{{ 'Call number' | transloco }}</div>
+        <div class="ui:col-span-2">{{ 'Request date' | transloco }}</div>
       </div>
     </ng-template>
     @if (itemList.length > 0) {
@@ -29,10 +29,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       }
     } @else {
       <div class="ui:mx-4 ui:my-6">
-        {{ 'no request to validate' | translate }}
+        {{ 'no request to validate' | transloco }}
       </div>
     }
   </p-card>
 } @else {
-  <div class="ui:mx-2 ui:my-6">{{ 'Loading in progress' | translate }}</div>
+  <div class="ui:mx-2 ui:my-6">{{ 'Loading in progress' | transloco }}</div>
 }

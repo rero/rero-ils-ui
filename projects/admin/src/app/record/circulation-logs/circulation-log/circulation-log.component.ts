@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { JsonPipe } from '@angular/common';
 import { Component, inject, input, output } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { ScrollPanel } from '@openng/optimus-ui/scrollpanel';
@@ -13,7 +13,7 @@ import { AppStore, OpenCloseButtonComponent } from '@rero/shared';
 @Component({
   selector: 'admin-circulation-log',
   templateUrl: './circulation-log.component.html',
-  imports: [OpenCloseButtonComponent, Bind, Button, ScrollPanel, JsonPipe, TranslatePipe, DateTranslatePipe],
+  imports: [OpenCloseButtonComponent, Bind, Button, ScrollPanel, JsonPipe, TranslocoPipe, DateTranslatePipe],
 })
 export class CirculationLogComponent {
   private appStore = inject(AppStore);

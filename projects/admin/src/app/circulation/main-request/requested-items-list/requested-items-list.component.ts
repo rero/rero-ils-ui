@@ -4,7 +4,7 @@
 import { Component, effect, input, output } from '@angular/core';
 import { Item } from '@app/admin/classes/items';
 import { LoanState } from '@app/admin/classes/loans';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { CardModule } from '@openng/optimus-ui/card';
 import { OpenCloseButtonComponent } from '@rero/shared';
 
@@ -13,7 +13,7 @@ import { RequestedItemComponent } from '../requested-item/requested-item.compone
 @Component({
   selector: 'admin-circulation-requested-items-list',
   templateUrl: './requested-items-list.component.html',
-  imports: [OpenCloseButtonComponent, RequestedItemComponent, TranslatePipe, CardModule],
+  imports: [OpenCloseButtonComponent, RequestedItemComponent, TranslocoPipe, CardModule],
 })
 export class RequestedItemsListComponent {
   // COMPONENT ATTRIBUTES ====================================================

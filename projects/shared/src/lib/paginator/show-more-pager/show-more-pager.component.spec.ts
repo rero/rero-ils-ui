@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
 import { ButtonModule } from '@openng/optimus-ui/button';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { Paginator } from '../paginator';
 import { ShowMorePagerComponent } from './show-more-pager.component';
@@ -15,7 +15,7 @@ describe('ShowMorePagerComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ButtonModule, ShowMorePagerComponent],
-      providers: [provideTranslateService()],
+      providers: [provideCoreTranslateTesting()],
     }).compileComponents();
   });
 

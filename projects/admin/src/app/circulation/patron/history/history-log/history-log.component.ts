@@ -4,7 +4,7 @@
 import { AsyncPipe, NgClass, NgTemplateOutlet } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
 import { Timeline } from '@openng/optimus-ui/timeline';
@@ -31,7 +31,7 @@ import {
     AsyncPipe,
     DateTranslatePipe,
     GetRecordPipe,
-    TranslatePipe,
+    TranslocoPipe,
   ],
 })
 export class HistoryLogComponent {

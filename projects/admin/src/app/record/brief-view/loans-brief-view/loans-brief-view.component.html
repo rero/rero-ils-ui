@@ -28,7 +28,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </div>
   </div>
   <dl class="metadata">
-    <dt>{{ 'Item' | translate }}</dt>
+    <dt>{{ 'Item' | transloco }}</dt>
     <dd>
       <shared-inherited-call-number [item]="record().metadata.item" />
       (<a [routerLink]="['/records', 'items', 'detail', record().metadata.item.pid]">{{
@@ -36,24 +36,24 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       }}</a
       >)
     </dd>
-    <dt>{{ 'Patron' | translate }}</dt>
+    <dt>{{ 'Patron' | transloco }}</dt>
     <dd>
       <a [routerLink]="['/records', 'patrons', 'detail', this.record().metadata.patron.pid]">
         {{ record().metadata.patron.formatted_name }}
       </a>
     </dd>
-    <dt>{{ 'Status' | translate }}</dt>
+    <dt>{{ 'Status' | transloco }}</dt>
     <dd>
       <div class="ui:flex ui:gap-x-2">
-        <p-tag class="badge" [severity]="$any(tagSeverity)">{{ record().metadata.state | translate }}</p-tag>
+        <p-tag class="badge" [severity]="$any(tagSeverity)">{{ record().metadata.state | transloco }}</p-tag>
         @switch (record().metadata.state) {
           <!-- ITEM_ON_LOAN additional information -->
           @case (loanState.ITEM_ON_LOAN) {
             @if (record().metadata?.is_late) {
               <div class="ui:flex ui:gap-x-2">
-                <p-tag severity="danger">{{ 'overdue' | translate }}</p-tag>
+                <p-tag severity="danger">{{ 'overdue' | transloco }}</p-tag>
                 <div>
-                  ({{ 'due date' | translate }}
+                  ({{ 'due date' | transloco }}
                   <span [ngClass]="{ 'text-error ui:font-bold': record().metadata?.is_late }">{{
                     record().metadata.end_date | date: 'shortDate'
                   }}</span>)
@@ -64,7 +64,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <!-- REQUEST additional information -->
           @case (loanState.ITEM_AT_DESK) {
             <div>
-              ({{ 'request expire at' | translate }}
+              ({{ 'request expire at' | transloco }}
               <span [ngClass]="{ 'text-error': isRequestExpired }">{{
                 record().metadata.request_expire_date | date: 'shortDate'
               }}</span>)
@@ -77,7 +77,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   <!-- DEBUG PANEL -->
   @if (debugMode) {
-    <h5 class="text-error"><i class="fa-solid fa-bug"></i>&nbsp;{{ 'Debug' | translate }}</h5>
+    <h5 class="text-error"><i class="fa-solid fa-bug"></i>&nbsp;{{ 'Debug' | transloco }}</h5>
     <div class="ui:border-1 ui:border-surface ui:p-2">
       <p-scrollPanel [style]="{ height: '500px' }">
         <pre class="ui:text-sm ui:text-wrap">{{ record().metadata | json }}</pre>

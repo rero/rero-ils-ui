@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, inject } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { PaginatorState } from '@openng/optimus-ui/paginator';
 import { PanelModule } from '@openng/optimus-ui/panel';
 import { PaginatorComponent } from '@rero/shared';
@@ -12,7 +12,7 @@ import { PatronProfileIllRequestComponent } from './patron-profile-ill-request/p
 @Component({
   selector: 'public-search-patron-profile-ill-requests',
   templateUrl: './patron-profile-ill-requests.component.html',
-  imports: [TranslatePipe, PanelModule, PaginatorComponent, PatronProfileIllRequestComponent],
+  imports: [TranslocoPipe, PanelModule, PaginatorComponent, PatronProfileIllRequestComponent],
 })
 export class PatronProfileIllRequestsComponent {
   protected store = inject(PatronProfileStore);

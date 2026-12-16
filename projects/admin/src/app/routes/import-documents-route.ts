@@ -3,8 +3,8 @@
 
 import { inject } from '@angular/core';
 import { ResolveFn, Routes } from '@angular/router';
-import { _, TranslateService } from '@ngx-translate/core';
-import { Bucket, IFilter, RecordType } from '@rero/ng-core';
+import { TranslocoService } from '@jsverse/transloco';
+import { _, Bucket, IFilter, RecordType } from '@rero/ng-core';
 import { PERMISSION_OPERATOR, PERMISSIONS } from '@rero/shared';
 import { Observable, of } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -40,7 +40,7 @@ export const importDocumentsRoutes: Routes = [
 ];
 
 class ImportDocumentsRoute extends BaseRoute {
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private importSourceApiService: ImportSourceApiService = inject(ImportSourceApiService);
 
   private _baseTypeConfig: any = {
@@ -79,8 +79,8 @@ class ImportDocumentsRoute extends BaseRoute {
   getResultsText(hits: any): string {
     const total = hits.total || 0;
     return total === 0
-      ? this.translateService.instant('no result')
-      : this.translateService.instant('{{ total }} results of {{ remoteTotal }}', {
+      ? this.transloco.translate('no result')
+      : this.transloco.translate('{{ total }} results of {{ remoteTotal }}', {
           total,
           remoteTotal: hits.remote_total,
         });
@@ -110,9 +110,9 @@ class ImportDocumentsRoute extends BaseRoute {
     }
     switch (bucketOrFilter.aggregationKey) {
       case 'language':
-        return of(this.routeToolService.translateService.instant(`lang_${bucketOrFilter.key}`));
+        return of(this.routeToolService.transloco.translate(`lang_${bucketOrFilter.key}`));
       default:
-        return this.routeToolService.translateService.stream(bucketOrFilter.key);
+        return this.routeToolService.transloco.selectTranslate(bucketOrFilter.key);
     }
   }
 }
