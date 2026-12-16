@@ -5,7 +5,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { PatronTransactionApiService } from '@app/admin/api/patron-transaction-api.service';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Panel } from '@openng/optimus-ui/panel';
 import { Tag } from '@openng/optimus-ui/tag';
@@ -16,7 +16,7 @@ import { of, switchMap } from 'rxjs';
 @Component({
   selector: 'admin-item-fees',
   templateUrl: './item-fees.component.html',
-  imports: [TranslatePipe, Bind, Panel, Tag, RouterLink, AsyncPipe, CurrencyPipe, GetRecordPipe],
+  imports: [TranslocoPipe, Bind, Panel, Tag, RouterLink, AsyncPipe, CurrencyPipe, GetRecordPipe],
 })
 export class ItemFeesComponent {
   private patronTransactionApiService: PatronTransactionApiService = inject(PatronTransactionApiService);

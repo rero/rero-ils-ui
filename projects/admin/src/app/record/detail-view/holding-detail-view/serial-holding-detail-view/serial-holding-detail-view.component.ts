@@ -6,7 +6,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { DocumentApiService } from '@app/admin/api/document-api.service';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { InputGroup } from '@openng/optimus-ui/inputgroup';
@@ -51,7 +51,7 @@ import { ReceivedIssueComponent } from './received-issue/received-issue.componen
     PaginatorComponent,
     HoldingDetailComponent,
     LocalFieldComponent,
-    TranslatePipe,
+    TranslocoPipe,
   ],
 })
 export class SerialHoldingDetailViewComponent implements OnInit {

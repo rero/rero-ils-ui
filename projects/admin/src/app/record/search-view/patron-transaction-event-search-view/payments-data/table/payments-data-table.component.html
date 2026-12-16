@@ -8,14 +8,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   @for (subtype of data()?.subtypes; track $index) {
     <li>
       <div class="ui:flex">
-        <span class="ui:grow">{{ subtype.name | translate }}</span>
+        <span class="ui:grow">{{ subtype.name | transloco }}</span>
         <span>{{ subtype.total | currency: org_currency : 'symbol' }}</span>
       </div>
     </li>
   }
   <p-divider></p-divider>
   <li class="ui:flex ui:font-bold">
-    <span class="ui:grow">{{ 'Total' | translate }}</span>
+    <span class="ui:grow">{{ 'Total' | transloco }}</span>
     <span>{{ data()?.total | currency: org_currency : 'symbol' }}</span>
   </li>
 </ul>

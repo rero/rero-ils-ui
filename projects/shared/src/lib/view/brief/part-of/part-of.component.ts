@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { RecordData } from '@rero/ng-core';
 
 @Component({
@@ -11,7 +11,7 @@ import { RecordData } from '@rero/ng-core';
   imports: [RouterLink],
 })
 export class PartOfComponent {
-  protected translateService: TranslateService = inject(TranslateService);
+  protected transloco: TranslocoService = inject(TranslocoService);
 
   /** Document */
   readonly record = input<RecordData>();
@@ -36,11 +36,11 @@ export class PartOfComponent {
   getPartOfLabel(hostDocument: any): string {
     switch (hostDocument.metadata.issuance.subtype) {
       case 'periodical':
-        return this.translateService.instant('Journal');
+        return this.transloco.translate('Journal');
       case 'monographicSeries':
-        return this.translateService.instant('Series');
+        return this.transloco.translate('Series');
       default:
-        return this.translateService.instant('Published in');
+        return this.transloco.translate('Published in');
     }
   }
 
@@ -56,15 +56,15 @@ export class PartOfComponent {
       numbering.push(num.year);
     }
     if (num.volume) {
-      const volume = [this.translateService.instant('vol'), num.volume];
+      const volume = [this.transloco.translate('vol'), num.volume];
       numbering.push(volume.join('. '));
     }
     if (num.issue) {
-      const issue = [this.translateService.instant('nr'), num.issue];
+      const issue = [this.transloco.translate('nr'), num.issue];
       numbering.push(issue.join('. '));
     }
     if (num.pages) {
-      const pages = [this.translateService.instant('p'), num.pages];
+      const pages = [this.transloco.translate('p'), num.pages];
       numbering.push(pages.join('. '));
     }
     return numbering.join(', ');

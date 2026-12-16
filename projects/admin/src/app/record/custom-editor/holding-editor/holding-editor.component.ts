@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { SlicePipe } from '@angular/common';
 import { ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { AbstractUnsavedChangesComponent, removeEmptyValues } from '@rero/ng-core';
 import { EditorComponent } from '@rero/ng-core/editor';
 import { BehaviorSubject, of, Subscription } from 'rxjs';
@@ -18,7 +18,7 @@ import { PredictionIssue } from '../../../service/holdings.service';
 @Component({
   selector: 'admin-holding-editor',
   templateUrl: './holding-editor.component.html',
-  imports: [EditorComponent, SlicePipe, TranslatePipe],
+  imports: [EditorComponent, SlicePipe, TranslocoPipe],
 })
 export class HoldingEditorComponent extends AbstractUnsavedChangesComponent implements OnInit, OnDestroy {
   private cdr: ChangeDetectorRef = inject(ChangeDetectorRef);

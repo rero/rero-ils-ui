@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { UpperCasePipe } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Panel } from '@openng/optimus-ui/panel';
 import { Tag } from '@openng/optimus-ui/tag';
@@ -24,12 +24,12 @@ import { RemoteTopicDetailViewComponent } from './remote-topic-detail-view/remot
     RemoteEntitiesOrganisationDetailViewComponent,
     RemoteTopicDetailViewComponent,
     UpperCasePipe,
-    TranslatePipe,
+    TranslocoPipe,
     ExtractSourceFieldPipe,
   ],
 })
 export class RemoteEntitiesDetailViewComponent {
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   readonly record = input<any>();
 
@@ -49,32 +49,32 @@ export class RemoteEntitiesDetailViewComponent {
       case EntityType.PERSON:
         return {
           class: EntityTypeIcon.PERSON,
-          title: this.translateService.instant(EntityType.PERSON),
+          title: this.transloco.translate(EntityType.PERSON),
         };
       case EntityType.ORGANISATION:
         return {
           class: EntityTypeIcon.ORGANISATION,
-          title: this.translateService.instant(EntityType.ORGANISATION),
+          title: this.transloco.translate(EntityType.ORGANISATION),
         };
       case EntityType.TOPIC:
         return {
           class: EntityTypeIcon.TOPIC,
-          title: this.translateService.instant(EntityType.TOPIC),
+          title: this.transloco.translate(EntityType.TOPIC),
         };
       case EntityType.PLACE:
         return {
           class: EntityTypeIcon.PLACE,
-          title: this.translateService.instant(EntityType.PLACE),
+          title: this.transloco.translate(EntityType.PLACE),
         };
       case EntityType.TEMPORAL:
         return {
           class: EntityTypeIcon.TEMPORAL,
-          title: this.translateService.instant(EntityType.TEMPORAL),
+          title: this.transloco.translate(EntityType.TEMPORAL),
         };
       default:
         return {
           class: 'fa-solid fa-question',
-          title: this.translateService.instant('Missing type'),
+          title: this.transloco.translate('Missing type'),
         };
     }
   }

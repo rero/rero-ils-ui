@@ -3,12 +3,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { NgClass } from '@angular/common';
 import { Component, computed, input, linkedSignal } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'shared-thumbnail',
   templateUrl: './thumbnail.component.html',
-  imports: [NgClass, TranslatePipe],
+  imports: [NgClass, TranslocoPipe],
 })
 export class ThumbnailComponent {
   /** Record to display */

@@ -1,7 +1,8 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject, Injectable } from '@angular/core';
-import { AutoCompleteRecordType, NgCoreTranslateService, TruncateTextPipe } from '@rero/ng-core';
+import { TranslocoService } from '@jsverse/transloco';
+import { AutoCompleteRecordType, TruncateTextPipe } from '@rero/ng-core';
 
 import { Entity } from '../../classes/entity';
 import { MainTitlePipe } from '../../pipe/main-title.pipe';
@@ -13,7 +14,7 @@ import { AppStore } from '../../store/app.store';
 export class RemoteSearchConfig {
   protected mainTitlePipe: MainTitlePipe = inject(MainTitlePipe);
   protected truncatePipe: TruncateTextPipe = inject(TruncateTextPipe);
-  protected translateService: NgCoreTranslateService = inject(NgCoreTranslateService);
+  protected transloco: TranslocoService = inject(TranslocoService);
   protected appStore = inject(AppStore);
 
   private maxLengthSuggestion: number;
@@ -26,7 +27,7 @@ export class RemoteSearchConfig {
         field: 'autocomplete_title',
         index: 'documents',
         maxSuggestions: 10,
-        groupLabel: this.translateService.instant('documents'),
+        groupLabel: this.transloco.translate('documents'),
         preFilters: viewCode !== undefined ? { view: viewCode } : {},
         processSuggestions: (documents: any, query: any) => this.processDocuments(documents, query),
       },
@@ -34,7 +35,7 @@ export class RemoteSearchConfig {
         field: 'autocomplete_name',
         index: 'entities',
         maxSuggestions: 10,
-        groupLabel: this.translateService.instant('authors/subjects'),
+        groupLabel: this.transloco.translate('authors/subjects'),
         preFilters: viewCode !== undefined ? { view: viewCode } : {},
         processSuggestions: (entities: any, query: any) => this.processEntities(entities, query),
       },
@@ -90,7 +91,7 @@ export class RemoteSearchConfig {
 
   private getContributionName(metadata: any): string {
     if (metadata.resource_type === 'remote') {
-      const language = this.translateService.getCurrentLang();
+      const language = this.transloco.getActiveLang();
       const order: any = this.appStore.settings()?.agentLabelOrder;
       const key = language in order ? language : 'fallback';
       const agentSources = key === 'fallback' ? order[order[key]] : order[key];
@@ -101,7 +102,7 @@ export class RemoteSearchConfig {
         }
       }
     } else {
-      const key = `authorized_access_point_${this.translateService.getCurrentLang()}`;
+      const key = `authorized_access_point_${this.transloco.getActiveLang()}`;
       const accessPointKey = Object.keys(metadata).includes(key) ? key : 'authorized_access_point';
       return metadata[accessPointKey];
     }

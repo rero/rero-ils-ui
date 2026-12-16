@@ -24,7 +24,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             <a [routerLink]="['/records', 'items', 'detail', item().pid]">{{ item().barcode }}</a>
           </div>
           @if (getCirculationNoteForAction().length > 0) {
-            <i class="fa-regular fa-note-sticky text-warning" [title]="'Note' | translate"></i>
+            <i class="fa-regular fa-note-sticky text-warning" [title]="'Note' | transloco"></i>
           }
         </div>
         @if (isCollapsed()) {
@@ -71,7 +71,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           @switch (item().status) {
             @case ('on_loan') {
               <li>
-                {{ item().status | translate }}
+                {{ item().status | transloco }}
                 <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 <span [class.text-warning]="loan() && loan()!.expired">
                   {{ item().loan.dueDate | dateTranslate: 'shortDate' }}
@@ -80,22 +80,22 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             }
             @case ('in_transit') {
               <li>
-                {{ item().status | translate }}
+                {{ item().status | transloco }}
                 @if (getTransitLocationPid() | getRecord: 'locations' | async; as location) {
                   @let destination =
                     item().loan && item().loan.state === 'ITEM_IN_TRANSIT_FOR_PICKUP'
                       ? $any(location).metadata.pickup_name
                       : ($any(location).metadata.library.pid | getRecord: 'libraries' : 'field' : 'name' | async);
-                  ({{ 'to' | translate }} {{ destination }})
+                  ({{ 'to' | transloco }} {{ destination }})
                 }
               </li>
             }
             @case ('on_shelf') {
-              <li>{{ item().status | translate }}</li>
+              <li>{{ item().status | transloco }}</li>
             }
             @case ('at_desk') {
               <li>
-                {{ item().status | translate }}
+                {{ item().status | transloco }}
                 @if (item().loan && item().loan.pickup_location) {
                   ({{ item().loan.pickup_location.pickup_name }})
                 }
@@ -110,7 +110,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               </li>
             }
             @default {
-              <li>{{ item().status | translate }}</li>
+              <li>{{ item().status | transloco }}</li>
             }
           }
           <!-- RENEWALS, FEES, REQUESTS -->
@@ -121,17 +121,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               item().loan.extension_count &&
               (!item().actionDone || item().actionDone !== itemAction.checkin)
             ) {
-              <p-tag [title]="'Renewals' | translate" severity="secondary" class="ui:mr-1">
+              <p-tag [title]="'Renewals' | transloco" severity="secondary" class="ui:mr-1">
                 {{ item().loan.extension_count }} <i class="fa-solid fa-arrows-rotate ui:ml-1"></i>
               </p-tag>
             }
             @if (isCollapsed() && totalAmountOfFee() > 0) {
-              <p-tag [title]="'Fees' | translate" severity="warn" class="ui:mr-1">
+              <p-tag [title]="'Fees' | transloco" severity="warn" class="ui:mr-1">
                 {{ totalAmountOfFee() | currency: organisation.default_currency }}
               </p-tag>
             }
             @if (isCollapsed() && item().pending_loans && item().pending_loans.length) {
-              <p-tag [title]="'Requests' | translate" severity="secondary" class="ui:mr-1">
+              <p-tag [title]="'Requests' | transloco" severity="secondary" class="ui:mr-1">
                 <div class="ui:flex ui:items-start ui:gap-1">
                   <i class="fa-solid fa-basket-shopping ui:mt-1"></i>&nbsp;
                   <a
@@ -146,7 +146,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           </li>
         </ul>
       } @else {
-        {{ item().status | translate }}
+        {{ item().status | transloco }}
       }
     </div>
     <!-- ACTION DONE -->
@@ -157,18 +157,18 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             @switch (item().actionDone) {
               @case (itemAction.checkin) {
                 <i class="fa-solid fa-circle-down text-success" aria-hidden="true"></i>
-                <span>{{ 'checked in' | translate }}</span>
+                <span>{{ 'checked in' | transloco }}</span>
               }
               @case (itemAction.checkout) {
                 <i class="fa-solid fa-circle-right text-success" aria-hidden="true"></i>
-                <span>{{ 'checked out' | translate }}</span>
+                <span>{{ 'checked out' | transloco }}</span>
               }
               @case (itemAction.extend_loan) {
                 <i class="fa-solid fa-arrows-rotate text-success" aria-hidden="true"></i>
-                <span>{{ 'renewed' | translate }}</span>
+                <span>{{ 'renewed' | transloco }}</span>
               }
               @default {
-                <span>{{ item().actionDone | translate }}</span>
+                <span>{{ item().actionDone | transloco }}</span>
               }
             }
           </div>
@@ -176,7 +176,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         @if (patron() && !item().actionDone) {
           <p-button
             icon="fa-solid fa-arrows-rotate"
-            [label]="'Renew' | translate"
+            [label]="'Renew' | transloco"
             severity="secondary"
             [outlined]="true"
             [disabled]="!item().actions.includes(itemAction.extend_loan)"
@@ -189,37 +189,37 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     @if (!isCollapsed()) {
       <div class="ui:col-span-8 ui:col-start-4">
         <dl class="metadata">
-          <dt>{{ 'Call number' | translate }}</dt>
+          <dt>{{ 'Call number' | transloco }}</dt>
           <dd>
             <shared-inherited-call-number [item]="item()" />
           </dd>
           @if (item().enumerationAndChronology) {
-            <dt>{{ 'Unit' | translate }}</dt>
+            <dt>{{ 'Unit' | transloco }}</dt>
             <dd>
               {{ item().enumerationAndChronology }}
             </dd>
           }
           @if (item().location.pid | getRecord: 'locations' | async; as location) {
-            <dt>{{ 'Location' | translate }}</dt>
+            <dt>{{ 'Location' | transloco }}</dt>
             <dd>
               {{ $any(location).metadata.library.pid | getRecord: 'libraries' : 'field' : 'name' | async }}:
               {{ $any(location).metadata.name }}
             </dd>
           }
           @if (item().temporary_location) {
-            <dt>{{ 'Temporary location' | translate }}</dt>
+            <dt>{{ 'Temporary location' | transloco }}</dt>
             <dd>
               {{ item().temporary_location.name }}
             </dd>
           }
           @if (item().collections && item().collections.length > 0) {
-            <dt>{{ 'Exhibition/course' | translate }}</dt>
+            <dt>{{ 'Exhibition/course' | transloco }}</dt>
             <dd>
               {{ item().collections.join(', ') }}
             </dd>
           }
           @if (item().loan && item().loan.extension_count) {
-            <dt>{{ 'Renewals' | translate }}</dt>
+            <dt>{{ 'Renewals' | transloco }}</dt>
             <dd>
               <p-tag severity="secondary" class="ui:mr-1">
                 {{ item().loan.extension_count }}
@@ -228,13 +228,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             </dd>
           }
           @if (item().loan && item().actionDone === 'checkin' && item()?.loan?.last_end_date) {
-            <dt>{{ 'Due date' | translate }}</dt>
+            <dt>{{ 'Due date' | transloco }}</dt>
             <dd>
               {{ item().loan.last_end_date | dateTranslate: 'shortDate' }}
             </dd>
           }
           @if (item().loan && totalAmountOfFee() > 0) {
-            <dt>{{ 'Fees' | translate }}</dt>
+            <dt>{{ 'Fees' | transloco }}</dt>
             <dd>
               <p-tag severity="warn" class="ui:mr-1">
                 {{ totalAmountOfFee() | currency: organisation.default_currency }}
@@ -243,7 +243,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           }
           @if (notifications(); as notifications) {
             @if (notifications.length > 0) {
-              <dt>{{ 'Notifications' | translate }}</dt>
+              <dt>{{ 'Notifications' | transloco }}</dt>
               <dd>
                 <ul class="ui:list-none">
                   @for (notification of notifications; track $index) {
@@ -254,12 +254,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                             ? (notification.metadata.process_date | dateTranslate: 'short')
                             : (notification.metadata.creation_date | dateTranslate: 'shortDate') +
                               '&nbsp;(' +
-                              ('Not yet sent' | translate) +
+                              ('Not yet sent' | transloco) +
                               ')'
                         }}
                       </span>
                       &mdash;
-                      {{ notification.metadata.notification_type | translate }}
+                      {{ notification.metadata.notification_type | transloco }}
                     </li>
                   }
                 </ul>
@@ -267,7 +267,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             }
           }
           @if (item().pending_loans) {
-            <dt>{{ 'Requests' | translate }}</dt>
+            <dt>{{ 'Requests' | transloco }}</dt>
             <dd>
               @if (item().pending_loans.length > 1) {
                 <p-tag severity="secondary" class="ui:mr-1">
@@ -292,9 +292,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             <dt>
               <i class="fa-regular fa-note-sticky text-warning ui:mr-1"></i>
               @if (note.type !== NOTEAPI) {
-                {{ note.type | translate }}
+                {{ note.type | transloco }}
               } @else {
-                {{ 'Note' | translate }}
+                {{ 'Note' | transloco }}
               }
             </dt>
             <dd>{{ note.content }}</dd>
@@ -315,12 +315,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     }
     @if (debugMode() && !isCollapsed()) {
       <div class="ui:col-span-12">
-        <h5 class="text-error"><i class="fa-solid fa-bug"></i>&nbsp;{{ 'Debug' | translate }}</h5>
+        <h5 class="text-error"><i class="fa-solid fa-bug"></i>&nbsp;{{ 'Debug' | transloco }}</h5>
         <div class="ui:grid ui:grid-cols-12 ui:gap-4">
           @if (loan()) {
             <div class="ui:lg:col-span-6 ui:col-span-12">
               <div class="ui:flex ui:flex-col ui:border ui:border-surface ui:rounded-border ui:p-2 ui:bg-white">
-                <h5>{{ 'Loan' | translate }}</h5>
+                <h5>{{ 'Loan' | transloco }}</h5>
                 <p-scrollPanel class="ui:w-full" [style]="{ height: '500px' }">
                   <pre class="ui:text-sm">{{ loan() | json }}</pre>
                 </p-scrollPanel>
@@ -330,7 +330,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               @if (loan() | getLoanCipo | async; as cipo) {
                 <div class="ui:flex ui:flex-col ui:border ui:border-surface ui:rounded-border ui:p-2 ui:bg-white">
                   <h5>
-                    {{ 'Circulation policy' | translate }}&nbsp;
+                    {{ 'Circulation policy' | transloco }}&nbsp;
                     <a [routerLink]="['/records', 'circ_policies', 'detail', cipo.pid]" target="_circulation">
                       <i class="fa-solid fa-up-right-from-square"></i>
                     </a>
@@ -344,7 +344,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           } @else {
             <div class="ui:col-span-12">
               <div class="ui:flex ui:flex-col ui:border ui:border-surface ui:rounded-border ui:p-2 ui:bg-white">
-                <h5>{{ 'Item' | translate }}</h5>
+                <h5>{{ 'Item' | transloco }}</h5>
                 <p-scrollPanel class="ui:w-full" [style]="{ height: '500px' }">
                   <pre class="ui:text-sm">{{ item() | json }}</pre>
                 </p-scrollPanel>

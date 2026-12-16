@@ -3,13 +3,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, computed, effect, inject, Injector, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { _, TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { DynamicDialogConfig, DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
 import { PaginatorState } from '@openng/optimus-ui/paginator';
 import { SelectChangeEvent, SelectModule } from '@openng/optimus-ui/select';
 import { TableModule } from '@openng/optimus-ui/table';
-import { DateTranslatePipe, type RecordData } from '@rero/ng-core';
+import { _, DateTranslatePipe, type RecordData } from '@rero/ng-core';
 
 import { OperationLogsApiService } from '../../api/operation-logs-api.service';
 import type { EsResult } from '../../model/es-result-model';
@@ -26,7 +26,7 @@ export type sortOptionType = {
 @Component({
   selector: 'shared-operation-logs',
   templateUrl: './operation-logs.component.html',
-  imports: [Bind, FormsModule, SelectModule, TableModule, DateTranslatePipe, TranslatePipe, PaginatorComponent],
+  imports: [Bind, FormsModule, SelectModule, TableModule, DateTranslatePipe, TranslocoPipe, PaginatorComponent],
 })
 export class OperationLogsComponent implements OnInit {
   private dynamicDialogRef: DynamicDialogRef = inject(DynamicDialogRef);

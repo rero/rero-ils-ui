@@ -9,10 +9,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   }
   <form [formGroup]="formGroup">
     <div class="ui:flex ui:gap-2 ui:py-4">
-      <span class="ui:font-bold">{{ 'Filter' | translate }}:</span>
+      <span class="ui:font-bold">{{ 'Filter' | transloco }}:</span>
       @for (filter of filterTypes; track $index) {
         <p-toggleswitch [inputId]="filter" [formControlName]="filter" />
-        <label [for]="filter">{{ 'op_filter_' + filter | translate }}</label>
+        <label [for]="filter">{{ 'op_filter_' + filter | transloco }}</label>
       }
     </div>
   </form>
@@ -49,10 +49,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         }
       }
     } @else {
-      {{ 'No transaction found' | translate }}
+      {{ 'No transaction found' | transloco }}
     }
   } @loading {
-    {{ 'loading in progress' | translate }}
+    {{ 'loading in progress' | transloco }}
   }
 </div>
 <div class="ui:py-1 ui:justify-start">
@@ -60,7 +60,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <p-button
       id="show-more-items-{{ resourcePid }}"
       icon="fa-regular fa-circle-down"
-      [label]="'Show more' | translate"
+      [label]="'Show more' | transloco"
       [text]="true"
       (onClick)="showMore()" />
     @if (isLinkShowMore()) {

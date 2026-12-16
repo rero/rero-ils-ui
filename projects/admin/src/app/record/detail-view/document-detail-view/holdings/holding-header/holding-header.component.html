@@ -27,13 +27,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <div class="ui:flex ui:gap-1 ui:mr-4">
             <p-button
               icon="fa-solid fa-eye"
-              [title]="'Holdings detail' | translate"
+              [title]="'Holdings detail' | transloco"
               size="small"
               outlined
               [routerLink]="['/', 'records', 'holdings', 'detail', record.metadata.pid]" />
             <p-button
               icon="fa-solid fa-basket-shopping"
-              [title]="'Holdings request' | translate"
+              [title]="'Holdings request' | transloco"
               outlined
               size="small"
               (onClick)="addRequest(record.metadata.pid, 'holding')"
@@ -50,7 +50,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 icon="fa-solid fa-pencil"
                 outlined
                 size="small"
-                [title]="'Edit holdings' | translate"
+                [title]="'Edit holdings' | transloco"
                 [routerLink]="['/', 'records', 'holdings', 'edit', record.metadata.pid]" />
             }
             <p-button
@@ -59,7 +59,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               severity="danger"
               outlined
               size="small"
-              [title]="'Delete holdings' | translate"
+              [title]="'Delete holdings' | transloco"
               (onClick)="delete()"
               [pTooltip]="tooltipContent"
               tooltipPosition="top"

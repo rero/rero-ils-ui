@@ -4,12 +4,12 @@ import { Location } from '@angular/common';
 import { Component, DestroyRef, ElementRef, inject, input } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AbstractControl, ReactiveFormsModule, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 import { LoadingBarModule } from '@ngx-loading-bar/core';
-import { _, TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Button } from '@openng/optimus-ui/button';
-import { CONFIG, HttpPendingService } from '@rero/ng-core';
+import { _, CONFIG, HttpPendingService } from '@rero/ng-core';
 import { merge, of } from 'rxjs';
 import { catchError, debounceTime, map, take } from 'rxjs/operators';
 
@@ -33,11 +33,11 @@ export function fieldPasswordMatchValidator(control: AbstractControl) {
 @Component({
   selector: 'public-search-patron-profile-password',
   templateUrl: './patron-profile-password.component.html',
-  imports: [ReactiveFormsModule, FormlyModule, TranslatePipe, LoadingBarModule, Button],
+  imports: [ReactiveFormsModule, FormlyModule, TranslocoPipe, LoadingBarModule, Button],
 })
 export class PatronProfilePasswordComponent {
   private location: Location = inject(Location);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private userApiService: UserApiService = inject(UserApiService);
   private el: ElementRef = inject(ElementRef);
   private messageService: MessageService = inject(MessageService);
@@ -136,8 +136,8 @@ export class PatronProfilePasswordComponent {
         if (!('success' in response)) {
           this.messageService.add({
             severity: 'success',
-            summary: this.translateService.instant('Success'),
-            detail: this.translateService.instant(response.message),
+            summary: this.transloco.translate('Success'),
+            detail: this.transloco.translate(response.message),
             life: CONFIG.MESSAGE_LIFE,
           });
           // Close password form and show personal data
@@ -187,7 +187,7 @@ export class PatronProfilePasswordComponent {
           }),
         );
       },
-      message: () => this.translateService.instant(this.validatePasswordMessage),
+      message: () => this.transloco.translate(this.validatePasswordMessage),
     };
   }
 
@@ -200,8 +200,8 @@ export class PatronProfilePasswordComponent {
   private showFormError(): void {
     this.messageService.add({
       severity: 'error',
-      summary: this.translateService.instant('Error'),
-      detail: this.translateService.instant('The form contains errors.'),
+      summary: this.transloco.translate('Error'),
+      detail: this.transloco.translate('The form contains errors.'),
       closable: true,
     });
   }

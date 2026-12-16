@@ -5,10 +5,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, input, OnInit, output, signal } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
 import { HoldingPatronRequest } from '@app/public-search/classes/holdings';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { _, TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Button } from '@openng/optimus-ui/button';
 import { Message } from '@openng/optimus-ui/message';
+import { _ } from '@rero/ng-core';
 import { Observable, of } from 'rxjs';
 import { finalize } from 'rxjs/operators';
 
@@ -19,13 +20,13 @@ import { LocationApiService } from '../../../api/location-api.service';
 @Component({
   selector: 'public-search-pickup-location',
   templateUrl: './pickup-location.component.html',
-  imports: [Message, FormsModule, ReactiveFormsModule, FormlyModule, Button, TranslatePipe],
+  imports: [Message, FormsModule, ReactiveFormsModule, FormlyModule, Button, TranslocoPipe],
 })
 export class PickupLocationComponent implements OnInit {
   private locationApiService: LocationApiService = inject(LocationApiService);
   private itemApiService: ItemApiService = inject(ItemApiService);
   private holdingsApiService: HoldingsApiService = inject(HoldingsApiService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   /** Record: item or holding */
   record = input.required<any>();
@@ -75,8 +76,8 @@ export class PickupLocationComponent implements OnInit {
             key: 'description',
             type: 'textarea',
             props: {
-              label: this.translateService.instant('Collection or item year, volume, number, pages'),
-              placeholder: this.translateService.instant('Year / Volume / Number / Pages'),
+              label: this.transloco.translate('Collection or item year, volume, number, pages'),
+              placeholder: this.transloco.translate('Year / Volume / Number / Pages'),
               maxLength: 100,
               required: true,
             },
@@ -87,7 +88,7 @@ export class PickupLocationComponent implements OnInit {
           key: `pickup`,
           type: 'select',
           props: {
-            label: this.translateService.instant('Pickup location'),
+            label: this.transloco.translate('Pickup location'),
             filter: true,
             appendTo: 'body',
             required: true,
@@ -133,14 +134,14 @@ export class PickupLocationComponent implements OnInit {
           next: () => {
             this.requestMessage.set({
               success: true,
-              message: this.translateService.instant('Your request has been placed.'),
+              message: this.transloco.translate('Your request has been placed.'),
             });
           },
           error: (err: HttpErrorResponse) => {
             const message = err.error?.message ? err.error.message : _('Error on this request.');
             this.requestMessage.set({
               success: false,
-              message: this.translateService.instant(message),
+              message: this.transloco.translate(message),
             });
           },
         });

@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: UCLouvain
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, computed, inject } from '@angular/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DialogService } from '@openng/optimus-ui/dynamicdialog';
@@ -15,18 +15,18 @@ import { DocumentAdvancedSearchFormComponent } from './document-advanced-search-
   template: `
     @if (!isSimple()) {
       <p-button
-        [label]="'Build advanced query' | translate"
+        [label]="'Build advanced query' | transloco"
         outlined
         icon="fa-solid fa-magnifying-glass"
         iconPos="right"
         (onClick)="openModalBox()" />
     }
   `,
-  imports: [Bind, Button, TranslatePipe],
+  imports: [Bind, Button, TranslocoPipe],
 })
 export class DocumentAdvancedSearchComponent {
   private dialogService = inject(DialogService);
-  private translateService = inject(TranslateService);
+  private transloco = inject(TranslocoService);
   private store = inject(RecordSearchStore);
 
   protected isSimple = computed(() => !this.store.hasFilter('simple', '0'));
@@ -37,7 +37,7 @@ export class DocumentAdvancedSearchComponent {
       width: '60vw',
       closable: true,
       position: 'top',
-      header: this.translateService.instant('Build advanced query'),
+      header: this.transloco.translate('Build advanced query'),
     });
     if (ref) {
       ref.onClose.subscribe((queryString?: string) => {

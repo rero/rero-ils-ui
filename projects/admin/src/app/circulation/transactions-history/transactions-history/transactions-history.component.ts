@@ -5,7 +5,7 @@ import { I18nPluralPipe, KeyValue, KeyValuePipe } from '@angular/common';
 import { Component, inject, output } from '@angular/core';
 import { TransactionRecord } from '@app/admin/circulation/model/circulation.model';
 import { transactionsHistoryStore } from '@app/admin/circulation/store/transactions-history.store';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { DateTranslatePipe, UpperCaseFirstPipe } from '@rero/ng-core';
 import { PaginatorComponent } from '@rero/shared';
 
@@ -19,7 +19,7 @@ import { TransactionHistoryComponent } from './transaction-history/transaction-h
     KeyValuePipe,
     PaginatorComponent,
     TransactionHistoryComponent,
-    TranslatePipe,
+    TranslocoPipe,
     UpperCaseFirstPipe,
   ],
   templateUrl: './transactions-history.component.html',

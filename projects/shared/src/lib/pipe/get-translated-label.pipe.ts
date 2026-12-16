@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject, Pipe, PipeTransform } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 
 /** This pipe allows to find the best possible label to used from an array of labels.
  *  Each label must define 2 keys : `language` and `label` ::
@@ -21,7 +21,7 @@ import { TranslateService } from '@ngx-translate/core';
   pure: true,
 })
 export class GetTranslatedLabelPipe implements PipeTransform {
-  protected translateService: TranslateService = inject(TranslateService);
+  protected transloco: TranslocoService = inject(TranslocoService);
 
   /**
    * get the best possible label
@@ -34,14 +34,14 @@ export class GetTranslatedLabelPipe implements PipeTransform {
     if (!Array.isArray(entries)) {
       return null;
     }
-    language = language || this.translateService.getCurrentLang();
+    language = language || this.transloco.getActiveLang();
     const labels = entries.filter((entry) => entry.language === language);
     if (labels.length > 0) {
       // We find a correct entry ! Return the label
       return labels[0].label;
     } else if (entries.length > 0) {
       // we didn't find any entry. Return the first label from the input entries.
-      return this.translateService.instant(entries[0].label);
+      return this.transloco.translate(entries[0].label);
     }
     return null;
   }

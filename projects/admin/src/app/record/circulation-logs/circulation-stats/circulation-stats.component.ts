@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: UCLouvain
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, inject, input, OnInit, signal } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Panel } from '@openng/optimus-ui/panel';
 import { UpperCaseFirstPipe } from '@rero/ng-core';
@@ -13,7 +13,7 @@ import { DefaultPipe } from '../../../pipe/default.pipe';
 @Component({
   selector: 'admin-circulation-stats',
   templateUrl: './circulation-stats.component.html',
-  imports: [Bind, Panel, UpperCaseFirstPipe, TranslatePipe, DefaultPipe],
+  imports: [Bind, Panel, UpperCaseFirstPipe, TranslocoPipe, DefaultPipe],
 })
 export class CirculationStatsComponent implements OnInit {
   private itemApiService: ItemApiService = inject(ItemApiService);

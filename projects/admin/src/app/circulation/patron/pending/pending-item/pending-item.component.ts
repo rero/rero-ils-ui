@@ -4,7 +4,7 @@ import { AsyncPipe } from '@angular/common';
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Badge } from '@openng/optimus-ui/badge';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
@@ -21,7 +21,7 @@ import { CancelRequestButtonComponent } from '../../cancel-request-button.compon
   selector: 'admin-pending-item',
   templateUrl: './pending-item.component.html',
   imports: [
-    TranslatePipe,
+    TranslocoPipe,
     OpenCloseButtonComponent,
     RouterLink,
     Bind,

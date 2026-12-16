@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, effect, inject, input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from '@openng/optimus-ui/accordion';
 import { Bind } from '@openng/optimus-ui/bind';
 import { MultiSelect } from '@openng/optimus-ui/multiselect';
@@ -35,7 +35,7 @@ import { HoldingsStore } from './store/holdings-store';
     HoldingHeaderComponent,
     AccordionContent,
     HoldingContentComponent,
-    TranslatePipe,
+    TranslocoPipe,
   ],
 })
 export class HoldingsComponent {

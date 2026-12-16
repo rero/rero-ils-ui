@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { Component, inject, input, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { AppConfigService } from '@app/admin/service/app-config.service';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Fieldset } from '@openng/optimus-ui/fieldset';
 import { Message } from '@openng/optimus-ui/message';
@@ -32,7 +32,7 @@ import { ReportsListComponent } from './reports-list/reports-list.component';
     ReportsListComponent,
     ReportDataComponent,
     AsyncPipe,
-    TranslatePipe,
+    TranslocoPipe,
     DateTranslatePipe,
     GetRecordPipe,
     Nl2brPipe,

@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject, Injectable } from '@angular/core';
 import { FormlyFieldConfig } from '@ngx-formly/core';
-import { _ } from '@ngx-translate/core';
-import { ApiService, extractIdOnRef } from '@rero/ng-core';
+import { _, ApiService, extractIdOnRef } from '@rero/ng-core';
 import { Observable } from 'rxjs';
 import { map, switchMap, tap } from 'rxjs/operators';
 

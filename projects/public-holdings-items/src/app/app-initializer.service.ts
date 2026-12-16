@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { inject, Injectable } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { getBrowserLang, TranslocoService } from '@jsverse/transloco';
 import { AppStore, AppTranslateLanguageService } from '@rero/shared';
 import { from, Observable } from 'rxjs';
-import { switchMap } from 'rxjs/operators';
+import { switchMap, tap } from 'rxjs/operators';
 
 import { AppConfigService } from './app-config-service.service';
 
@@ -13,7 +13,7 @@ import { AppConfigService } from './app-config-service.service';
   providedIn: 'root',
 })
 export class AppInitializerService {
-  private translateService = inject(TranslateService);
+  private transloco = inject(TranslocoService);
   private appStore = inject<InstanceType<typeof AppStore>>(AppStore);
   private translateLanguageService = inject(AppTranslateLanguageService);
   private appConfigService = inject(AppConfigService);
@@ -25,14 +25,15 @@ export class AppInitializerService {
   private initTranslateService(): Observable<any> {
     let language = this.appStore.settings()?.language;
     if (language == null) {
-      const browserLang = this.translateService.getBrowserLang();
+      const browserLang = getBrowserLang();
       language =
         browserLang && this.appStore.availableLanguageCodes().includes(browserLang)
           ? browserLang
           : this.appConfigService.defaultLanguage;
     }
     return from(this.translateLanguageService.loadLanguageNow(language)).pipe(
-      switchMap(() => this.translateService.use(language)),
+      switchMap(() => this.transloco.load(language)),
+      tap(() => this.transloco.setActiveLang(language)),
     );
   }
 }

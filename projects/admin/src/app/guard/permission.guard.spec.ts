@@ -6,7 +6,7 @@ import { TestBed } from '@angular/core/testing';
 import { ActivatedRouteSnapshot, Router, RouterModule, RouterStateSnapshot, UrlTree } from '@angular/router';
 import { ErrorPageComponent } from '@app/admin/error/error-page/error-page.component';
 import { patchState, WritableStateSource } from '@ngrx/signals';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { AppState, AppStore, PERMISSION_OPERATOR, PERMISSIONS } from '@rero/shared';
 
 import { permissionGuard } from './permission.guard';
@@ -27,7 +27,7 @@ describe('permissionGuard', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [RouterModule.forRoot(routes)],
-      providers: [provideTranslateService(), provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideCoreTranslateTesting(), provideHttpClient(), provideHttpClientTesting()],
     });
     appStore = TestBed.inject(AppStore);
     router = TestBed.inject(Router);

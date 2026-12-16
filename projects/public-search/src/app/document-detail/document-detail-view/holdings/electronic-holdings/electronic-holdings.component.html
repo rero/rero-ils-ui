@@ -7,8 +7,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <ng-template #header>
       <div
         class="ui:grid ui:grid-cols-12 ui:gap-4 ui:px-4 ui:py-2 ui:m-1 ui:text-lg ui:font-bold ui:items-center ui:border-b ui:border-surface">
-        <div class="ui:col-span-6">{{ 'Library' | translate }}</div>
-        <div class="ui:col-span-3">{{ 'Platform' | translate }}</div>
+        <div class="ui:col-span-6">{{ 'Library' | transloco }}</div>
+        <div class="ui:col-span-3">{{ 'Platform' | transloco }}</div>
       </div>
     </ng-template>
 
@@ -29,7 +29,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               icon="fa-solid fa-up-right-from-square"
               [href]="location.uri"
               target="_blank">
-              {{ 'Online access' | translate }}
+              {{ 'Online access' | transloco }}
             </a>
           </div>
         </div>

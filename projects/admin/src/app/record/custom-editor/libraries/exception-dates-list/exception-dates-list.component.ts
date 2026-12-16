@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, inject, input } from '@angular/core';
 import { ExceptionDates, Library } from '@app/admin/classes/library';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DialogService } from '@openng/optimus-ui/dynamicdialog';
@@ -15,18 +15,18 @@ import { LibraryStore } from '../library.store';
 @Component({
   selector: 'admin-libraries-exception-dates-list',
   templateUrl: './exception-dates-list.component.html',
-  imports: [ExceptionDateComponent, Bind, Button, TranslatePipe],
+  imports: [ExceptionDateComponent, Bind, Button, TranslocoPipe],
 })
 export class ExceptionDatesListComponent {
   private dialogService: DialogService = inject(DialogService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private readonly libraryStore = inject(LibraryStore);
 
   exceptionDates = input<ExceptionDates[]>([]);
 
   editException(index: number): void {
     const ref = this.dialogService.open(ExceptionDatesEditComponent, {
-      header: this.translateService.instant('Exception'),
+      header: this.transloco.translate('Exception'),
       modal: true,
       width: '50vw',
       closable: false,

@@ -36,7 +36,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             (ngModelChange)="currentPickupLocation.set($event)"
             (onChange)="emitUpdatePickupLocation($event)" />
         } @else {
-          <div class="ui:col-span-4" [title]="'The pickup location cannot be modified' | translate">
+          <div class="ui:col-span-4" [title]="'The pickup location cannot be modified' | transloco">
             {{ transaction().metadata.pickup_location_pid | getRecord: 'locations' : 'field' : 'pickup_name' | async }}
           </div>
         }
@@ -53,7 +53,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             icon="fa-solid fa-trash-can"
             [disabled]="!canCancelRequest()"
             [tooltipDisabled]="canCancelRequest()"
-            [pTooltip]="'The request cannot be cancelled' | translate"
+            [pTooltip]="'The request cannot be cancelled' | transloco"
             tooltipPosition="top" />
         </div>
       }

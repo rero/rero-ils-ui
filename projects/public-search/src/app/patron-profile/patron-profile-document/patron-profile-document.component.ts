@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { TagModule } from '@openng/optimus-ui/tag';
 import { ContributionComponent, EsRecord, MainTitlePipe } from '@rero/shared';
 import { catchError, map, of, switchMap } from 'rxjs';
@@ -13,7 +13,7 @@ import { PatronProfileStore } from '../store/patron-profile.store';
 @Component({
   selector: 'public-search-patron-profile-document',
   templateUrl: './patron-profile-document.component.html',
-  imports: [TranslatePipe, ContributionComponent, MainTitlePipe, TagModule],
+  imports: [TranslocoPipe, ContributionComponent, MainTitlePipe, TagModule],
 })
 export class PatronProfileDocumentComponent {
   private store = inject(PatronProfileStore);

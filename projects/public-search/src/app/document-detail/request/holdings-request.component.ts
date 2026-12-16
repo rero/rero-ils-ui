@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, computed, inject, input, OnInit, output, signal } from '@angular/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Button } from '@openng/optimus-ui/button';
 import { Tooltip } from '@openng/optimus-ui/tooltip';
 import { RecordData } from '@rero/ng-core';
@@ -16,13 +16,13 @@ import { PickupLocationComponent } from './pickup-location/pickup-location.compo
 @Component({
   selector: 'public-search-request',
   templateUrl: './holdings-request.component.html',
-  imports: [Button, Tooltip, PickupLocationComponent, TranslatePipe],
+  imports: [Button, Tooltip, PickupLocationComponent, TranslocoPipe],
 })
 export class HoldingsRequestComponent implements OnInit {
   private itemApiService = inject(ItemApiService);
   private holdingsApiService = inject(HoldingsApiService);
   private appStore = inject(AppStore);
-  private translateService = inject(TranslateService);
+  private transloco = inject(TranslocoService);
 
   record = input.required<RecordData>();
   recordType = input.required<string>();
@@ -54,7 +54,7 @@ export class HoldingsRequestComponent implements OnInit {
 
   tooltip = computed(() =>
     Object.values(this.canRequest().reasons || {})
-      .map((reason: string) => '- ' + this.translateService.instant(reason))
+      .map((reason: string) => '- ' + this.transloco.translate(reason))
       .join('\n'),
   );
 

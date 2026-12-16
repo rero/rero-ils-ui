@@ -4,10 +4,10 @@ SPDX-FileCopyrightText: UCLouvain
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 @if (parent().note) {
-  <h5>[{{ 'Note' | translate }}: {{ parent().note }}]</h5>
+  <h5>[{{ 'Note' | transloco }}: {{ parent().note }}]</h5>
 }
 <dl class="metadata">
-  <dt>{{ 'Patron' | translate }}</dt>
+  <dt>{{ 'Patron' | transloco }}</dt>
   <dd>
     <a [routerLink]="['/records', 'patrons', 'detail', parent().patron.pid]">{{
       parent().patron.pid | patronName | async

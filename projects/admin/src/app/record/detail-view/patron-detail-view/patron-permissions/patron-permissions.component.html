@@ -5,15 +5,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 @defer (when permissions().length > 0) {
   <div class="ui:flex ui:flex-col ui:gap-2">
-    <label for="filter">{{ 'Filter permission list' | translate }}</label>
+    <label for="filter">{{ 'Filter permission list' | transloco }}</label>
     <input pInputText #search id="filter" (keyup)="filterPermissions(search.value)" />
     <small id="filterInfo" class="ui:text-muted-color">{{
-      'Enter a part of the permission name to filter the list.' | translate
+      'Enter a part of the permission name to filter the list.' | transloco
     }}</small>
   </div>
   <div class="ui:grid ui:grid-cols-12 ui:gap-4 ui:mt-4 ui:mb-2">
-    <div class="ui:col-span-10 ui:font-bold ui:uppercase">{{ 'Permission' | translate }}</div>
-    <div class="ui:col-span-2 ui:font-bold ui:text-center ui:uppercase">{{ 'Access' | translate }}</div>
+    <div class="ui:col-span-10 ui:font-bold ui:uppercase">{{ 'Permission' | transloco }}</div>
+    <div class="ui:col-span-2 ui:font-bold ui:text-center ui:uppercase">{{ 'Access' | transloco }}</div>
   </div>
   <div>
     @for (permission of filteredPermissions(); track $index) {
@@ -23,5 +23,5 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     }
   </div>
 } @placeholder {
-  <i class="fa-solid fa-spin fa-spinner"></i>&nbsp;{{ 'Loading in progress…' | translate }}
+  <i class="fa-solid fa-spin fa-spinner"></i>&nbsp;{{ 'Loading in progress…' | transloco }}
 }

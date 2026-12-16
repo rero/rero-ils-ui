@@ -4,7 +4,7 @@
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from '@openng/optimus-ui/accordion';
 import { Badge } from '@openng/optimus-ui/badge';
 import { Bind } from '@openng/optimus-ui/bind';
@@ -45,7 +45,7 @@ import { LocationComponent } from './location/location.component';
     Fieldset,
     Tag,
     UpperCaseFirstPipe,
-    TranslatePipe,
+    TranslocoPipe,
     CountryCodeTranslatePipe,
     Badge,
   ],

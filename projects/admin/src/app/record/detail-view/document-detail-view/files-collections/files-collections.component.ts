@@ -4,7 +4,7 @@ import { Component, effect, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ResourcesFilesService } from '@app/admin/service/resources-files.service';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MessageService, PrimeTemplate } from '@openng/optimus-ui/api';
 import { AutoComplete } from '@openng/optimus-ui/autocomplete';
 import { Bind } from '@openng/optimus-ui/bind';
@@ -15,12 +15,12 @@ import { AppStore } from '@rero/shared';
 @Component({
   selector: 'admin-files-collections',
   templateUrl: './files-collections.component.html',
-  imports: [FormsModule, ReactiveFormsModule, Bind, AutoComplete, Tooltip, PrimeTemplate, TranslatePipe],
+  imports: [FormsModule, ReactiveFormsModule, Bind, AutoComplete, Tooltip, PrimeTemplate, TranslocoPipe],
 })
 export class FilesCollectionsComponent {
   private messageService = inject(MessageService);
   private resourcesFilesService = inject(ResourcesFilesService);
-  private translateService = inject(TranslateService);
+  private transloco = inject(TranslocoService);
   private appStore = inject(AppStore);
 
   protected readonly currentParentRecord = this.resourcesFilesService.currentParentRecord;
@@ -66,8 +66,8 @@ export class FilesCollectionsComponent {
     this.formGroup.markAsPristine();
     this.messageService.add({
       severity: 'success',
-      summary: this.translateService.instant('File'),
-      detail: this.translateService.instant('Collections have been saved successfully.'),
+      summary: this.transloco.translate('File'),
+      detail: this.transloco.translate('Collections have been saved successfully.'),
       life: CONFIG.MESSAGE_LIFE,
     });
   }

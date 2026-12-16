@@ -3,8 +3,8 @@
 import { inject } from '@angular/core';
 import { ResolveFn, Routes } from '@angular/router';
 import { FormlyFieldConfig } from '@ngx-formly/core';
-import { _ } from '@ngx-translate/core';
 import {
+  _,
   ActionStatus,
   extractIdOnRef,
   IFilter,
@@ -274,7 +274,7 @@ export class PatronsRoute extends BaseRoute implements RouteDataTypesInterface {
           .getRecord<{ metadata: { name: string } }>('patron_types', filter.key)
           .pipe(map((record) => record.metadata.name));
       default:
-        return this.routeToolService.translateService.stream(filter.key);
+        return this.routeToolService.transloco.selectTranslate(filter.key);
     }
   }
 }

@@ -5,8 +5,8 @@ import { Component, inject, signal } from '@angular/core';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { LIBRARIAN_STORAGE_KEYS } from '@app/admin/service/librarian-storage-keys';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { FormlyFieldConfig, FormlyFormBuilder, FormlyFormOptions, FormlyModule } from '@ngx-formly/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
@@ -19,13 +19,13 @@ import { IFieldsData, IFieldsType, ISearchModel } from './i-advanced-search-conf
 @Component({
   selector: 'admin-document-advanced-search-form',
   templateUrl: './document-advanced-search-form.component.html',
-  imports: [FormsModule, ReactiveFormsModule, FormlyModule, Bind, Button, TranslatePipe],
+  imports: [FormsModule, ReactiveFormsModule, FormlyModule, Bind, Button, TranslocoPipe],
 })
 export class DocumentAdvancedSearchFormComponent {
   private dynamicDialogRef = inject(DynamicDialogRef);
   private route = inject(ActivatedRoute);
   private localeStorage = inject(LocalStorageService);
-  private translateService = inject(TranslateService);
+  private transloco = inject(TranslocoService);
   private advancedSearchService = inject(AdvancedSearchService);
   private formBuilder = inject(FormlyFormBuilder);
 
@@ -139,7 +139,7 @@ export class DocumentAdvancedSearchFormComponent {
       field.props.translated = false;
       field.props.minItemsToDisplaySearch = 10;
       field.props.sort = true;
-      field.props.placeholder = this.translateService.instant('Select…');
+      field.props.placeholder = this.transloco.translate('Select…');
       field.props.sortOrder = 'asc';
       field.props.class = 'ui:w-full';
       field.props.styleClass = 'ui:w-full';

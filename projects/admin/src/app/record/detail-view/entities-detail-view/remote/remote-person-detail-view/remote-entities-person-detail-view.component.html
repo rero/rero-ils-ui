@@ -6,48 +6,48 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <dl class="metadata">
   <!-- AUTHORIZED ACCESS POINT -->
   @if (record().authorized_access_point) {
-    <dt>{{ 'Authorized access point' | translate }}</dt>
+    <dt>{{ 'Authorized access point' | transloco }}</dt>
     <dd>{{ record().authorized_access_point }}</dd>
   }
   <!-- DATE OF BIRTH -->
   @if (record().date_of_birth) {
-    <dt>{{ 'Birth date' | translate }}</dt>
+    <dt>{{ 'Birth date' | transloco }}</dt>
     <dd>{{ record().date_of_birth }}</dd>
   }
   <!-- DATE OF DEATH -->
   @if (record().date_of_death) {
-    <dt>{{ 'Death date' | translate }}</dt>
+    <dt>{{ 'Death date' | transloco }}</dt>
     <dd>{{ record().date_of_death }}</dd>
   }
   <!-- LANGUAGE -->
   @if (record().language) {
-    <dt>{{ 'Language' | translate }}</dt>
+    <dt>{{ 'Language' | transloco }}</dt>
     <dd>
       <ul class="ui:list-none">
         @for (language of record().language; track $index) {
-          <li>{{ 'lang_' + language | translate }}</li>
+          <li>{{ 'lang_' + language | transloco }}</li>
         }
       </ul>
     </dd>
   }
   <!-- GENDER -->
   @if (record().Gender) {
-    <dt>{{ 'Gender' | translate }}</dt>
+    <dt>{{ 'Gender' | transloco }}</dt>
     <dd>{{ record().Gender }}</dd>
   }
   <!-- BIBLIOGRAPHICAL INFORMATION -->
   @if (record().biographical_information) {
-    <dt>{{ 'Biographical information' | translate }}</dt>
+    <dt>{{ 'Biographical information' | transloco }}</dt>
     <dd [innerHtml]="record().biographical_information.join('\n') | urlActive | nl2br"></dd>
   }
   <!-- NAME -->
   @if (record().name) {
-    <dt>{{ 'Name' | translate }}</dt>
+    <dt>{{ 'Name' | transloco }}</dt>
     <dd>{{ record().name }}</dd>
   }
   <!-- VARIANT ACCESS POINT -->
   @if (record().variant_access_point) {
-    <dt>{{ 'Variant name' | translate }}</dt>
+    <dt>{{ 'Variant name' | transloco }}</dt>
     <dd>
       <ul class="ui:list-none">
         @for (variant_name of record().variant_access_point; track $index) {

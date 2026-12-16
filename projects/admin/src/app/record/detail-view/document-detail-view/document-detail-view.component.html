@@ -23,8 +23,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             [text]="title"
             [unit]="'char'"
             [limit]="150"
-            [showMoreLabel]="'Show more' | translate"
-            [showLessLabel]="'Show less' | translate" />
+            [showMoreLabel]="'Show more' | transloco"
+            [showLessLabel]="'Show less' | transloco" />
         </h1>
       }
 
@@ -65,7 +65,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
       <!-- DURATION -->
       @if (record().metadata.duration && $any(record()).metadata.duration.length > 0) {
-        <div>{{ 'Duration' | translate }}: {{ $any(record()).metadata.duration.join(', ') }}</div>
+        <div>{{ 'Duration' | transloco }}: {{ $any(record()).metadata.duration.join(', ') }}</div>
       }
 
       <!-- EDITION STATEMENT -->
@@ -82,7 +82,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <!-- FREQUENCY -->
       @if (record().metadata.frequency) {
         <div>
-          <b>{{ 'Frequency' | translate }}</b>:
+          <b>{{ 'Frequency' | transloco }}</b>:
           @for (freq of $any(record()).metadata.frequency; track $index; let isLast = $last) {
             {{ freq.label }}
             @if (freq.date) {
@@ -101,7 +101,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <!-- ISSUED WITH -->
       @if (record().metadata.issuedWith) {
         <shared-other-edition
-          [fieldLabel]="'Issued with' | translate"
+          [fieldLabel]="'Issued with' | transloco"
           [field]="record().metadata.issuedWith"
           [inline]="true" />
       }
@@ -109,7 +109,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <!-- PRECEDED BY -->
       @if (record().metadata.precededBy) {
         <shared-other-edition
-          [fieldLabel]="'Preceded by' | translate"
+          [fieldLabel]="'Preceded by' | transloco"
           [field]="record().metadata.precededBy"
           [inline]="true" />
       }
@@ -117,7 +117,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <!-- SUCCEEDED BY -->
       @if (record().metadata.succeededBy) {
         <shared-other-edition
-          [fieldLabel]="'Succeeded by' | translate"
+          [fieldLabel]="'Succeeded by' | transloco"
           [field]="record().metadata.succeededBy"
           [inline]="true" />
       }
@@ -125,7 +125,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <!-- SUPPLEMENT TO -->
       @if (record().metadata.supplementTo) {
         <shared-other-edition
-          [fieldLabel]="'Supplement to' | translate"
+          [fieldLabel]="'Supplement to' | transloco"
           [field]="record().metadata.supplementTo"
           [inline]="true" />
       }
@@ -133,7 +133,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <!-- REPRODUCTION OF -->
       @if (record().metadata.reproductionOf) {
         <shared-other-edition
-          [fieldLabel]="'Reproduction of' | translate"
+          [fieldLabel]="'Reproduction of' | transloco"
           [field]="record().metadata.reproductionOf"
           [inline]="true" />
       }
@@ -157,8 +157,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               [text]="data.value"
               [unit]="'char'"
               [limit]="400"
-              [showMoreLabel]="'Show more' | translate"
-              [showLessLabel]="'Show less' | translate" />
+              [showMoreLabel]="'Show more' | transloco"
+              [showLessLabel]="'Show less' | transloco" />
           }
         }
       }
@@ -167,7 +167,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       @if (record().metadata.subjects; as subjects) {
         <div class="ui:flex ui:gap-1 ui:flex-wrap">
           @for (subject of $any(subjects); track $index) {
-            <p-tag severity="secondary" [title]="subject.entity.type | translate">
+            <p-tag severity="secondary" [title]="subject.entity.type | transloco">
               <i class="fa-solid fa-tag"></i>
               <shared-entity-link resourceName="subjects" [entity]="subject.entity" />
             </p-tag>
@@ -203,7 +203,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             [queryParams]="{ q: 'partOf.document.pid:' + pid, simple: 0 }">
             <i class="fa-solid fa-list" aria-hidden="true"></i>&nbsp;
             {{ linkedDocumentsCount() }}
-            {{ linkedDocumentsCount() | i18nPlural: { '=1': 'article/volume', other: 'articles/volumes' } | translate }}
+            {{ linkedDocumentsCount() | i18nPlural: { '=1': 'article/volume', other: 'articles/volumes' } | transloco }}
           </a>
         </div>
       }
@@ -218,35 +218,35 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       @if (record().metadata.pid) {
         <p-tab value="get" class="ui:flex ui:items-center ui:!gap-2">
           <i class="fa-solid fa-building-circle-check"></i>
-          <span>{{ 'Get' | translate }}</span>
+          <span>{{ 'Get' | transloco }}</span>
         </p-tab>
       }
       <p-tab value="description" class="ui:flex ui:items-center ui:!gap-2">
         <i class="fa-solid fa-bars"></i>
-        <span>{{ 'Description' | translate }}</span>
+        <span>{{ 'Description' | transloco }}</span>
       </p-tab>
       @if (record()?.metadata?.pid && hasRelatedEntities()) {
         <p-tab value="entity" class="ui:flex ui:items-center ui:!gap-2">
           <i class="fa-solid fa-circle-nodes"></i>
-          <span>{{ 'Related Entities' | translate }}</span>
+          <span>{{ 'Related Entities' | transloco }}</span>
         </p-tab>
       }
       @if (record()?.metadata?.pid && showLocalFieldsTab() && (!record()?.metadata?.harvested || hasLocalFields())) {
         <p-tab value="local" class="ui:flex ui:items-center ui:!gap-2">
           <i class="fa-solid fa-building-columns"></i>
-          <span>{{ 'Local fields' | translate }}</span>
+          <span>{{ 'Local fields' | transloco }}</span>
         </p-tab>
       }
       @if (!record().metadata.harvested && record().metadata.pid && showFilesTab) {
         <p-tab value="file" class="ui:flex ui:items-center ui:!gap-2">
           <i class="fa-solid fa-folder-tree"></i>
-          <span>{{ 'Files' | translate }}</span>
+          <span>{{ 'Files' | transloco }}</span>
         </p-tab>
       }
       @if (marcRecord) {
         <p-tab value="marc" class="ui:flex ui:items-center ui:!gap-2">
           <i class="fa-solid fa-list-ul"></i>
-          <span>{{ 'Marc' | translate }}</span>
+          <span>{{ 'Marc' | transloco }}</span>
         </p-tab>
       }
     </p-tablist>

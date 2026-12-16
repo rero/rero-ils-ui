@@ -4,13 +4,13 @@
 import { AsyncPipe, JsonPipe } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { InheritedCallNumberComponent, ItemHoldingsCallNumberPipe } from '@rero/shared';
 
 @Component({
   selector: 'admin-inventory-brief-view',
   templateUrl: './items-brief-view.component.html',
-  imports: [TranslatePipe, RouterLink, InheritedCallNumberComponent, AsyncPipe, JsonPipe, ItemHoldingsCallNumberPipe],
+  imports: [TranslocoPipe, RouterLink, InheritedCallNumberComponent, AsyncPipe, JsonPipe, ItemHoldingsCallNumberPipe],
 })
 export class ItemsBriefViewComponent {
   /** Record */

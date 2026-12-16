@@ -28,13 +28,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       @if (!isCollapsed()) {
         <dl class="metadata ui:pl-0">
           <!-- position into queue -->
-          <dt>{{ 'Position' | translate }}</dt>
+          <dt>{{ 'Position' | transloco }}</dt>
           <dd>
             <p-badge severity="info" value="{{ loan().metadata.rank }} / {{ item.current_pending_requests }}" />
           </dd>
           <!-- item location -->
           @if (item.location.pid | getRecord: 'locations' | async; as location) {
-            <dt>{{ 'Location' | translate }}</dt>
+            <dt>{{ 'Location' | transloco }}</dt>
             <dd>
               {{ $any(location).metadata.library.pid | getRecord: 'libraries' : 'field' : 'name' | async }}:
               {{ item.location.name }}

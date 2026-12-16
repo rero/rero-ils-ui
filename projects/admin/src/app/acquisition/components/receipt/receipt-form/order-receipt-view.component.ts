@@ -4,8 +4,8 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule, ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -20,7 +20,7 @@ import { OrderReceiptForm } from './order-receipt-form';
 @Component({
   selector: 'admin-order-receipt-view',
   templateUrl: './order-receipt-view.component.html',
-  imports: [FormsModule, ReactiveFormsModule, Bind, Button, FormlyModule, TranslatePipe],
+  imports: [FormsModule, ReactiveFormsModule, Bind, Button, FormlyModule, TranslocoPipe],
 })
 export class OrderReceiptViewComponent implements OnInit {
   private route: ActivatedRoute = inject(ActivatedRoute);
@@ -28,7 +28,7 @@ export class OrderReceiptViewComponent implements OnInit {
   private recordUiService: RecordUiService = inject(RecordUiService);
   private orderReceipt: OrderReceipt = inject(OrderReceipt);
   private acqReceiptApiService: AcqReceiptApiService = inject(AcqReceiptApiService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private orderReceiptForm: OrderReceiptForm = inject(OrderReceiptForm);
   private messageService = inject(MessageService);
   private apiService: ApiService = inject(ApiService);
@@ -86,7 +86,7 @@ export class OrderReceiptViewComponent implements OnInit {
       error: (err) =>
         this.messageService.add({
           severity: 'error',
-          summary: this.translateService.instant('Receipt'),
+          summary: this.transloco.translate('Receipt'),
           detail: err.title,
           sticky: true,
           closable: true,
@@ -142,15 +142,15 @@ export class OrderReceiptViewComponent implements OnInit {
         if (result.success) {
           this.messageService.add({
             severity: 'success',
-            summary: this.translateService.instant('Receipt'),
-            detail: this.translateService.instant('Receipt operations were successful'),
+            summary: this.transloco.translate('Receipt'),
+            detail: this.transloco.translate('Receipt operations were successful'),
             life: CONFIG.MESSAGE_LIFE,
           });
         } else {
           this.messageService.add({
             severity: 'error',
-            summary: this.translateService.instant('Receipt'),
-            detail: this.translateService.instant(result.messages),
+            summary: this.transloco.translate('Receipt'),
+            detail: this.transloco.translate(result.messages),
             sticky: true,
             closable: true,
           });
@@ -160,8 +160,8 @@ export class OrderReceiptViewComponent implements OnInit {
     } else {
       this.messageService.add({
         severity: 'success',
-        summary: this.translateService.instant('Receipt'),
-        detail: this.translateService.instant('Receipt operations were successful'),
+        summary: this.transloco.translate('Receipt'),
+        detail: this.transloco.translate('Receipt operations were successful'),
         life: CONFIG.MESSAGE_LIFE,
       });
       this.redirectToOrder();

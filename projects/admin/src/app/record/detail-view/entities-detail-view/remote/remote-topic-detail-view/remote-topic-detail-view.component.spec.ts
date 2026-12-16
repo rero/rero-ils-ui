@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { RemoteTopicDetailViewComponent } from './remote-topic-detail-view.component';
 
@@ -12,7 +12,7 @@ describe('RemoteTopicDetailViewComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [RemoteTopicDetailViewComponent],
-      providers: [provideTranslateService()],
+      providers: [provideCoreTranslateTesting()],
     }).compileComponents();
     fixture = TestBed.createComponent(RemoteTopicDetailViewComponent);
     component = fixture.componentInstance;

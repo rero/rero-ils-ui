@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: Fondation RERO+
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 @if (records.length > 0 || warning) {
-  <h5>{{ 'This document may already exist' | translate }}</h5>
+  <h5>{{ 'This document may already exist' | transloco }}</h5>
 }
 @if (records.length > 0) {
   <ul class="ui:list-none">
@@ -13,7 +13,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           @if ($any(record).metadata.ui_title_text_responsibility) {
             {{ $any(record).metadata.ui_title_text_responsibility }}
           } @else {
-            {{ 'Document' | translate }}
+            {{ 'Document' | transloco }}
           }
         </a>
       </li>
@@ -26,12 +26,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <i class="fa-solid fa-circle-exclamation ui:text-2xl"></i>
       <div class="ui:flex ui:flex-col ui:gap-2">
         <div class="ui:font-bold">
-          {{ 'Too many identifiers: not all identifiers have been verified.' | translate }}
+          {{ 'Too many identifiers: not all identifiers have been verified.' | transloco }}
         </div>
         <div class="ui:font-bold">
           {{
             'Please make sure that this document does not already exist before
-          importing.' | translate
+          importing.' | transloco
           }}
         </div>
       </div>
@@ -39,9 +39,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   </p-message>
 }
 <div class="ui:font-bold">
-  {{ 'Do you really want to import this document?' | translate }}
+  {{ 'Do you really want to import this document?' | transloco }}
 </div>
 <div class="ui:flex ui:gap-1 ui:justify-end ui:mt-2">
-  <p-button [label]="'Cancel' | translate" severity="secondary" (onClick)="cancel()" />
-  <p-button [label]="'Import' | translate" (onClick)="confirm()" />
+  <p-button [label]="'Cancel' | transloco" severity="secondary" (onClick)="cancel()" />
+  <p-button [label]="'Import' | transloco" (onClick)="confirm()" />
 </div>

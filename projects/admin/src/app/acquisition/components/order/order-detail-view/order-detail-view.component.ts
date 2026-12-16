@@ -12,7 +12,7 @@ import { OrderEmailFormComponent } from '@app/admin/acquisition/components/order
 import { OrderSummaryComponent } from '@app/admin/acquisition/components/order/order-summary/order-summary.component';
 import { ReceiptListComponent } from '@app/admin/acquisition/components/receipt/receipt-list/receipt-list.component';
 import { NoteBadgeColorPipe } from '@app/admin/acquisition/pipes/note-badge-color.pipe';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from '@openng/optimus-ui/accordion';
 import { SharedModule } from '@openng/optimus-ui/api';
 import { Badge } from '@openng/optimus-ui/badge';
@@ -25,9 +25,9 @@ import { SelectModule } from '@openng/optimus-ui/select';
 import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@openng/optimus-ui/tabs';
 import { Tag } from '@openng/optimus-ui/tag';
 import { TooltipModule } from '@openng/optimus-ui/tooltip';
-import { extractIdOnRef, Nl2brPipe } from '@rero/ng-core';
+import { CoreLocaleService, extractIdOnRef, Nl2brPipe } from '@rero/ng-core';
 import { fixOverlayTouchScroll } from '@rero/ng-core/editor';
-import { map, startWith } from 'rxjs/operators';
+import { map } from 'rxjs/operators';
 
 import { OrderHistoryComponent } from './order-history/order-history.component';
 import { OrderLinesComponent } from './order-lines/order-lines.component';
@@ -65,7 +65,7 @@ type SortOption = {
     ReceiptListComponent,
     I18nPluralPipe,
     Nl2brPipe,
-    TranslatePipe,
+    TranslocoPipe,
     NoteBadgeColorPipe,
     TooltipModule,
     Message,
@@ -79,7 +79,7 @@ type SortOption = {
 export class OrderDetailViewComponent {
   private readonly destroyRef = inject(DestroyRef);
   private readonly scroller: ViewportScroller = inject(ViewportScroller);
-  private readonly translateService: TranslateService = inject(TranslateService);
+  private readonly transloco: TranslocoService = inject(TranslocoService);
   private readonly route: ActivatedRoute = inject(ActivatedRoute);
   private readonly router: Router = inject(Router);
   private readonly dialogService: DialogService = inject(DialogService);
@@ -98,46 +98,40 @@ export class OrderDetailViewComponent {
     initialValue: 'order',
   });
 
-  private readonly currentLanguage = toSignal(
-    this.translateService.onLangChange.pipe(
-      map(() => this.translateService.getCurrentLang()),
-      startWith(this.translateService.getCurrentLang()),
-    ),
-    { initialValue: this.translateService.getCurrentLang() },
-  );
+  private readonly currentLanguage = inject(CoreLocaleService).lang;
 
   readonly sortingCriteria = computed<SortOption[]>(() => {
     this.currentLanguage();
     return [
       {
         value: 'documenttitle',
-        label: this.translateService.instant('Title (A-Z)'),
+        label: this.transloco.translate('Title (A-Z)'),
         icon: 'fa-solid fa-arrow-down-a-z',
       },
       {
         value: '-priority',
-        label: this.translateService.instant('Priority (highest)'),
+        label: this.transloco.translate('Priority (highest)'),
         icon: 'fa-solid fa-arrow-down-9-1',
       },
-      { value: 'status', label: this.translateService.instant('Status (A-Z)'), icon: 'fa-solid fa-arrow-down-a-z' },
+      { value: 'status', label: this.transloco.translate('Status (A-Z)'), icon: 'fa-solid fa-arrow-down-a-z' },
       {
         value: 'created',
-        label: this.translateService.instant('Created (oldest)'),
+        label: this.transloco.translate('Created (oldest)'),
         icon: 'fa-solid fa-arrow-down-1-9',
       },
       {
         value: '-created',
-        label: this.translateService.instant('Created (newest)'),
+        label: this.transloco.translate('Created (newest)'),
         icon: 'fa-solid fa-arrow-down-9-1',
       },
       {
         value: 'updated',
-        label: this.translateService.instant('Updated (oldest)'),
+        label: this.transloco.translate('Updated (oldest)'),
         icon: 'fa-solid fa-arrow-down-1-9',
       },
       {
         value: '-updated',
-        label: this.translateService.instant('Updated (newest)'),
+        label: this.transloco.translate('Updated (newest)'),
         icon: 'fa-solid fa-arrow-down-9-1',
       },
     ];
@@ -169,7 +163,7 @@ export class OrderDetailViewComponent {
 
   placeOrderDialog(): void {
     this.modalRef = this.dialogService.open(OrderEmailFormComponent, {
-      header: this.translateService.instant('Place order'),
+      header: this.transloco.translate('Place order'),
       modal: true,
       focusOnShow: false,
       width: '60vw',

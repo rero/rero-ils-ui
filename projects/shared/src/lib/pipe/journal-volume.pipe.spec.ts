@@ -2,26 +2,24 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { JournalVolumePipe } from './journal-volume.pipe';
 
 describe('JournalVolumePipe', () => {
   let pipe: JournalVolumePipe;
-  let translate: TranslateService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideTranslateService(), JournalVolumePipe],
+      providers: [
+        provideCoreTranslateTesting(
+          { fr: { 'Vol. {{ volume }}': 'Volume {{ volume }}', 'n°. {{ number }}': 'n°. {{ number }}' } },
+          'fr',
+        ),
+        JournalVolumePipe,
+      ],
     });
-    translate = TestBed.inject(TranslateService);
     pipe = TestBed.inject(JournalVolumePipe);
-
-    translate.setTranslation('fr', {
-      'Vol. {{ volume }}': 'Volume {{ volume }}',
-      'n°. {{ number }}': 'n°. {{ number }}',
-    });
-    translate.use('fr');
   });
 
   it('create an instance', () => {

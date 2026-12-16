@@ -3,7 +3,7 @@
 
 import { TestBed } from '@angular/core/testing';
 import { ResourcesFilesService } from '@app/admin/service/resources-files.service';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { of } from 'rxjs';
@@ -36,7 +36,7 @@ describe('UploadFilesComponent', () => {
         { provide: MessageService, useValue: { add: vi.fn() } },
         { provide: ConfirmationService, useValue: { confirm: vi.fn() } },
         { provide: NgxSpinnerService, useValue: { show: vi.fn(), hide: vi.fn() } },
-        { provide: TranslateService, useValue: { instant: (key: string) => key } },
+        { provide: TranslocoService, useValue: { translate: (key: string) => key } },
       ],
     });
     // do not trigger change detection: avoids rendering the template and running

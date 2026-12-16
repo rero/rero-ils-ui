@@ -3,7 +3,7 @@
 import { NgClass } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ButtonModule } from '@openng/optimus-ui/button';
 import { DateTranslatePipe } from '@rero/ng-core';
 import { AppStore, IPatron, IUser, JoinPipe } from '@rero/shared';
@@ -11,7 +11,7 @@ import { AppStore, IPatron, IUser, JoinPipe } from '@rero/shared';
 @Component({
   selector: 'public-search-patron-profile-personal',
   templateUrl: './patron-profile-personal.component.html',
-  imports: [NgClass, RouterLink, TranslatePipe, DateTranslatePipe, JoinPipe, ButtonModule],
+  imports: [NgClass, RouterLink, TranslocoPipe, DateTranslatePipe, JoinPipe, ButtonModule],
 })
 export class PatronProfilePersonalComponent {
   private appStore = inject(AppStore);

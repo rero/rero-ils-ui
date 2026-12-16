@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: UCLouvain
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, input, model } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { Fieldset } from '@openng/optimus-ui/fieldset';
@@ -14,7 +14,7 @@ import { PaymentsDataTableComponent } from './table/payments-data-table.componen
 @Component({
   selector: 'admin-payments-data',
   templateUrl: './payments-data.component.html',
-  imports: [TranslatePipe, Bind, Fieldset, Button, PaymentsDataTableComponent, PaymentDataPieComponent],
+  imports: [TranslocoPipe, Bind, Fieldset, Button, PaymentsDataTableComponent, PaymentDataPieComponent],
 })
 export class PaymentsDataComponent {
   /** the payment data to display. */

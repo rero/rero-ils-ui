@@ -2,8 +2,8 @@
 // SPDX-FileCopyrightText: UCLouvain
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { ResolveFn, Routes } from '@angular/router';
-import { _ } from '@ngx-translate/core';
 import {
+  _,
   ActionStatus,
   RecordData,
   RecordSearchPageComponent,
@@ -121,9 +121,9 @@ class EntitiesRoute extends BaseRoute implements RouteDataTypesInterface {
    */
   private _sortOptions() {
     const options = this._options;
-    this.routeToolService.translateService.onLangChange.subscribe((translate: any) => {
+    this.routeToolService.transloco.langChanges$.subscribe((lang: string) => {
       const key = options.findIndex((option: any) => option.label === 'Name');
-      switch (translate.lang) {
+      switch (lang) {
         case 'de':
           options[key].value = 'de_name';
           break;

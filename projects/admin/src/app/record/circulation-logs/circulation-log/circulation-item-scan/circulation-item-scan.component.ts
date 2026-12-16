@@ -3,7 +3,7 @@
 import { AsyncPipe } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { TransactionStatusPipe } from '@app/admin/pipe/transaction-status.pipe';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
 import { GetRecordPipe } from '@rero/ng-core';
@@ -13,7 +13,7 @@ import { CirculationLogComponent } from '../circulation-log.component';
 @Component({
   selector: 'admin-circulation-item-scan',
   templateUrl: './circulation-item-scan.component.html',
-  imports: [AsyncPipe, Bind, CirculationLogComponent, GetRecordPipe, Tag, TransactionStatusPipe, TranslatePipe],
+  imports: [AsyncPipe, Bind, CirculationLogComponent, GetRecordPipe, Tag, TransactionStatusPipe, TranslocoPipe],
 })
 export class CirculationItemScanComponent {
   /** Operation log record */

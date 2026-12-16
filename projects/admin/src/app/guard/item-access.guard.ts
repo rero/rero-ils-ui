@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, CanActivateFn, Router } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { CONFIG, extractIdOnRef, RecordService } from '@rero/ng-core';
 import { AppStore, EsResult } from '@rero/shared';
@@ -16,14 +16,14 @@ export const itemAccessGuard: CanActivateFn = (route: ActivatedRouteSnapshot) =>
   const router = inject(Router);
   const appStore = inject(AppStore);
   const recordService = inject(RecordService);
-  const translateService = inject(TranslateService);
+  const transloco = inject(TranslocoService);
   const messageService = inject(MessageService);
 
   const deny = (detailKey: string) => {
     messageService.add({
       severity: 'warn',
-      summary: translateService.instant('item'),
-      detail: translateService.instant(detailKey),
+      summary: transloco.translate('item'),
+      detail: transloco.translate(detailKey),
       life: CONFIG.MESSAGE_LIFE,
     });
     return router.createUrlTree(['/']);

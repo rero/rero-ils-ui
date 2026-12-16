@@ -4,15 +4,15 @@ import { HttpClient } from '@angular/common/http';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { AbstractControl, FormsModule, ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { _, TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { Card } from '@openng/optimus-ui/card';
 import { DynamicDialogConfig, DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
 import { Message } from '@openng/optimus-ui/message';
-import { CONFIG, RecordService } from '@rero/ng-core';
+import { _, CONFIG, RecordService } from '@rero/ng-core';
 import { AppStore } from '@rero/shared';
 import { Observable, of, timer } from 'rxjs';
 import { catchError, map, shareReplay, switchMap, tap } from 'rxjs/operators';
@@ -24,14 +24,14 @@ import { LoanService } from '../../../../service/loan.service';
 @Component({
   selector: 'admin-item-request',
   templateUrl: './item-request.component.html',
-  imports: [Bind, Button, RouterLink, Card, FormsModule, ReactiveFormsModule, FormlyModule, TranslatePipe, Message],
+  imports: [Bind, Button, RouterLink, Card, FormsModule, ReactiveFormsModule, FormlyModule, TranslocoPipe, Message],
 })
 export class ItemRequestComponent implements OnInit {
   private appStore = inject(AppStore);
   private recordService: RecordService = inject(RecordService);
   private httpClient: HttpClient = inject(HttpClient);
   private loanService: LoanService = inject(LoanService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private itemService: ItemsService = inject(ItemsService);
   private holdingService: HoldingsService = inject(HoldingsService);
   private messageService: MessageService = inject(MessageService);
@@ -58,13 +58,13 @@ export class ItemRequestComponent implements OnInit {
   queueMessage = computed(() => {
     const count = this.requestedBy()?.length ?? 0;
     const key = count < 2 ? _('request in the queue') : _('requests in the queue');
-    return `${count} ${this.translateService.instant(key)}`;
+    return `${count} ${this.transloco.translate(key)}`;
   });
   /** blocked message for current patron, null if not blocked */
   patronBlockedMsg = computed(() => {
     const p = this.patron() as any;
     if (!p?.patron?.blocked) return null;
-    return `${this.translateService.instant('This patron is currently blocked')} ${this.translateService.instant('Reason')}: ${p.patron.blocked_note}`;
+    return `${this.transloco.translate('This patron is currently blocked')} ${this.transloco.translate('Reason')}: ${p.patron.blocked_note}`;
   });
   /** Dynamic message for can_request validator */
   canRequestMessage?: string;
@@ -114,16 +114,16 @@ export class ItemRequestComponent implements OnInit {
             this.closeModal(true);
             this.messageService.add({
               severity: 'success',
-              summary: this.translateService.instant('Item request'),
-              detail: this.translateService.instant('Request registered.'),
+              summary: this.transloco.translate('Item request'),
+              detail: this.transloco.translate('Request registered.'),
               life: CONFIG.MESSAGE_LIFE,
             });
           },
           error: () =>
             this.messageService.add({
               severity: 'error',
-              summary: this.translateService.instant('Item request'),
-              detail: this.translateService.instant('An error has occurred. Please try again.'),
+              summary: this.transloco.translate('Item request'),
+              detail: this.transloco.translate('An error has occurred. Please try again.'),
               sticky: true,
               closable: true,
             }),
@@ -151,7 +151,7 @@ export class ItemRequestComponent implements OnInit {
             type: 'input',
             focus: true,
             props: {
-              label: this.translateService.instant('Patron barcode'),
+              label: this.transloco.translate('Patron barcode'),
               required: true,
               keydown: (_, event) => {
                 if (event.key === 'Enter') {
@@ -190,9 +190,9 @@ export class ItemRequestComponent implements OnInit {
                 },
                 message: () => {
                   if (this.canRequestMessage) {
-                    return this.translateService.instant(this.canRequestMessage);
+                    return this.transloco.translate(this.canRequestMessage);
                   }
-                  return this.translateService.instant('Patron not found.');
+                  return this.transloco.translate('Patron not found.');
                 },
               },
             },
@@ -202,9 +202,9 @@ export class ItemRequestComponent implements OnInit {
             type: 'select',
             props: {
               appendTo: 'body',
-              label: this.translateService.instant('Pickup location'),
+              label: this.transloco.translate('Pickup location'),
               required: true,
-              placeholder: this.translateService.instant('Select…'),
+              placeholder: this.transloco.translate('Select…'),
               options: pickups,
               filter: true,
             },
@@ -217,8 +217,8 @@ export class ItemRequestComponent implements OnInit {
               key: 'description',
               type: 'input',
               props: {
-                label: this.translateService.instant('Collection or item year, volume, number, pages'),
-                placeholder: this.translateService.instant('Year / Volume / Number / Pages'),
+                label: this.transloco.translate('Collection or item year, volume, number, pages'),
+                placeholder: this.transloco.translate('Year / Volume / Number / Pages'),
                 maxLength: 100,
                 required: true,
               },

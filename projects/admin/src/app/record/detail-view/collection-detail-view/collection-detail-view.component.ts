@@ -3,7 +3,7 @@
 
 import { AsyncPipe, NgClass } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
 import { DateTranslatePipe, GetRecordPipe, Nl2brPipe } from '@rero/ng-core';
@@ -19,7 +19,7 @@ import { CollectionItemsComponent } from './collection-items/collection-items.co
     NgClass,
     CollectionItemsComponent,
     AsyncPipe,
-    TranslatePipe,
+    TranslocoPipe,
     DateTranslatePipe,
     GetRecordPipe,
     Nl2brPipe,

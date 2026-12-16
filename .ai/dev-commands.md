@@ -77,7 +77,11 @@ Run the formatting check, the lint, the builds and the tests, as the CI does:
 
 ## Translations
 
-Extract messages (all projects):
+Extract the translation keys of `shared`, `admin` and `public-search`,
+without the specs, into their Weblate templates
+`projects/<project>/translations/messages.json`, with the Transloco keys
+manager (`scripts/extract-messages.mjs`). The CI runs it every night; the
+language files are edited by Weblate only:
 
 pnpm run extract_messages
 

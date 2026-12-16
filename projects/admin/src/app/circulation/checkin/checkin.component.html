@@ -4,13 +4,13 @@ SPDX-FileCopyrightText: UCLouvain
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <div class="ui:flex ui:items-center ui:justify-between">
-  <h4>{{ 'Checkout/checkin' | translate }}</h4>
+  <h4>{{ 'Checkout/checkin' | transloco }}</h4>
   <admin-transactions-history-dialog />
 </div>
 <section class="ui:mt-2">
   <div class="ui:flex ui:flex-col ui:gap-4">
     <ng-core-search-input
-      [placeholder]="placeholder | translate"
+      [placeholder]="placeholder | transloco"
       [searchText]="searchText()"
       [focus]="searchInputFocus()"
       [disabled]="searchInputDisabled()"

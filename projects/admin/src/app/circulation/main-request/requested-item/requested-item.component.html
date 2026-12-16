@@ -24,7 +24,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       @if (item().loan.state === LoanState.PENDING) {
         <p-button
           icon="fa-solid fa-check"
-          [label]="'Validate' | translate"
+          [label]="'Validate' | transloco"
           [id]="item().barcode | idAttribute: { prefix: 'item', suffix: 'validate-button' }"
           outlined
           (onClick)="validateRequest()" />
@@ -35,18 +35,18 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <dl class="metadata ui:ml-1">
           <!-- Unit -->
           @if (item().enumerationAndChronology) {
-            <dt>{{ 'Unit' | translate }}</dt>
+            <dt>{{ 'Unit' | transloco }}</dt>
             <dd>{{ item().enumerationAndChronology }}</dd>
           }
           <!-- Patron information -->
-          <dt>{{ 'Requested by' | translate }}</dt>
+          <dt>{{ 'Requested by' | transloco }}</dt>
           <dd>
             <a name="patron-name" [routerLink]="['/circulation', 'patron', item().loan.patron.barcode]">
               {{ item().loan.patron.name }}
             </a>
           </dd>
           <!-- item shelf location + destination -->
-          <dt>{{ 'Location' | translate }}</dt>
+          <dt>{{ 'Location' | transloco }}</dt>
           <dd>
             {{ item().library.name }} -
             @if (item().temporary_location?.name) {
@@ -55,7 +55,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               {{ item().location.name }}
             }
           </dd>
-          <dt>{{ 'Pick-up location' | translate }}</dt>
+          <dt>{{ 'Pick-up location' | transloco }}</dt>
           <dd class="ui:flex ui:gap-1">
             <i class="fa-solid fa-truck-fast fa-flip-horizontal"></i>
             <i class="fa-solid fa-arrow-right-long"></i>

@@ -5,8 +5,8 @@ import { toObservable } from '@angular/core/rxjs-interop';
 import { ResolveFn, Routes } from '@angular/router';
 import { ItemSwitchLocationComponent } from '@app/admin/components/items/switch-location/item-switch-location/item-switch-location.component';
 import { FormlyFieldConfig } from '@ngx-formly/core';
-import { _ } from '@ngx-translate/core';
 import {
+  _,
   IFilter,
   JSONSchema7,
   RecordData,
@@ -383,7 +383,7 @@ class ItemsRoute extends BaseRoute implements RouteDataTypesInterface {
           .getRecord<{ metadata: { name: string } }>('locations', filter.key)
           .pipe(map((record) => record.metadata.name));
       default:
-        return this.routeToolService.translateService.stream(filter.key);
+        return this.routeToolService.transloco.selectTranslate(filter.key);
     }
   }
 }

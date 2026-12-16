@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { Item, ItemAction, ItemNoteType } from '@app/admin/classes/items';
 import { ItemsService } from '@app/admin/service/items.service';
 import { PatronService } from '@app/admin/service/patron.service';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
@@ -30,13 +30,13 @@ import { CirculationSettingsComponent } from './circulation-settings/circulation
     Bind,
     Tag,
     ItemsListComponent,
-    TranslatePipe,
+    TranslocoPipe,
     SelectModule,
   ],
 })
 export class LoanComponent {
   private itemsService: ItemsService = inject(ItemsService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private patronService: PatronService = inject(PatronService);
   private appStore = inject(AppStore);
   private messageService: MessageService = inject(MessageService);
@@ -123,8 +123,8 @@ export class LoanComponent {
       if (item.pending_loans) {
         this.messageService.add({
           severity: 'warn',
-          summary: this.translateService.instant('Checkin'),
-          detail: this.translateService.instant('The item has a request'),
+          summary: this.transloco.translate('Checkin'),
+          detail: this.transloco.translate('The item has a request'),
           life: CONFIG.MESSAGE_LIFE,
         });
       }
@@ -132,8 +132,8 @@ export class LoanComponent {
         const destination = item.loan.item_destination.library_name;
         this.messageService.add({
           severity: 'warn',
-          summary: this.translateService.instant('Checkin'),
-          detail: this.translateService.instant('The item is in transit to {{ destination }}', { destination }),
+          summary: this.transloco.translate('Checkin'),
+          detail: this.transloco.translate('The item is in transit to {{ destination }}', { destination }),
           life: CONFIG.MESSAGE_LIFE,
         });
       }
@@ -143,8 +143,8 @@ export class LoanComponent {
           if (newItem === null) {
             this.messageService.add({
               severity: 'error',
-              summary: this.translateService.instant('Checkout'),
-              detail: this.translateService.instant('Item not found'),
+              summary: this.transloco.translate('Checkout'),
+              detail: this.transloco.translate('Item not found'),
               sticky: true,
               closable: true,
             });
@@ -153,10 +153,8 @@ export class LoanComponent {
             if (newItem.status === ItemStatus.ON_LOAN) {
               this.messageService.add({
                 severity: 'error',
-                summary: this.translateService.instant('Checkout'),
-                detail: this.translateService.instant(
-                  'Checkout impossible: the item is already on loan for another patron',
-                ),
+                summary: this.transloco.translate('Checkout'),
+                detail: this.transloco.translate('Checkout impossible: the item is already on loan for another patron'),
                 sticky: true,
                 closable: true,
               });
@@ -165,8 +163,8 @@ export class LoanComponent {
               if (newItem.pending_loans && newItem.pending_loans[0].patron_pid !== this.store.patron()!.pid) {
                 this.messageService.add({
                   severity: 'error',
-                  summary: this.translateService.instant('Checkout'),
-                  detail: this.translateService.instant('Checkout impossible: the item is requested by another patron'),
+                  summary: this.transloco.translate('Checkout'),
+                  detail: this.transloco.translate('Checkout impossible: the item is requested by another patron'),
                   sticky: true,
                   closable: true,
                 });
@@ -181,8 +179,8 @@ export class LoanComponent {
         error: (error) => {
           this.messageService.add({
             severity: 'error',
-            summary: this.translateService.instant('Checkout'),
-            detail: this.translateService.instant(error.message),
+            summary: this.transloco.translate('Checkout'),
+            detail: this.transloco.translate(error.message),
             sticky: true,
             closable: true,
           });
@@ -226,7 +224,7 @@ export class LoanComponent {
                 newItem.notes = [];
               }
               newItem.notes.push({
-                content: this.translateService.instant('Temporary item type removed: {{ name }}', {
+                content: this.transloco.translate('Temporary item type removed: {{ name }}', {
                   name: newItem.removed_temporary_item_type.name,
                 }),
                 type: ItemNoteType.API,
@@ -242,8 +240,8 @@ export class LoanComponent {
                   const destination = newItem.loan.item_destination.library_name;
                   this.messageService.add({
                     severity: 'warn',
-                    summary: this.translateService.instant('Checkin'),
-                    detail: this.translateService.instant('The item is in transit to {{ destination }}', {
+                    summary: this.transloco.translate('Checkin'),
+                    detail: this.transloco.translate('The item is in transit to {{ destination }}', {
                       destination,
                     }),
                     life: CONFIG.MESSAGE_LIFE,
@@ -286,9 +284,9 @@ export class LoanComponent {
           // Check HTTP status code for 403 errors (circulation policy denials)
           if (err.status === 403) {
             let message =
-              this.translateService.instant(errorMessage) ||
-              this.translateService.instant('Checkout is not allowed by circulation policy');
-            let title = this.translateService.instant('Circulation');
+              this.transloco.translate(errorMessage) ||
+              this.transloco.translate('Checkout is not allowed by circulation policy');
+            let title = this.transloco.translate('Circulation');
             if (message.includes(': ')) {
               const splittedData = message.split(': ', 2);
               title = splittedData[0].trim();
@@ -297,7 +295,7 @@ export class LoanComponent {
             }
             // Add removed temporary item type message if applicable
             if (err.error?.removed_temporary_item_type) {
-              message += `<br/>${this.translateService.instant('Temporary item type removed: {{ name }}', {
+              message += `<br/>${this.transloco.translate('Temporary item type removed: {{ name }}', {
                 name: err.error.removed_temporary_item_type.name,
               })}`;
             }
@@ -309,16 +307,16 @@ export class LoanComponent {
               closable: true,
             });
           } else {
-            let message = this.translateService.instant('An error occurred on the server: ') + errorMessage;
+            let message = this.transloco.translate('An error occurred on the server: ') + errorMessage;
             // Add removed temporary item type message if applicable
             if (err.error?.removed_temporary_item_type) {
-              message += `<br/>${this.translateService.instant('Temporary item type removed: {{ name }}', {
+              message += `<br/>${this.transloco.translate('Temporary item type removed: {{ name }}', {
                 name: err.error.removed_temporary_item_type.name,
               })}`;
             }
             this.messageService.add({
               severity: 'error',
-              summary: this.translateService.instant('Circulation'),
+              summary: this.transloco.translate('Circulation'),
               detail: message,
               sticky: true,
               closable: true,
@@ -347,7 +345,7 @@ export class LoanComponent {
         message.push('<br/>');
       }
       message.push(
-        this.translateService.instant('Temporary item type removed: {{ name }}', {
+        this.transloco.translate('Temporary item type removed: {{ name }}', {
           name: item.removed_temporary_item_type.name,
         }),
       );
@@ -365,7 +363,7 @@ export class LoanComponent {
     if (message.length > 0) {
       this.messageService.add({
         severity: 'warn',
-        summary: this.translateService.instant(action === ItemAction.checkout ? 'Checkout' : 'Checkin'),
+        summary: this.transloco.translate(action === ItemAction.checkout ? 'Checkout' : 'Checkin'),
         detail: message.join(''),
         life: CONFIG.MESSAGE_LIFE,
       });
@@ -375,17 +373,17 @@ export class LoanComponent {
   private displayCollectionsAndTemporaryLocation(item: Item): string {
     const message = [];
     if (item.collections && item.collections.length > 0) {
-      message.push(`${this.translateService.instant('This item is in exhibition/course')} "${item.collections[0]}"`);
+      message.push(`${this.transloco.translate('This item is in exhibition/course')} "${item.collections[0]}"`);
       if (item.collections.length > 1) {
         message.push(
-          ` ${this.translateService.instant('and {{ count }} other(s)', { count: item.collections.length - 1 })}`,
+          ` ${this.transloco.translate('and {{ count }} other(s)', { count: item.collections.length - 1 })}`,
         );
       }
       message.push('.');
     }
     if (item.temporary_location) {
       message.push(
-        `<br/>${this.translateService.instant('This item is in temporary location')} "${item.temporary_location.name}".`,
+        `<br/>${this.transloco.translate('This item is in temporary location')} "${item.temporary_location.name}".`,
       );
     }
 
@@ -410,8 +408,8 @@ export class LoanComponent {
       ) {
         this.messageService.add({
           severity: 'warn',
-          summary: this.translateService.instant('Checkout'),
-          detail: this.translateService.instant(
+          summary: this.transloco.translate('Checkout'),
+          detail: this.transloco.translate(
             'The due date has been set to the next business day, since the selected day is closed.',
           ),
           life: CONFIG.MESSAGE_LIFE,
@@ -428,8 +426,8 @@ export class LoanComponent {
     if (event) {
       this.messageService.add({
         severity: 'warn',
-        summary: this.translateService.instant('Checkin'),
-        detail: this.translateService.instant('The item has fees'),
+        summary: this.transloco.translate('Checkin'),
+        detail: this.transloco.translate('The item has fees'),
         life: CONFIG.MESSAGE_LIFE,
       });
     }

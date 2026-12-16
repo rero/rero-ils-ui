@@ -3,7 +3,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { IdentifierTypes } from '@app/admin/classes/identifiers';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button, ButtonDirective } from '@openng/optimus-ui/button';
 import { ConfirmDialog } from '@openng/optimus-ui/confirmdialog';
@@ -29,7 +29,7 @@ import { DocumentDetailStore } from '../store/document-detail.store';
     PermissionsDirective,
     RouterLink,
     ErrorComponent,
-    TranslatePipe,
+    TranslocoPipe,
   ],
 })
 export class DocumentDetailComponent extends DetailComponent implements OnInit {
@@ -64,7 +64,7 @@ export class DocumentDetailComponent extends DetailComponent implements OnInit {
     const libPid = this.appStore.currentLibraryPid();
     if (libPid) {
       this.recordService.getRecord('libraries', libPid).subscribe((library) => {
-        this.fileTitle = [this.translate.instant('Files'), library.metadata.name].join(' - ');
+        this.fileTitle = [this.transloco.translate('Files'), library.metadata.name].join(' - ');
       });
     }
   }
@@ -135,7 +135,7 @@ export class DocumentDetailComponent extends DetailComponent implements OnInit {
             this.router.navigate(route, { queryParams: data });
           } else {
             const dynamicDialogRef: DynamicDialogRef = this.dialogService.open(DialogImportComponent, {
-              header: this.translate.instant('Import'),
+              header: this.transloco.translate('Import'),
               modal: true,
               closable: true,
               width: '30vw',

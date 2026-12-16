@@ -3,8 +3,8 @@
 
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -15,13 +15,13 @@ import { User, UserApiService } from '@rero/shared';
 @Component({
   selector: 'admin-change-password-form',
   templateUrl: './change-password-form.component.html',
-  imports: [FormsModule, ReactiveFormsModule, FormlyModule, Bind, Button, TranslatePipe],
+  imports: [FormsModule, ReactiveFormsModule, FormlyModule, Bind, Button, TranslocoPipe],
 })
 export class ChangePasswordFormComponent implements OnInit {
   private messageService: MessageService = inject(MessageService);
   private dynamicDialogRef: DynamicDialogRef = inject(DynamicDialogRef);
   private dynamicDialogConfig: DynamicDialogConfig = inject(DynamicDialogConfig);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private userApiService: UserApiService = inject(UserApiService);
   readonly httpPending = inject(HttpPendingService);
 
@@ -72,21 +72,21 @@ export class ChangePasswordFormComponent implements OnInit {
       next: () => {
         this.messageService.add({
           severity: 'success',
-          summary: this.translateService.instant('Patron'),
-          detail: this.translateService.instant('The patron password has been changed.'),
+          summary: this.transloco.translate('Patron'),
+          detail: this.transloco.translate('The patron password has been changed.'),
           life: CONFIG.MESSAGE_LIFE,
         });
         this.closeModal();
       },
       error: (resp) => {
-        let error = this.translateService.instant('An error has occurred.');
+        let error = this.transloco.translate('An error has occurred.');
         if (resp.error && resp.error.message) {
           error = `${error}: (${resp.error.message})`;
         }
         this.messageService.add({
           severity: 'error',
-          summary: this.translateService.instant('Patron'),
-          detail: `${this.translateService.instant('Update Patron Password')}.<br/>${error}`,
+          summary: this.transloco.translate('Patron'),
+          detail: `${this.transloco.translate('Update Patron Password')}.<br/>${error}`,
           sticky: true,
           closable: true,
         });

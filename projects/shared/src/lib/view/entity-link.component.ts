@@ -1,11 +1,9 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, computed, inject, input, Signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
 import { Params, RouterLink } from '@angular/router';
-import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
-import { toLucenePhrase } from '@rero/ng-core';
-import { map } from 'rxjs';
+import { TranslocoService } from '@jsverse/transloco';
+import { CoreLocaleService, toLucenePhrase } from '@rero/ng-core';
 
 import { Entity } from '../classes/entity';
 import { EntityLinkEntity } from './model/entity-link-model';
@@ -22,7 +20,7 @@ import { EntityLinkEntity } from './model/entity-link-model';
   imports: [RouterLink],
 })
 export class EntityLinkComponent {
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   /** Entity field metadata */
   readonly entity = input<EntityLinkEntity | undefined>(undefined);
@@ -40,10 +38,7 @@ export class EntityLinkComponent {
   readonly external = input(false);
 
   /** Current interface language */
-  private readonly language = toSignal(
-    this.translateService.onLangChange.pipe(map((event: LangChangeEvent) => event.lang)),
-    { initialValue: this.translateService.getCurrentLang() },
-  );
+  private readonly language = inject(CoreLocaleService).lang;
 
   /**
    * Link label, in the current interface language when the entity provides it.

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, inject } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DetailButtonComponent, DetailComponent, ErrorComponent } from '@rero/ng-core';
@@ -10,7 +10,7 @@ import { AppStore, Entity } from '@rero/shared';
 @Component({
   selector: 'admin-remote-page-detail',
   templateUrl: './remote-page-detail.component.html',
-  imports: [DetailButtonComponent, Bind, Button, ErrorComponent, TranslatePipe],
+  imports: [DetailButtonComponent, Bind, Button, ErrorComponent, TranslocoPipe],
 })
 export class RemotePageDetailComponent extends DetailComponent {
   private appStore = inject(AppStore);
@@ -22,7 +22,7 @@ export class RemotePageDetailComponent extends DetailComponent {
   search(record: any): void {
     let catalogKey = undefined;
     let catalogPid = undefined;
-    const orderKey = this.findOrderKeyByLanguage(this.translate.getCurrentLang());
+    const orderKey = this.findOrderKeyByLanguage(this.transloco.getActiveLang());
     this.appStore.settings()?.agentLabelOrder[orderKey].forEach((source: string) => {
       if (record.metadata.sources.includes(source) && !catalogKey && !catalogPid) {
         catalogKey = source;

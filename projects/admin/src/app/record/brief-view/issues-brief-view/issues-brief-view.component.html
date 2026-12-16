@@ -13,7 +13,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     @let callNumber = record() | itemHoldingsCallNumber | async;
     @if (callNumber) {
       @if ((callNumber.first | json) !== '{}' || (callNumber.second | json) !== '{}') {
-        <dt>{{ 'Call number' | translate }}</dt>
+        <dt>{{ 'Call number' | transloco }}</dt>
         <dd>
           <shared-inherited-call-number [item]="record()" context="first" />
         </dd>
@@ -21,28 +21,28 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     }
     <!-- BARCODE -->
     @if (record().metadata.barcode) {
-      <dt>{{ 'Barcode' | translate }}</dt>
+      <dt>{{ 'Barcode' | transloco }}</dt>
       <dd>
         <a [routerLink]="[detailUrl().link]">{{ record().metadata.barcode }}</a>
       </dd>
     }
     <!-- ENUMERATION AND CHRONOLOGY -->
     @if (record().metadata.enumerationAndChronology) {
-      <dt>{{ 'Numbering' | translate }}</dt>
+      <dt>{{ 'Numbering' | transloco }}</dt>
       <dd>
         {{ record().metadata.enumerationAndChronology }}
       </dd>
     }
     <!-- VENDOR -->
     @if (record().metadata.vendor) {
-      <dt>{{ 'Vendor' | translate }}</dt>
+      <dt>{{ 'Vendor' | transloco }}</dt>
       <dd>
         {{ record().metadata.vendor.pid | getRecord: 'vendors' : 'field' : 'name' | async }}
       </dd>
     }
     <!-- EXPECTED DATE -->
     @if (record().metadata.issue.expected_date) {
-      <dt>{{ 'Expected date' | translate }}</dt>
+      <dt>{{ 'Expected date' | transloco }}</dt>
       <dd>
         {{ record().metadata.issue.expected_date | dateTranslate }}
       </dd>
@@ -51,28 +51,28 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     @if (record().metadata?.issue?.claims?.counter > 0) {
       <dt>
         <span [ngPlural]="record().metadata.issue.claims.counter">
-          <ng-template ngPluralCase="=1">{{ 'Claim' | translate }}</ng-template>
-          <ng-template ngPluralCase="other">{{ 'Claims' | translate }}</ng-template>
+          <ng-template ngPluralCase="=1">{{ 'Claim' | transloco }}</ng-template>
+          <ng-template ngPluralCase="other">{{ 'Claims' | transloco }}</ng-template>
         </span>
       </dt>
       <dd>
         {{ record().metadata.issue.claims.counter }}&nbsp;
         <span class="ui:text-sm ui:text-muted-color">
-          ({{ 'last claim' | translate }}: {{ claimLastDate | dateTranslate: 'short' }})
+          ({{ 'last claim' | transloco }}: {{ claimLastDate | dateTranslate: 'short' }})
         </span>
         {{ record().metadata.issue.claims_count }}
       </dd>
     }
     <!-- ISSUE STATUS AND DATE-->
     @if (record().metadata.issue.status; as status) {
-      <dt>{{ 'Issue status' | translate }}</dt>
+      <dt>{{ 'Issue status' | transloco }}</dt>
       <dd>
         <i
           [ngClass]="{
             'fa-solid fa-envelope ui:text-muted-color': status === issueItemStatus.EXPECTED,
             'fa-solid fa-hourglass-half text-warning': status === issueItemStatus.LATE,
           }"></i>
-        {{ status | translate }} [{{ record().metadata.issue.status_date | dateTranslate }}]
+        {{ status | transloco }} [{{ record().metadata.issue.status_date | dateTranslate }}]
       </dd>
     }
   </dl>

@@ -4,7 +4,7 @@ import { AsyncPipe } from '@angular/common';
 import { Component, computed, inject, input, output } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
 import { DateTranslatePipe, GetRecordPipe } from '@rero/ng-core';
@@ -29,7 +29,7 @@ import { CancelRequestButtonComponent } from '../../cancel-request-button.compon
     DateTranslatePipe,
     GetRecordPipe,
     MainTitlePipe,
-    TranslatePipe,
+    TranslocoPipe,
   ],
 })
 export class PickupItemComponent {

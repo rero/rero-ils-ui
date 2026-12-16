@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { AsyncPipe } from '@angular/common';
 import { Component, input, OnInit } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 import { ItemHoldingsCallNumberPipe } from '../../pipe/item-holdings-call-number.pipe';
 
 @Component({
   selector: 'shared-inherited-call-number',
   templateUrl: './inherited-call-number.component.html',
-  imports: [AsyncPipe, TranslatePipe, ItemHoldingsCallNumberPipe],
+  imports: [AsyncPipe, TranslocoPipe, ItemHoldingsCallNumberPipe],
 })
 export class InheritedCallNumberComponent implements OnInit {
   /** Current item */

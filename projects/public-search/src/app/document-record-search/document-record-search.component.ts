@@ -4,7 +4,7 @@
 
 import { Component, computed, inject, Signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { RecordSearchComponent, RecordSearchPageComponent, RecordSearchStore } from '@rero/ng-core';
 
 import { AppConfigService } from '../app-config.service';
@@ -12,7 +12,7 @@ import { AppConfigService } from '../app-config.service';
 @Component({
   selector: 'public-search-document-record-search',
   templateUrl: './document-record-search.component.html',
-  imports: [TranslatePipe, RecordSearchComponent],
+  imports: [TranslocoPipe, RecordSearchComponent],
   providers: [RecordSearchStore],
 })
 export class DocumentRecordSearchComponent extends RecordSearchPageComponent {

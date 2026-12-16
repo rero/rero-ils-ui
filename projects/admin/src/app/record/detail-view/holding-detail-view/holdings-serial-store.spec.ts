@@ -6,9 +6,8 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { HoldingsApiService } from '@app/admin/api/holdings-api.service';
 import { HoldingsService, PredictionIssue } from '@app/admin/service/holdings.service';
-import { provideTranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
-import { RecordUiService } from '@rero/ng-core';
+import { provideCoreTranslateTesting, RecordUiService } from '@rero/ng-core';
 import { AppStore, EsResult } from '@rero/shared';
 import { Observable, of } from 'rxjs';
 
@@ -21,7 +20,7 @@ describe('Holdings Serial Store', () => {
     vi.useFakeTimers();
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         HoldingsSerialStore,
         holdingsServiceMock,
         holdingsApiServiceMock,

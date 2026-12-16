@@ -5,7 +5,7 @@ import { I18nPluralPipe, KeyValuePipe } from '@angular/common';
 import { Component, computed, inject, input, linkedSignal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { ButtonDirective } from '@openng/optimus-ui/button';
 import { Message } from '@openng/optimus-ui/message';
@@ -72,7 +72,7 @@ import { RelatedResourceComponent } from './related-resource/related-resource.co
     I18nPluralPipe,
     KeyValuePipe,
     CallbackArrayFilterPipe,
-    TranslatePipe,
+    TranslocoPipe,
     DocumentProvisionActivityPipe,
     MainTitlePipe,
     MarcPipe,
@@ -81,7 +81,7 @@ import { RelatedResourceComponent } from './related-resource/related-resource.co
   ],
 })
 export class DocumentDetailViewComponent {
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private activatedRouter: ActivatedRoute = inject(ActivatedRoute);
   private recordService: RecordService = inject(RecordService);
   private documentApiService: DocumentApiService = inject(DocumentApiService);
@@ -153,7 +153,7 @@ export class DocumentDetailViewComponent {
    * @return string - language
    */
   get currentLanguage(): string {
-    return this.translateService.getCurrentLang();
+    return this.transloco.getActiveLang();
   }
 
   /** return all available permissions for current user */
@@ -200,15 +200,15 @@ export class DocumentDetailViewComponent {
       numbering.push(num.year);
     }
     if (num.volume) {
-      const volume = [this.translateService.instant('vol'), num.volume];
+      const volume = [this.transloco.translate('vol'), num.volume];
       numbering.push(volume.join('. '));
     }
     if (num.issue) {
-      const issue = [this.translateService.instant('nr'), num.issue];
+      const issue = [this.transloco.translate('nr'), num.issue];
       numbering.push(issue.join('. '));
     }
     if (num.pages) {
-      const pages = [this.translateService.instant('p'), num.pages];
+      const pages = [this.transloco.translate('p'), num.pages];
       numbering.push(pages.join('. '));
     }
     return numbering.join(', ');
@@ -222,11 +222,11 @@ export class DocumentDetailViewComponent {
   getPartOfLabel(hostDocument: any) {
     switch (hostDocument.metadata.issuance.subtype) {
       case 'periodical':
-        return this.translateService.instant('Journal');
+        return this.transloco.translate('Journal');
       case 'monographicSeries':
-        return this.translateService.instant('Series');
+        return this.transloco.translate('Series');
       default:
-        return this.translateService.instant('Published in');
+        return this.transloco.translate('Published in');
     }
   }
 
@@ -251,8 +251,8 @@ export class DocumentDetailViewComponent {
     if (record?.metadata?.adminMetadata?.encodingLevel !== 'Full level' || record?.metadata?.adminMetadata?.note) {
       const message = [];
       if (record?.metadata?.adminMetadata?.encodingLevel) {
-        message.push(this.translateService.instant('Encoding level') + ': ');
-        message.push(this.translateService.instant(record.metadata.adminMetadata.encodingLevel) + '.');
+        message.push(this.transloco.translate('Encoding level') + ': ');
+        message.push(this.transloco.translate(record.metadata.adminMetadata.encodingLevel) + '.');
       }
       if (record?.metadata?.adminMetadata?.note) {
         message.push(record.metadata.adminMetadata.note.join('. ') + '.');

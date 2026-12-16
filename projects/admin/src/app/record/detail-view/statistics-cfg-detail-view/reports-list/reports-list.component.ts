@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, inject, input } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { ButtonDirective } from '@openng/optimus-ui/button';
 import { TableModule } from '@openng/optimus-ui/table';
@@ -12,7 +12,7 @@ import { map } from 'rxjs/operators';
 @Component({
   selector: 'admin-reports-list',
   templateUrl: './reports-list.component.html',
-  imports: [Bind, TableModule, ButtonDirective, TranslatePipe, DateTranslatePipe],
+  imports: [Bind, TableModule, ButtonDirective, TranslocoPipe, DateTranslatePipe],
 })
 export class ReportsListComponent {
   private recordService = inject(RecordService);

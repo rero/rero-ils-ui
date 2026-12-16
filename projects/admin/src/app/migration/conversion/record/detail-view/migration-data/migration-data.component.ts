@@ -6,7 +6,7 @@ import { HttpClient } from '@angular/common/http';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Message } from '@openng/optimus-ui/message';
 import { Tag } from '@openng/optimus-ui/tag';
@@ -18,7 +18,7 @@ import { HighlightJsonPipe } from '../pipes/highlight-json.pipe';
 @Component({
   selector: 'admin-migration-data',
   templateUrl: './migration-data.component.html',
-  imports: [Bind, Tag, JsonPipe, DateTranslatePipe, TranslatePipe, HighlightJsonPipe, Message, MarkdownPipe],
+  imports: [Bind, Tag, JsonPipe, DateTranslatePipe, TranslocoPipe, HighlightJsonPipe, Message, MarkdownPipe],
 })
 export class MigrationDataDetailComponent {
   // services

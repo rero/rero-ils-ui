@@ -5,9 +5,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 @if (electronicLocator()) {
   <a target="_blank" [href]="electronicLocator().url | safeUrl">
-    <i class="fa-solid fa-link"></i> {{ electronicLocator().type | translate }}
+    <i class="fa-solid fa-link"></i> {{ electronicLocator().type | transloco }}
     @if (electronicLocator().content) {
-      : {{ electronicLocator().content | translate }}
+      : {{ electronicLocator().content | transloco }}
     }
   </a>
   @if (publicNotes) {

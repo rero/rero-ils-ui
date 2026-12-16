@@ -10,7 +10,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       optionValue="pid"
       [fluid]="true"
       [maxSelectedLabels]="2"
-      [placeholder]="'Filter by library' | translate"
+      [placeholder]="'Filter by library' | transloco"
       (onChange)="store.setLibraryFilter($event)" />
   </div>
 }
@@ -19,7 +19,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   @if (!isAuthenticated()) {
     <div class="ui:mb-4">
       <p-message severity="warn" showTransitionOptions="0ms">
-        {{ 'Log in to see request options' | translate }}
+        {{ 'Log in to see request options' | transloco }}
       </p-message>
     </div>
   }
@@ -46,14 +46,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                   {{
                     holding.metadata.public_items_count
                       | i18nPlural: { '=0': 'item', '=1': 'item', other: 'items' }
-                      | translate
+                      | transloco
                   }}
                 }
               </div>
               <div class="ui:col-span-12 ui:md:col-span-3">
                 @if (holding.metadata.holdings_type === 'serial') {
                   <i class="fa-solid fa-circle text-warning"></i>
-                  {{ 'see collections and items' | translate }}
+                  {{ 'see collections and items' | transloco }}
                 } @else {
                   <shared-availability recordType="holding" [record]="holding" [apiService]="holdingsApiService" />
                 }
@@ -64,7 +64,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               <!-- CALL NUMBER -->
               @if (holding.metadata.call_number) {
                 <shared-description-zone>
-                  <ng-container label>{{ 'Call number' | translate }}</ng-container>
+                  <ng-container label>{{ 'Call number' | transloco }}</ng-container>
                   <ng-container content>
                     <span class="ui:font-normal">
                       {{ holding.metadata.call_number }}
@@ -78,7 +78,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               <!-- ENUMERATION AND CHRONOLOGY -->
               @if (holding.metadata.enumerationAndChronology) {
                 <shared-description-zone>
-                  <ng-container label>{{ 'Available collection' | translate }}</ng-container>
+                  <ng-container label>{{ 'Available collection' | transloco }}</ng-container>
                   <ng-container content>
                     <span class="ui:font-normal" [innerHTML]="holding.metadata.enumerationAndChronology | nl2br"></span>
                   </ng-container>
@@ -87,7 +87,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               <!-- SUPPLEMENTARY CONTENT -->
               @if (holding.metadata.supplementaryContent) {
                 <shared-description-zone>
-                  <ng-container label>{{ 'Supplementary content' | translate }}</ng-container>
+                  <ng-container label>{{ 'Supplementary content' | transloco }}</ng-container>
                   <ng-container content>
                     <span class="ui:font-normal">{{ holding.metadata.supplementaryContent }}</span>
                   </ng-container>
@@ -96,7 +96,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               <!-- INDEX -->
               @if (holding.metadata.index) {
                 <shared-description-zone>
-                  <ng-container label>{{ 'Indexes' | translate }}</ng-container>
+                  <ng-container label>{{ 'Indexes' | transloco }}</ng-container>
                   <ng-container content>
                     <span class="ui:font-normal">{{ holding.metadata.index }}</span>
                   </ng-container>
@@ -105,7 +105,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               <!-- MISSING ISSUES -->
               @if (holding.metadata.missing_issues) {
                 <shared-description-zone>
-                  <ng-container label>{{ 'Missing issues' | translate }}</ng-container>
+                  <ng-container label>{{ 'Missing issues' | transloco }}</ng-container>
                   <ng-container content>
                     <span class="ui:font-normal">{{ holding.metadata.missing_issues }}</span>
                   </ng-container>
@@ -115,7 +115,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               @if (holding.metadata.notes) {
                 @for (note of holding.metadata.notes | notesFilter: noteAuthorizedTypes; track $index) {
                   <shared-description-zone>
-                    <ng-container label>{{ note.type | translate }}</ng-container>
+                    <ng-container label>{{ note.type | transloco }}</ng-container>
                     <ng-container content>
                       <span class="ui:font-normal" [innerHTML]="note.content | nl2br"></span>
                     </ng-container>
@@ -152,7 +152,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           size="small"
           icon="fa-solid fa-truck-fast"
           href="/{{ viewcode() }}/ill_requests/new?record_pid={{ documentPid() }}">
-          {{ 'Interlibrary loan' | translate }}
+          {{ 'Interlibrary loan' | transloco }}
         </a>
       </div>
     }

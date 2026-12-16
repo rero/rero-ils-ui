@@ -14,7 +14,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       optionValue="pid"
       [fluid]="true"
       [maxSelectedLabels]="2"
-      [placeholder]="'Filter by library' | translate"
+      [placeholder]="'Filter by library' | transloco"
       [ngModel]="store.filteredLibrary()"
       (onChange)="store.setLibraryFilter($event)" />
   </div>
@@ -45,7 +45,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 @if (store.holdingsOtherOrganisation().length > 0) {
   <div class="ui:mt-4">
-    <h5>{{ 'Other organisations' | translate }}</h5>
+    <h5>{{ 'Other organisations' | transloco }}</h5>
     <p-accordion [multiple]="true">
       @for (record of store.holdingsOtherOrganisation(); track record.metadata.pid; let i = $index) {
         <p-accordion-panel [value]="i" class="ui:mb-2">

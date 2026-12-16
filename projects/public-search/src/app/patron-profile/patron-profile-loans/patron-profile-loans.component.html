@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: Fondation RERO+
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <ngx-spinner name="renew-all-loans" color="#fff" size="medium" type="ball-zig-zag" [fullScreen]="true">
-  <p class="ui:text-white">{{ 'Loading…' | translate }}</p>
+  <p class="ui:text-white">{{ 'Loading…' | transloco }}</p>
 </ngx-spinner>
 
 <!-- Due date dropdown menu -->
@@ -27,7 +27,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 <section class="ui:flex ui:justify-end ui:mt-2 ui:md:hidden">
   <p-button
-    [label]="'Renew all' | translate"
+    [label]="'Renew all' | transloco"
     icon="fa fa-refresh"
     [disabled]="store.renewableLoans().length === 0 || store.renewingLoans()"
     (onClick)="store.renewAllLoans()" />
@@ -38,11 +38,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <p-panel>
     <ng-template #header>
       <div class="ui:hidden ui:w-full ui:md:grid ui:grid-cols-12 ui:gap-4 ui:text-lg ui:font-bold ui:items-center">
-        <div class="ui:col-span-8">{{ 'Document' | translate }}</div>
-        <div class="ui:col-span-2">{{ 'Due date' | translate }}</div>
+        <div class="ui:col-span-8">{{ 'Document' | transloco }}</div>
+        <div class="ui:col-span-2">{{ 'Due date' | transloco }}</div>
         <p-button
           class="ui:md:col-span-2 ui:col-span-12 ui:flex ui:justify-end"
-          [label]="'Renew all' | translate"
+          [label]="'Renew all' | transloco"
           icon="fa fa-refresh"
           [disabled]="store.renewableLoans().length === 0 || store.renewingLoans()"
           (onClick)="store.renewAllLoans()" />
@@ -56,10 +56,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           </div>
         }
       } @else {
-        <div class="ui:font-bold ui:mx-2 ui:my-6">{{ 'No loan' | translate }}</div>
+        <div class="ui:font-bold ui:mx-2 ui:my-6">{{ 'No loan' | transloco }}</div>
       }
     } @else {
-      <div class="ui:font-bold ui:mx-2 ui:my-6">{{ 'Loading in progress' | translate }}</div>
+      <div class="ui:font-bold ui:mx-2 ui:my-6">{{ 'Loading in progress' | transloco }}</div>
     }
   </p-panel>
 </section>
