@@ -24,6 +24,7 @@ import {
   provideCore,
   TranslateLanguageService,
   TruncateTextPipe,
+  withPageTitle,
 } from '@rero/ng-core';
 import { PasswordGeneratorComponent, provideCoreFormly, RemoteAutocompleteService } from '@rero/ng-core/editor';
 import {
@@ -91,7 +92,7 @@ export const appConfig: ApplicationConfig = {
       withInterceptorsFromDi(),
     ),
     provideLoadingBarInterceptor(),
-    provideCore(),
+    provideCore(withPageTitle()),
     provideCoreFormly(),
     {
       provide: FORMLY_CONFIG,
