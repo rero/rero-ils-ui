@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Location } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { RecordService } from '@rero/ng-core';
 import { AppStore, testUserPatronWithSettings, User } from '@rero/shared';
@@ -35,7 +35,7 @@ describe('PatronProfilePersonalEditorComponent', () => {
       providers: [
         { provide: Location, useValue: { back: vi.fn() } },
         { provide: MessageService, useValue: { add: vi.fn() } },
-        { provide: TranslateService, useValue: { instant: vi.fn((message: string) => message) } },
+        { provide: TranslocoService, useValue: { translate: vi.fn((message: string) => message) } },
         {
           provide: RecordService,
           useValue: {

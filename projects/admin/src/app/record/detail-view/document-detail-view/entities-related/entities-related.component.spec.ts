@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { EntitiesRelatedComponent } from './entities-related.component';
 
@@ -22,9 +23,9 @@ describe('EntitiesRelatedComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [EntitiesRelatedComponent],
-      providers: [provideTranslateService(), provideRouter([])],
+      providers: [provideCoreTranslateTesting(), provideRouter([])],
     }).compileComponents();
-    TestBed.inject(TranslateService).use('fr');
+    TestBed.inject(TranslocoService).setActiveLang('fr');
     fixture = TestBed.createComponent(EntitiesRelatedComponent);
     component = fixture.componentInstance;
   });

@@ -4,12 +4,12 @@
 import { TitleCasePipe } from '@angular/common';
 import { Component, computed, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { _, TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DynamicDialogConfig, DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
 import { ToggleSwitch } from '@openng/optimus-ui/toggleswitch';
-import { DateTranslatePipe } from '@rero/ng-core';
+import { _, DateTranslatePipe } from '@rero/ng-core';
 import { EsResult, OperationLogsApiService } from '@rero/shared';
 import { DateTime } from 'luxon';
 import { Observable, Subscription } from 'rxjs';
@@ -35,7 +35,7 @@ import { CirculationLogRecordTypePipe } from './pipe/circulation-log-record-type
     CirculationLogLoanComponent,
     Button,
     TitleCasePipe,
-    TranslatePipe,
+    TranslocoPipe,
     DateTranslatePipe,
     CirculationLogRecordTypePipe,
   ],
@@ -44,7 +44,7 @@ export class CirculationLogsComponent implements OnInit, OnDestroy {
   private dynamicDialogConfig: DynamicDialogConfig = inject(DynamicDialogConfig);
   private dynamicDialogRef: DynamicDialogRef = inject(DynamicDialogRef);
   private operationLogsApiService: OperationLogsApiService = inject(OperationLogsApiService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   /** Resource pid */
   resourcePid: string;
@@ -69,7 +69,7 @@ export class CirculationLogsComponent implements OnInit, OnDestroy {
     const count = this.recordsTotal() - this.records().length;
     const linkText =
       count > 1 ? _('{{ counter }} hidden circulations logs') : _('{{ counter }} hidden circulations log');
-    return this.translateService.instant(linkText, { counter: count });
+    return this.transloco.translate(linkText, { counter: count });
   });
 
   formGroup: FormGroup | undefined;

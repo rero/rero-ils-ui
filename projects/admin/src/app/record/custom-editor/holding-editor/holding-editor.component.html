@@ -9,7 +9,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     (modelChange)="modelChanged($event)"
     (canDeactivateChange)="canDeactivateChanged($event)">
     <div class="ui:w-full ui:mb-3" beforeTableOfContent>
-      <div class="ui:font-bold ui:mb-1">{{ 'Predictions' | translate }}</div>
+      <div class="ui:font-bold ui:mb-1">{{ 'Predictions' | transloco }}</div>
       <div class="ui:ml-2">
         @if (!serialPreviewError) {
           @if (serialPreviewExamples && serialPreviewExamples.length > 0) {
@@ -25,10 +25,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               }
             </ul>
           } @else {
-            <span>{{ 'No preview available' | translate }}</span>
+            <span>{{ 'No preview available' | transloco }}</span>
           }
         } @else {
-          <span class="ui:text-red-500">{{ 'Template' | translate }}&nbsp;{{ serialPreviewError.status }}</span>
+          <span class="ui:text-red-500">{{ 'Template' | transloco }}&nbsp;{{ serialPreviewError.status }}</span>
         }
       </div>
     </div>

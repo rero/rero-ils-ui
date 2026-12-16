@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { ResolveFn, Routes } from '@angular/router';
 import { FormlyFieldConfig } from '@ngx-formly/core';
-import { _ } from '@ngx-translate/core';
-import { JSONSchema7, RecordData, RecordType, RouteDataTypesInterface, unsavedChangesGuard } from '@rero/ng-core';
+import { _, JSONSchema7, RecordData, RecordType, RouteDataTypesInterface, unsavedChangesGuard } from '@rero/ng-core';
 import { EditorComponent } from '@rero/ng-core/editor';
 import { PERMISSIONS, Tools } from '@rero/shared';
 import { of } from 'rxjs';
@@ -71,7 +70,7 @@ class ReceiptLinesRoute extends BaseRoute implements RouteDataTypesInterface {
     const org = this.routeToolService.appStore.organisation();
     if (org) {
       field.props!.addonLeft = [
-        Tools.currencySymbol(this.routeToolService.translateService.getCurrentLang(), org.default_currency!),
+        Tools.currencySymbol(this.routeToolService.transloco.getActiveLang(), org.default_currency!),
       ];
     }
     return field;

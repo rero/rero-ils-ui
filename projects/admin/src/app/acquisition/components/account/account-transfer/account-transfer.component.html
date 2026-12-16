@@ -6,7 +6,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 @if (organisation()) {
   <div class="ui:flex ui:flex-wrap ui:gap-2 ui:justify-between">
-    <h1>{{ 'Fund transfer' | translate }}</h1>
+    <h1>{{ 'Fund transfer' | transloco }}</h1>
     @if (budgets().length > 1) {
       <p-select (onChange)="selectedBudget.set($event.value)" [ngModel]="selectedBudget()" [options]="budgets()">
         <ng-template #selectedItem>
@@ -22,10 +22,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <p-card>
       <ng-template #header>
         <div class="ui:grid ui:grid-cols-12 ui:bg-surface-100 ui:p-2 ui:text-lg ui:font-bold">
-          <div class="ui:col-span-1 ui:text-center">{{ 'Source' | translate }}</div>
-          <div class="ui:col-span-8 ui:text-right">{{ 'Amount' | translate }}</div>
-          <div class="ui:col-span-2 ui:text-right">{{ 'Available' | translate }}</div>
-          <div class="ui:col-span-1 ui:text-center">{{ 'Target' | translate }}</div>
+          <div class="ui:col-span-1 ui:text-center">{{ 'Source' | transloco }}</div>
+          <div class="ui:col-span-8 ui:text-right">{{ 'Amount' | transloco }}</div>
+          <div class="ui:col-span-2 ui:text-right">{{ 'Available' | transloco }}</div>
+          <div class="ui:col-span-1 ui:text-center">{{ 'Target' | transloco }}</div>
         </div>
       </ng-template>
       <div class="ui:mt-4">
@@ -64,12 +64,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             </div>
           }
         } @else {
-          {{ 'No account available' | translate }}
+          {{ 'No account available' | transloco }}
         }
       </div>
       <ng-template #footer>
         <div class="ui:flex ui:flex-col ui:gap-1 ui:py-4 ui:px-6 ui:pb-6 ui:mt-2 ui:border-t ui:border-surface">
-          <label for="amount">{{ 'Amount' | translate }}</label>
+          <label for="amount">{{ 'Amount' | transloco }}</label>
           <div class="ui:flex ui:flex-wrap ui:gap-2 ui:justify-between">
             <div>
               <p-inputGroup>
@@ -85,29 +85,29 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             <div class="ui:flex ui:flex-wrap ui:gap-1 ui:justify-end">
               <p-button
                 type="cancel"
-                [label]="'Cancel' | translate"
+                [label]="'Cancel' | transloco"
                 severity="danger"
                 [routerLink]="['/acquisition', 'accounts']"
                 outlined />
               <p-button
                 type="submit"
-                [label]="'Transfer' | translate"
+                [label]="'Transfer' | transloco"
                 [disabled]="form.invalid || httpPending.isPending()" />
             </div>
           </div>
           @if (checkInput('amount')) {
             @if (form.get('amount').hasError('required')) {
-              <small class="text-error">{{ 'This field is required.' | translate }}</small>
+              <small class="text-error">{{ 'This field is required.' | transloco }}</small>
             }
             @if (form.get('amount').hasError('min')) {
               <small class="text-error">
-                {{ 'Minimum amount is' | translate }}
+                {{ 'Minimum amount is' | transloco }}
                 {{ form.get('amount').errors.min.min }}.
               </small>
             }
             @if (form.get('amount').hasError('max')) {
               <small class="text-error">
-                {{ 'Maximum amount is' | translate }}
+                {{ 'Maximum amount is' | transloco }}
                 {{ form.get('amount').errors.max.max }}.
               </small>
             }

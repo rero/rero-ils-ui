@@ -6,8 +6,7 @@ import localeEnGb from '@angular/common/locales/en-GB';
 import { Pipe, PipeTransform } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
-import { DateTranslatePipe, Nl2brPipe } from '@rero/ng-core';
+import { DateTranslatePipe, Nl2brPipe, provideCoreTranslateTesting } from '@rero/ng-core';
 import { SafeUrlPipe } from '@rero/shared';
 import { of } from 'rxjs';
 
@@ -60,7 +59,7 @@ describe('CollectionBriefComponent', () => {
     await TestBed.configureTestingModule({
       imports: [CollectionBriefComponent],
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         {
           provide: ActivatedRoute,
           useValue: { params: of({ viewcode: 'test' }) },

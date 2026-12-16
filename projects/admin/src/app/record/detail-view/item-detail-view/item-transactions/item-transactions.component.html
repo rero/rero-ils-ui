@@ -5,12 +5,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <div class="ui:flex ui:flex-col ui:gap-4">
   <!-- Loan borrowed -->
   @if (borrowedBy().length > 0) {
-    <p-panel [header]="'Borrowed by' | translate" id="item-loans-requests" [permissions]="permissions.CIRC_ADMIN">
+    <p-panel [header]="'Borrowed by' | transloco" id="item-loans-requests" [permissions]="permissions.CIRC_ADMIN">
       <div class="ui:pb-3">
         <div class="ui:grid ui:grid-cols-12 ui:gap-4 ui:px-4 ui:py-2">
-          <div class="ui:col-span-4 ui:font-bold">{{ 'Patron' | translate }}</div>
-          <div class="ui:col-span-4 ui:font-bold">{{ 'Renewal' | translate }}</div>
-          <div class="ui:col-span-3 ui:font-bold">{{ 'Due date' | translate }}</div>
+          <div class="ui:col-span-4 ui:font-bold">{{ 'Patron' | transloco }}</div>
+          <div class="ui:col-span-4 ui:font-bold">{{ 'Renewal' | transloco }}</div>
+          <div class="ui:col-span-3 ui:font-bold">{{ 'Due date' | transloco }}</div>
         </div>
         <admin-item-transaction type="loan_borrow" [transaction]="borrowedBy()[0]" />
       </div>
@@ -21,23 +21,23 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <ng-template #header>
       <div class="ui:flex ui:w-full ui:items-center">
         <div class="p-panel-title ui:grow">
-          {{ 'Requested by' | translate }}
+          {{ 'Requested by' | transloco }}
         </div>
         <div class="ui:order-2">
           <p-button
             outlined
             size="small"
             icon="fa-regular fa-square-plus"
-            label="{{ 'Add' | translate }} …"
+            label="{{ 'Add' | transloco }} …"
             (onClick)="addRequest()" />
         </div>
       </div>
     </ng-template>
     @if (requestedBy().length > 0) {
       <div class="ui:grid ui:grid-cols-12 ui:gap-4 ui:px-4">
-        <div class="ui:col-span-4 ui:font-bold">{{ 'Patron' | translate }}</div>
-        <div class="ui:col-span-4 ui:font-bold">{{ 'Pick-up Location' | translate }}</div>
-        <div class="ui:col-span-3 ui:font-bold">{{ 'Request date' | translate }}</div>
+        <div class="ui:col-span-4 ui:font-bold">{{ 'Patron' | transloco }}</div>
+        <div class="ui:col-span-4 ui:font-bold">{{ 'Pick-up Location' | transloco }}</div>
+        <div class="ui:col-span-3 ui:font-bold">{{ 'Request date' | transloco }}</div>
       </div>
       <div>
         @for (request of requestedBy(); track request.id) {
@@ -52,7 +52,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         }
       </div>
     } @else {
-      <div class="ui:p-4">{{ 'No pending request' | translate }}</div>
+      <div class="ui:p-4">{{ 'No pending request' | transloco }}</div>
     }
   </p-panel>
 </div>

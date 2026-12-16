@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
 import { ItemApiService } from '@app/admin/api/item-api.service';
 import { ItemsService } from '@app/admin/service/items.service';
 import { RecordPermissionService } from '@app/admin/service/record-permission.service';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DialogService, DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
@@ -45,7 +45,7 @@ import { HoldingItemTemporaryItemTypeComponent } from '../holding-item-temporary
     Tooltip,
     AsyncPipe,
     JsonPipe,
-    TranslatePipe,
+    TranslocoPipe,
     ItemHoldingsCallNumberPipe,
     Nl2brPipe,
     SafeUrlPipe,
@@ -58,7 +58,7 @@ export class DefaultHoldingItemComponent implements OnInit {
   protected recordPermissionService: RecordPermissionService = inject(RecordPermissionService);
   protected appStore = inject(AppStore);
   protected itemService: ItemsService = inject(ItemsService);
-  protected translateService: TranslateService = inject(TranslateService);
+  protected transloco: TranslocoService = inject(TranslocoService);
   protected documentDetailStore = inject(DocumentDetailStore);
   private dialogService: DialogService = inject(DialogService);
 
@@ -84,7 +84,7 @@ export class DefaultHoldingItemComponent implements OnInit {
   // GETTER & SETTER ==========================================================
   /** Current interface language */
   get language() {
-    return this.translateService.getCurrentLang();
+    return this.transloco.getActiveLang();
   }
 
   /**
@@ -123,7 +123,7 @@ export class DefaultHoldingItemComponent implements OnInit {
    */
   addRequest(recordPid: string, recordType: string): void {
     const ref = this.dialogService.open(ItemRequestComponent, {
-      header: this.translateService.instant('Item Request'),
+      header: this.transloco.translate('Item Request'),
       modal: true,
       width: '30vw',
       closable: true,

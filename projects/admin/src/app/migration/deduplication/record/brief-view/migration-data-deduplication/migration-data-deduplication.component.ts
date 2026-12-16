@@ -4,7 +4,7 @@
 import { DecimalPipe } from '@angular/common';
 import { Component, computed, ElementRef, inject, input, OnInit, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -29,14 +29,14 @@ import { MigrationMetadataBriefComponent } from '../migration-metadata/migration
     MigrationMetadataBriefComponent,
     DecimalPipe,
     DateTranslatePipe,
-    TranslatePipe,
+    TranslocoPipe,
     Message,
   ],
 })
 export class MigrationDataDeduplicationBriefComponent implements OnInit {
   protected toastService = inject(MessageService);
   protected recordService = inject(RecordService);
-  protected translateService = inject(TranslateService);
+  protected transloco = inject(TranslocoService);
   protected searchStore = inject(RecordSearchStore);
   readonly httpPending = inject(HttpPendingService);
 
@@ -111,7 +111,7 @@ export class MigrationDataDeduplicationBriefComponent implements OnInit {
               this.currentCandidate.set(this.record()?.metadata?.deduplication?.candidates[0]);
               this.updateIlsPid();
             } else {
-              this.toastService.add({ severity: 'warn', summary: this.translateService.instant('Record not found.') });
+              this.toastService.add({ severity: 'warn', summary: this.transloco.translate('Record not found.') });
             }
           });
       }
@@ -174,11 +174,11 @@ export class MigrationDataDeduplicationBriefComponent implements OnInit {
         });
         this.toastService.add({
           severity: 'success',
-          summary: `${record.id} ` + this.translateService.instant('has been successfully updated.'),
+          summary: `${record.id} ` + this.transloco.translate('has been successfully updated.'),
           detail:
-            this.translateService.instant('The status is now:') +
+            this.transloco.translate('The status is now:') +
             ' ' +
-            this.translateService.instant(record.deduplication.status),
+            this.transloco.translate(record.deduplication.status),
         });
       });
   }

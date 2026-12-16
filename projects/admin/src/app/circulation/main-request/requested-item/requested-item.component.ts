@@ -7,7 +7,7 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { DocumentApiService } from '@app/admin/api/document-api.service';
 import { LoanState } from '@app/admin/classes/loans';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DateTranslatePipe } from '@rero/ng-core';
@@ -34,7 +34,7 @@ import { map, of, switchMap } from 'rxjs';
     DateTranslatePipe,
     IdAttributePipe,
     MainTitlePipe,
-    TranslatePipe,
+    TranslocoPipe,
   ],
 })
 export class RequestedItemComponent {

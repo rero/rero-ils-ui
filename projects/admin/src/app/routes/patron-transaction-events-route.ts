@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject } from '@angular/core';
 import { ResolveFn, Routes } from '@angular/router';
-import { _ } from '@ngx-translate/core';
-import { ActionStatus, Bucket, IFilter, RecordData, RecordType, RouteDataTypesInterface } from '@rero/ng-core';
+import { _, ActionStatus, Bucket, IFilter, RecordData, RecordType, RouteDataTypesInterface } from '@rero/ng-core';
 import { PERMISSION_OPERATOR, PERMISSIONS } from '@rero/shared';
 import { map, Observable, of } from 'rxjs';
 
@@ -52,7 +51,7 @@ class PatronTransactionEventsRoute extends BaseRoute implements RouteDataTypesIn
       default:
         return bucketOrFilter.name
           ? of(bucketOrFilter.name)
-          : this.routeToolService.translateService.stream(bucketOrFilter.key);
+          : this.routeToolService.transloco.selectTranslate(bucketOrFilter.key);
     }
   }
 

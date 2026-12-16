@@ -19,7 +19,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </span>
     <small class="ui:text-muted-color">
       @if (currentItem?.status) {
-        <span>{{ currentItem.status | translate }}</span>
+        <span>{{ currentItem.status | transloco }}</span>
         @switch (currentItem?.status) {
           @case ('on_loan') {
             @if (currentItem?.loan?.end_date ?? loan.end_date; as endDate) {
@@ -28,18 +28,18 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           }
         }
       } @else {
-        <span>{{ 'Missing status' | translate }}</span>
+        <span>{{ 'Missing status' | transloco }}</span>
       }
     </small>
     @if (currentItem?.loan?.extension_count; as extensionCount) {
-      <p-tag [title]="'Renewals' | translate" severity="secondary" class="ui:self-start ui:mt-1">
+      <p-tag [title]="'Renewals' | transloco" severity="secondary" class="ui:self-start ui:mt-1">
         <i class="fa-solid fa-arrows-rotate ui:ml-1"></i>
         {{ extensionCount }}
-        {{ extensionCount | i18nPlural: { '=1': 'renewal' | translate, other: 'renewals' | translate } }}
+        {{ extensionCount | i18nPlural: { '=1': 'renewal' | transloco, other: 'renewals' | transloco } }}
       </p-tag>
     }
     @if (totalAmountOfFee() > 0) {
-      <p-tag [title]="'Fees' | translate" severity="warn" class="ui:self-start ui:mt-1">
+      <p-tag [title]="'Fees' | transloco" severity="warn" class="ui:self-start ui:mt-1">
         {{ totalAmountOfFee() | currency: organisationCurrency() }}
       </p-tag>
     }
@@ -50,10 +50,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         {{ library.metadata.name }}
       </span>
       <small class="ui:text-muted-color">
-        <span>{{ 'on shelf' | translate }}</span>
+        <span>{{ 'on shelf' | transloco }}</span>
       </small>
     } @else if (libraryNotFound()) {
-      <span class="ui:text-muted-color ui:italic">{{ 'Library not found.' | translate }}</span>
+      <span class="ui:text-muted-color ui:italic">{{ 'Library not found.' | transloco }}</span>
     }
   }
 </div>

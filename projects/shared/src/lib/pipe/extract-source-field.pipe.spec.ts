@@ -1,7 +1,8 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { testUserPatronWithSettings } from '../../tests/user';
 import { AppStore } from '../store/app.store';
@@ -26,16 +27,16 @@ describe('Pipe: ExtractFieldSource', () => {
   const field = 'authorized_access_point';
 
   let currentLang = 'en';
-  const translateServiceSpy = { getCurrentLang: () => currentLang };
+  const translateServiceSpy = { getActiveLang: () => currentLang };
 
   beforeEach(() => {
     currentLang = 'en';
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         ExtractSourceFieldPipe,
         { provide: AppStore, useValue: { settings: vi.fn(() => settings) } },
-        { provide: TranslateService, useValue: translateServiceSpy },
+        { provide: TranslocoService, useValue: translateServiceSpy },
       ],
     });
 

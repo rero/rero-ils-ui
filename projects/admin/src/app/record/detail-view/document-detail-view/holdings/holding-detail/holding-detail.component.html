@@ -10,20 +10,20 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <dl class="metadata">
     <!-- MISSING ISSUES -->
     @if (holding().metadata.missing_issues) {
-      <dt>{{ 'Missing issues' | translate }}</dt>
+      <dt>{{ 'Missing issues' | transloco }}</dt>
       <dd>{{ holding().metadata.missing_issues }}</dd>
     }
 
     <!-- NOTES -->
     @for (note of holding().metadata.notes | notesFilter: noteAuthorizedTypes; track $index) {
-      <dt>{{ note.type | translate }}</dt>
+      <dt>{{ note.type | transloco }}</dt>
       <dd [innerHtml]="note.content | nl2br"></dd>
     }
 
     @if (context() === 'holdings') {
       <!-- VENDOR -->
       @if (holding().metadata.vendor) {
-        <dt>{{ 'Vendor' | translate }}</dt>
+        <dt>{{ 'Vendor' | transloco }}</dt>
         <dd>
           {{ holding().metadata.vendor.pid | getRecord: 'vendors' : 'field' : 'name' | async }}
         </dd>
@@ -31,25 +31,25 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
       <!-- ISSUE BINDING -->
       @if (holding().metadata.issue_binding) {
-        <dt>{{ 'Issue binding' | translate }}</dt>
+        <dt>{{ 'Issue binding' | transloco }}</dt>
         <dd>{{ holding().metadata.issue_binding }}</dd>
       }
 
       <!-- ACQUISITION STATUS -->
       @if (holding().metadata.acquisition_status) {
-        <dt>{{ 'Acquisition status' | translate }}</dt>
-        <dd>{{ holding().metadata.acquisition_status | translate }}</dd>
+        <dt>{{ 'Acquisition status' | transloco }}</dt>
+        <dd>{{ holding().metadata.acquisition_status | transloco }}</dd>
       }
 
       <!-- ACQUISITION METHOD -->
       @if (holding().metadata.acquisition_method) {
-        <dt>{{ 'Acquisition method' | translate }}</dt>
-        <dd>{{ holding().metadata.acquisition_method | translate }}</dd>
+        <dt>{{ 'Acquisition method' | transloco }}</dt>
+        <dd>{{ holding().metadata.acquisition_method | transloco }}</dd>
       }
 
       <!-- ACQUISITION EXPECTED END DATE -->
       @if (holding().metadata.acquisition_expected_end_date) {
-        <dt>{{ 'Acquisition expected end date' | translate }}</dt>
+        <dt>{{ 'Acquisition expected end date' | transloco }}</dt>
         <dd>
           {{ holding().metadata.acquisition_expected_end_date | dateTranslate: 'shortDate' }}
         </dd>
@@ -57,20 +57,20 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
       <!-- GENERAL RETENTION POLICY -->
       @if (holding().metadata.general_retention_policy) {
-        <dt>{{ 'General retention policy' | translate }}</dt>
-        <dd>{{ holding().metadata.general_retention_policy | translate }}</dd>
+        <dt>{{ 'General retention policy' | transloco }}</dt>
+        <dd>{{ holding().metadata.general_retention_policy | transloco }}</dd>
       }
 
       <!-- COMPLETENESS -->
       @if (holding().metadata.completeness) {
-        <dt>{{ 'Completeness' | translate }}</dt>
-        <dd>{{ holding().metadata.completeness | translate }}</dd>
+        <dt>{{ 'Completeness' | transloco }}</dt>
+        <dd>{{ holding().metadata.completeness | transloco }}</dd>
       }
 
       <!-- COMPOSITE COPY REPORT -->
       @if (holding().metadata.composite_copy_report) {
-        <dt>{{ 'Composite copy report' | translate }}</dt>
-        <dd>{{ holding().metadata.composite_copy_report | translate }}</dd>
+        <dt>{{ 'Composite copy report' | transloco }}</dt>
+        <dd>{{ holding().metadata.composite_copy_report | transloco }}</dd>
       }
     }
   </dl>

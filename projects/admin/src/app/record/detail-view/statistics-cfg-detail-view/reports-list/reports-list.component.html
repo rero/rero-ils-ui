@@ -17,14 +17,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             pButton
             text
             [href]="getReportUrl(report.metadata.pid) + '?format=csv'"
-            [attr.aria-label]="'Export to CSV' | translate">
+            [attr.aria-label]="'Export to CSV' | transloco">
             <i class="fa-solid fa-file-csv"></i>
           </a>
           <a
             pButton
             text
             [href]="getReportUrl(report.metadata.pid) + '?format=xlsx'"
-            [attr.aria-label]="'Export to Excel' | translate">
+            [attr.aria-label]="'Export to Excel' | transloco">
             <i class="fa-regular fa-file-excel"></i>
           </a>
         </td>
@@ -32,5 +32,5 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </ng-template>
   </p-table>
 } @else {
-  <p class="ui:m-0 ui:px-6 ui:py-2 ui:text-muted-color">{{ 'No result' | translate }}</p>
+  <p class="ui:m-0 ui:px-6 ui:py-2 ui:text-muted-color">{{ 'No result' | transloco }}</p>
 }

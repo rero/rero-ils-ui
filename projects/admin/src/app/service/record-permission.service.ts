@@ -4,7 +4,7 @@
 import { I18nPluralPipe, NgLocaleLocalization } from '@angular/common';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { Observable } from 'rxjs';
 
 import { RecordPermissions } from '../classes/permissions';
@@ -14,7 +14,7 @@ import { RecordPermissions } from '../classes/permissions';
 })
 export class RecordPermissionService {
   private httpClient: HttpClient = inject(HttpClient);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   /** http client options */
   private httpOptions = {
@@ -49,7 +49,7 @@ export class RecordPermissionService {
    * @return string - The message to display
    */
   generateTooltipMessage(reasons: any, type: string): string {
-    const translatePlural = new I18nPluralPipe(new NgLocaleLocalization(this.translateService.getCurrentLang()));
+    const translatePlural = new I18nPluralPipe(new NgLocaleLocalization(this.transloco.getActiveLang()));
     const messages = [];
 
     if (reasons) {
@@ -59,7 +59,7 @@ export class RecordPermissionService {
         Object.keys(reasons.links).forEach((link) => {
           const message =
             link in pluralDict
-              ? translatePlural.transform(reasons.links[link], pluralDict[link], this.translateService.getCurrentLang())
+              ? translatePlural.transform(reasons.links[link], pluralDict[link], this.transloco.getActiveLang())
               : `${reasons.links[link]} ${link}`;
           messages.push('- ' + message);
         });
@@ -79,22 +79,22 @@ export class RecordPermissionService {
         case 'delete':
           messages.unshift(
             messages.length === 1
-              ? this.translateService.instant('You cannot delete the record for the following reason:')
-              : this.translateService.instant('You cannot delete the record for the following reasons:'),
+              ? this.transloco.translate('You cannot delete the record for the following reason:')
+              : this.transloco.translate('You cannot delete the record for the following reasons:'),
           );
           break;
         case 'request':
           messages.unshift(
             messages.length === 1
-              ? this.translateService.instant('You cannot request the record for the following reason:')
-              : this.translateService.instant('You cannot request the record for the following reasons:'),
+              ? this.transloco.translate('You cannot request the record for the following reason:')
+              : this.transloco.translate('You cannot request the record for the following reasons:'),
           );
           break;
         default:
           messages.unshift(
             messages.length === 1
-              ? this.translateService.instant('You cannot operate the record for the following reason:')
-              : this.translateService.instant('You cannot operate the record for the following reasons:'),
+              ? this.transloco.translate('You cannot operate the record for the following reason:')
+              : this.transloco.translate('You cannot operate the record for the following reasons:'),
           );
       }
     }
@@ -127,99 +127,99 @@ export class RecordPermissionService {
   private pluralLinksMessages() {
     return {
       acq_order_lines: {
-        '=1': this.translateService.instant('1 acquisition order line attached.'),
-        other: this.translateService.instant('# acquisition order lines attached.'),
+        '=1': this.transloco.translate('1 acquisition order line attached.'),
+        other: this.transloco.translate('# acquisition order lines attached.'),
       },
       acq_orders: {
-        '=1': this.translateService.instant('1 acquisition order attached.'),
-        other: this.translateService.instant('# acquisition orders attached.'),
+        '=1': this.transloco.translate('1 acquisition order attached.'),
+        other: this.transloco.translate('# acquisition orders attached.'),
       },
       acq_receipt_lines: {
-        '=1': this.translateService.instant('1 acquisition receipt line attached.'),
-        other: this.translateService.instant('# acquisition receipts lines attached.'),
+        '=1': this.transloco.translate('1 acquisition receipt line attached.'),
+        other: this.transloco.translate('# acquisition receipts lines attached.'),
       },
       acq_receipts: {
-        '=1': this.translateService.instant('1 acquisition receipt attached.'),
-        other: this.translateService.instant('# acquisition receipts attached.'),
+        '=1': this.transloco.translate('1 acquisition receipt attached.'),
+        other: this.transloco.translate('# acquisition receipts attached.'),
       },
       acq_accounts: {
-        '=1': this.translateService.instant('1 acquisition account attached.'),
-        other: this.translateService.instant('# acquisition accounts attached.'),
+        '=1': this.transloco.translate('1 acquisition account attached.'),
+        other: this.transloco.translate('# acquisition accounts attached.'),
       },
       circ_policies: {
-        '=1': this.translateService.instant('1 circulation policy attached.'),
-        other: this.translateService.instant('# circulation policies attached.'),
+        '=1': this.transloco.translate('1 circulation policy attached.'),
+        other: this.transloco.translate('# circulation policies attached.'),
       },
       collections: {
-        '=1': this.translateService.instant('1 exhibition/course attached.'),
-        other: this.translateService.instant('# exhibitions/courses attached.'),
+        '=1': this.transloco.translate('1 exhibition/course attached.'),
+        other: this.transloco.translate('# exhibitions/courses attached.'),
       },
       documents: {
-        '=1': this.translateService.instant('1 document attached.'),
-        other: this.translateService.instant('# documents attached.'),
+        '=1': this.transloco.translate('1 document attached.'),
+        other: this.transloco.translate('# documents attached.'),
       },
       fees: {
-        '=1': this.translateService.instant('1 fee attached.'),
-        other: this.translateService.instant('# fees attached.'),
+        '=1': this.transloco.translate('1 fee attached.'),
+        other: this.transloco.translate('# fees attached.'),
       },
       files: {
-        '=1': this.translateService.instant('1 file repository attached.'),
-        other: this.translateService.instant('# file repositories attached.'),
+        '=1': this.transloco.translate('1 file repository attached.'),
+        other: this.transloco.translate('# file repositories attached.'),
       },
       holdings: {
-        '=1': this.translateService.instant('1 holding attached.'),
-        other: this.translateService.instant('# holdings attached.'),
+        '=1': this.transloco.translate('1 holding attached.'),
+        other: this.transloco.translate('# holdings attached.'),
       },
       ill_requests: {
-        '=1': this.translateService.instant('1 ILL request attached.'),
-        other: this.translateService.instant('# ILL requests attached.'),
+        '=1': this.transloco.translate('1 ILL request attached.'),
+        other: this.transloco.translate('# ILL requests attached.'),
       },
       items: {
-        '=1': this.translateService.instant('1 item attached.'),
-        other: this.translateService.instant('# items attached.'),
+        '=1': this.transloco.translate('1 item attached.'),
+        other: this.transloco.translate('# items attached.'),
       },
       items_with_loans_or_fees: {
-        '=1': this.translateService.instant('1 item with active loans/fees attached.'),
-        other: this.translateService.instant('# items with active loans/fees attached.'),
+        '=1': this.transloco.translate('1 item with active loans/fees attached.'),
+        other: this.transloco.translate('# items with active loans/fees attached.'),
       },
       libraries: {
-        '=1': this.translateService.instant('1 library attached.'),
-        other: this.translateService.instant('# libraries attached.'),
+        '=1': this.transloco.translate('1 library attached.'),
+        other: this.transloco.translate('# libraries attached.'),
       },
       loans: {
-        '=1': this.translateService.instant('1 loan attached.'),
-        other: this.translateService.instant('# loans attached.'),
+        '=1': this.transloco.translate('1 loan attached.'),
+        other: this.transloco.translate('# loans attached.'),
       },
       locations: {
-        '=1': this.translateService.instant('1 location attached.'),
-        other: this.translateService.instant('# locations attached.'),
+        '=1': this.transloco.translate('1 location attached.'),
+        other: this.transloco.translate('# locations attached.'),
       },
       migrations: {
-        '=1': this.translateService.instant('1 migration attached.'),
-        other: this.translateService.instant('# migrations attached.'),
+        '=1': this.transloco.translate('1 migration attached.'),
+        other: this.transloco.translate('# migrations attached.'),
       },
       patrons: {
-        '=1': this.translateService.instant('1 patron attached.'),
-        other: this.translateService.instant('# patrons attached.'),
+        '=1': this.transloco.translate('1 patron attached.'),
+        other: this.transloco.translate('# patrons attached.'),
       },
       reports: {
-        '=1': this.translateService.instant('1 report attached.'),
-        other: this.translateService.instant('# reports attached.'),
+        '=1': this.transloco.translate('1 report attached.'),
+        other: this.transloco.translate('# reports attached.'),
       },
       rolled_over: {
-        other: this.translateService.instant('Fiscal year closed'),
+        other: this.transloco.translate('Fiscal year closed'),
       },
       stats_cfg: {
-        '=1': this.translateService.instant('1 statistics configuration attached.'),
-        other: this.translateService.instant('# statistics configurations attached.'),
+        '=1': this.transloco.translate('1 statistics configuration attached.'),
+        other: this.transloco.translate('# statistics configurations attached.'),
       },
       templates: {
-        '=1': this.translateService.instant('1 template attached.'),
-        other: this.translateService.instant('# templates attached.'),
+        '=1': this.transloco.translate('1 template attached.'),
+        other: this.transloco.translate('# templates attached.'),
       },
       transactions: {
-        '=1': this.translateService.instant('1 transaction attached.'),
-        other: this.translateService.instant('# transactions attached.'),
+        '=1': this.transloco.translate('1 transaction attached.'),
+        other: this.transloco.translate('# transactions attached.'),
       },
     };
   }
@@ -230,17 +230,15 @@ export class RecordPermissionService {
    */
   private othersMessages() {
     return {
-      is_default: this.translateService.instant('The record is set as the default one.'),
-      has_settings: this.translateService.instant('The record contains settings.'),
-      harvested: this.translateService.instant('The record has been harvested.'),
-      regular_issue_cannot_be_deleted: this.translateService.instant('A regular issue cannot be deleted.'),
-      record_not_in_current_library: this.translateService.instant(
-        'The record does not belong to the current library.',
-      ),
-      order_fully_received: this.translateService.instant('The order is fully received.'),
-      order_already_sent: this.translateService.instant('Order already sent.'),
-      order_has_active_status: this.translateService.instant('Order has an active status.'),
-      order_not_in_reception: this.translateService.instant('Order not in reception.'),
+      is_default: this.transloco.translate('The record is set as the default one.'),
+      has_settings: this.transloco.translate('The record contains settings.'),
+      harvested: this.transloco.translate('The record has been harvested.'),
+      regular_issue_cannot_be_deleted: this.transloco.translate('A regular issue cannot be deleted.'),
+      record_not_in_current_library: this.transloco.translate('The record does not belong to the current library.'),
+      order_fully_received: this.transloco.translate('The order is fully received.'),
+      order_already_sent: this.transloco.translate('Order already sent.'),
+      order_has_active_status: this.transloco.translate('Order has an active status.'),
+      order_not_in_reception: this.transloco.translate('Order not in reception.'),
     };
   }
 }

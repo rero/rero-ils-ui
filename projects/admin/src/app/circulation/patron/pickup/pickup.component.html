@@ -6,10 +6,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <p-card>
     <ng-template #header>
       <div class="ui:grid ui:grid-cols-12 ui:gap-4 ui:py-4 ui:px-2 ui:my-1 ui:text-lg ui:font-bold ui:items-center">
-        <div class="ui:col-span-2">{{ 'Item' | translate }}</div>
-        <div class="ui:col-span-4">{{ 'Title' | translate }}</div>
-        <div class="ui:col-span-3">{{ 'Pickup location' | translate }}</div>
-        <div class="ui:col-span-2">{{ 'To pick-up until' | translate }}</div>
+        <div class="ui:col-span-2">{{ 'Item' | transloco }}</div>
+        <div class="ui:col-span-4">{{ 'Title' | transloco }}</div>
+        <div class="ui:col-span-3">{{ 'Pickup location' | transloco }}</div>
+        <div class="ui:col-span-2">{{ 'To pick-up until' | transloco }}</div>
       </div>
     </ng-template>
     @if (loans().length > 0) {
@@ -22,10 +22,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       </div>
     } @else {
       <div class="ui:mx-4 ui:my-6">
-        {{ 'No items' | translate }}
+        {{ 'No items' | transloco }}
       </div>
     }
   </p-card>
 } @placeholder {
-  <div class="ui:mx-2 ui:my-6">{{ 'Loading in progress' | translate }}</div>
+  <div class="ui:mx-2 ui:my-6">{{ 'Loading in progress' | transloco }}</div>
 }

@@ -3,8 +3,7 @@
 import { Location } from '@angular/common';
 import { inject } from '@angular/core';
 import { UrlSegment } from '@angular/router';
-import { _ } from '@ngx-translate/core';
-import { ActionStatus, extractIdOnRef, RecordData } from '@rero/ng-core';
+import { _, ActionStatus, extractIdOnRef, RecordData } from '@rero/ng-core';
 import { AppStore } from '@rero/shared';
 import { Observable, of } from 'rxjs';
 
@@ -113,7 +112,7 @@ export class BaseRoute {
       // url: {
       //   external: true,
       //   link: this._expertSearchLink(),
-      //   title: this.routeToolService.translateService.instant('Link to expert search help')
+      //   title: this.routeToolService.transloco.translate('Link to expert search help')
       // }
     };
   }
@@ -156,8 +155,8 @@ export class BaseRoute {
       // TODO: Add other paths
     };
     const availableLanguages = Object.keys(searchPaths);
-    return this.routeToolService.translateService.getCurrentLang() in availableLanguages
-      ? searchPaths[this.routeToolService.translateService.getCurrentLang()]
+    return this.routeToolService.transloco.getActiveLang() in availableLanguages
+      ? searchPaths[this.routeToolService.transloco.getActiveLang()]
       : defaultPath;
   }
 }

@@ -3,7 +3,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { PatronService } from '@app/admin/service/patron.service';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { AppStore } from '@rero/shared';
 import { NEVER, of, throwError } from 'rxjs';
 
@@ -30,7 +30,7 @@ describe('PatronTransactionHistoryComponent', () => {
     TestBed.configureTestingModule({
       imports: [PatronTransactionHistoryComponent],
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         { provide: PatronService, useValue: patronService },
         { provide: AppStore, useValue: { organisation: () => ({ default_currency: 'CHF' }) } },
       ],

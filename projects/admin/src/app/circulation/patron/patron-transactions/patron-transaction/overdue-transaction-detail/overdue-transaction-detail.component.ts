@@ -7,7 +7,7 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { Item } from '@app/admin/classes/items';
 import { PatronTransaction } from '@app/admin/classes/patron-transaction';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { DateTranslatePipe, GetRecordPipe, RecordService, TruncateTextPipe } from '@rero/ng-core';
 import { MainTitlePipe } from '@rero/shared';
 import { of } from 'rxjs';
@@ -16,7 +16,7 @@ import { map, mergeMap, switchMap } from 'rxjs/operators';
 @Component({
   selector: 'admin-overdue-transaction-detail',
   templateUrl: './overdue-transaction-detail.component.html',
-  imports: [TranslatePipe, RouterLink, AsyncPipe, DateTranslatePipe, GetRecordPipe, MainTitlePipe, TruncateTextPipe],
+  imports: [TranslocoPipe, RouterLink, AsyncPipe, DateTranslatePipe, GetRecordPipe, MainTitlePipe, TruncateTextPipe],
 })
 export class OverdueTransactionDetailComponent {
   private recordService = inject(RecordService);

@@ -18,7 +18,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             }}</a>
           }
           <div>
-            {{ record().type | translate }}
+            {{ record().type | transloco }}
           </div>
         </div>
       </div>
@@ -33,7 +33,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <!-- NOTE -->
         @if (record().notes?.length > 0) {
           @let headerTitle = record().notes.length > 1 ? 'Notes' : 'Note';
-          <p-panel class="ui:mb-2 ui:pb-2 ui:bg-transparent" [header]="headerTitle | translate">
+          <p-panel class="ui:mb-2 ui:pb-2 ui:bg-transparent" [header]="headerTitle | transloco">
             <div class="ui:mx-5">
               <ul>
                 @for (note of record().notes; track $index) {
@@ -47,11 +47,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         @if (document()) {
           <p-panel
             class="ui:mb-2 ui:pb-2 ui:bg-transparent"
-            [header]="'Document' | translate"
+            [header]="'Document' | transloco"
             id="fee-{{ document().metadata.pid }}-document">
             <dl class="metadata ui:mx-5">
               <!-- TITLE -->
-              <dt>{{ 'Title' | translate }}</dt>
+              <dt>{{ 'Title' | transloco }}</dt>
               <dd>
                 <a href="/{{ organisation.code }}/documents/{{ document().metadata.pid }}">{{
                   document().metadata.title | mainTitle
@@ -59,18 +59,18 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               </dd>
               <!-- CALL NUMBER -->
               @if (record().loan.item?.call_number) {
-                <dt>{{ 'Call number' | translate }}</dt>
+                <dt>{{ 'Call number' | transloco }}</dt>
                 <dd>{{ record().loan.item.call_number }}</dd>
               }
               <!-- LOAN DATE -->
-              <dt>{{ 'Loan started at' | translate }}</dt>
+              <dt>{{ 'Loan started at' | transloco }}</dt>
               <dd>{{ record().loan.start_date | dateTranslate: 'short' }}</dd>
             </dl>
           </p-panel>
         }
 
         <!-- TRANSACTIONS HISTORY -->
-        <p-panel class="ui:bg-transparent ui:pb-2 time-line-30" [header]="'Transactions history' | translate">
+        <p-panel class="ui:bg-transparent ui:pb-2 time-line-30" [header]="'Transactions history' | transloco">
           <public-search-patron-profile-fee-events [events]="record().transactions" />
 
           @if (record().overdue > 0) {
@@ -78,7 +78,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               <ng-template #content let-event>
                 <div class="ui:md:flex">
                   <div class="ui:flex-grow">
-                    {{ 'expected fees' | translate }}
+                    {{ 'expected fees' | transloco }}
                   </div>
                   <div>
                     <p-tag class="ui:pr-1" severity="danger">

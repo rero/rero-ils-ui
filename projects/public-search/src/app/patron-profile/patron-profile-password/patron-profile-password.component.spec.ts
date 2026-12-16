@@ -3,7 +3,7 @@
 import { Location } from '@angular/common';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule, UntypedFormControl, UntypedFormGroup, Validators } from '@angular/forms';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { HttpPendingService } from '@rero/ng-core';
 import { of, throwError } from 'rxjs';
@@ -18,7 +18,7 @@ describe('PatronProfilePasswordComponent', () => {
 
   const locationSpy = { back: vi.fn() };
   const messageServiceSpy = { add: vi.fn() };
-  const translateServiceSpy = { instant: vi.fn() };
+  const translateServiceSpy = { translate: vi.fn() };
   const httpPendingServiceSpy = { isPending: vi.fn() };
   const userApiServiceSpy = {
     updatePassword: vi.fn(),
@@ -26,7 +26,7 @@ describe('PatronProfilePasswordComponent', () => {
   };
 
   beforeEach(async () => {
-    translateServiceSpy.instant.mockImplementation((message: string) => message);
+    translateServiceSpy.translate.mockImplementation((message: string) => message);
     httpPendingServiceSpy.isPending.mockReturnValue(false);
     userApiServiceSpy.validatePassword.mockReturnValue(of({}));
 
@@ -35,7 +35,7 @@ describe('PatronProfilePasswordComponent', () => {
       providers: [
         { provide: Location, useValue: locationSpy },
         { provide: MessageService, useValue: messageServiceSpy },
-        { provide: TranslateService, useValue: translateServiceSpy },
+        { provide: TranslocoService, useValue: translateServiceSpy },
         { provide: HttpPendingService, useValue: httpPendingServiceSpy },
         { provide: UserApiService, useValue: userApiServiceSpy },
       ],

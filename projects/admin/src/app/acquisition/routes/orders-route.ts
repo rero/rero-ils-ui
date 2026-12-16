@@ -4,8 +4,8 @@
 import { inject } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { ResolveFn, Routes } from '@angular/router';
-import { _ } from '@ngx-translate/core';
 import {
+  _,
   DetailComponent,
   IFilter,
   RecordData,
@@ -219,7 +219,7 @@ export class OrdersRoute extends BaseRoute implements RouteDataTypesInterface {
           .getRecord<{ metadata: { name: string } }>('vendors', filter.key)
           .pipe(map((record) => record.metadata.name));
       default:
-        return this.routeToolService.translateService.stream(filter.key);
+        return this.routeToolService.transloco.selectTranslate(filter.key);
     }
   }
 }

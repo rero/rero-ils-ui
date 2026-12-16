@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { HttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
-import { ApiService, RecordData, RecordService } from '@rero/ng-core';
+import { ApiService, provideCoreTranslateTesting, RecordData, RecordService } from '@rero/ng-core';
 import { IAvailability } from '@rero/shared';
 import { of } from 'rxjs';
 
@@ -69,7 +68,7 @@ describe('ItemApiService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         { provide: RecordService, useValue: recordServiceSpy },
         { provide: HttpClient, useValue: httpClientSpy },
         { provide: ApiService, useValue: { getRefEndpoint: vi.fn().mockReturnValue('api/locations/2') } },

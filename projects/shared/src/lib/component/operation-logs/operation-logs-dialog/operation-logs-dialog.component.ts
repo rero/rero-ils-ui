@@ -1,10 +1,11 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, inject, input } from '@angular/core';
-import { _, TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DialogService } from '@openng/optimus-ui/dynamicdialog';
+import { _ } from '@rero/ng-core';
 
 import { PermissionsDirective } from '../../../directive/permissions.directive';
 import { IPermissions, PERMISSIONS } from '../../../util/permissions';
@@ -13,11 +14,11 @@ import { OperationLogsComponent, sortOptionType } from '../operation-logs.compon
 @Component({
   selector: 'shared-operation-logs-dialog',
   templateUrl: './operation-logs-dialog.component.html',
-  imports: [Bind, Button, PermissionsDirective, TranslatePipe],
+  imports: [Bind, Button, PermissionsDirective, TranslocoPipe],
 })
 export class OperationLogsDialogComponent {
   private dialogService: DialogService = inject(DialogService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   /** Resource type */
   readonly resourceType = input<string>();
@@ -38,7 +39,7 @@ export class OperationLogsDialogComponent {
   /** Open operation logs dialog */
   openDialog(): void {
     this.dialogService.open(OperationLogsComponent, {
-      header: this.translateService.instant('Operation history'),
+      header: this.transloco.translate('Operation history'),
       modal: true,
       closable: true,
       width: '60vw',

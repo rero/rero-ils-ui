@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, inject } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
@@ -9,7 +9,7 @@ import { DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
 @Component({
   selector: 'admin-checkin-action',
   templateUrl: './checkin-action.component.html',
-  imports: [Bind, Button, TranslatePipe],
+  imports: [Bind, Button, TranslocoPipe],
 })
 export class CheckinActionComponent {
   private dynamicDialogRef: DynamicDialogRef = inject(DynamicDialogRef);

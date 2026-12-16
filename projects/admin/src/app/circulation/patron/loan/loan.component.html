@@ -8,7 +8,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <div class="ui:flex ui:gap-1">
         <div class="ui:grow">
           <ng-core-search-input
-            [placeholder]="'Scan an item barcode to check out/check-in' | translate"
+            [placeholder]="'Scan an item barcode to check out/check-in' | transloco"
             [searchText]="searchText()"
             (searchQuery)="searchValueUpdated($event)"
             [focus]="searchInputFocus()"
@@ -42,18 +42,18 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         [options]="[
           {
             value: '-transaction_date',
-            label: 'Transaction date (newest)' | translate,
+            label: 'Transaction date (newest)' | transloco,
             icon: 'fa-solid fa-arrow-down-9-1',
           },
           {
             value: 'transaction_date',
-            label: 'Transaction date (oldest)' | translate,
+            label: 'Transaction date (oldest)' | transloco,
             icon: 'fa-solid fa-arrow-down-1-9',
           },
-          { value: '-due_date', label: 'Due date (latest)' | translate, icon: 'fa-solid fa-arrow-down-9-1' },
-          { value: 'due_date', label: 'Due date (earliest)' | translate, icon: 'fa-solid fa-arrow-down-1-9' },
-          { value: '-location', label: 'Location (Z-A)' | translate, icon: 'fa-solid fa-arrow-down-9-1' },
-          { value: 'location', label: 'Location (A-Z)' | translate, icon: 'fa-solid fa-arrow-down-1-9' },
+          { value: '-due_date', label: 'Due date (latest)' | transloco, icon: 'fa-solid fa-arrow-down-9-1' },
+          { value: 'due_date', label: 'Due date (earliest)' | transloco, icon: 'fa-solid fa-arrow-down-1-9' },
+          { value: '-location', label: 'Location (Z-A)' | transloco, icon: 'fa-solid fa-arrow-down-9-1' },
+          { value: 'location', label: 'Location (A-Z)' | transloco, icon: 'fa-solid fa-arrow-down-1-9' },
         ]"
         (onChange)="selectingSortCriteria($event)">
         <ng-template #selectedItem let-item>

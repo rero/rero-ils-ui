@@ -16,7 +16,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       </h5>
       @if (circulationAccess && record().metadata.patron) {
         <p-button
-          [title]="'Circulation' | translate"
+          [title]="'Circulation' | transloco"
           icon="fa-solid fa-right-left"
           class="ui:my-0 ui:py-0"
           outlined
@@ -27,7 +27,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <div class="ui:flex ui:gap-1 ui:flex-wrap">
       @for (role of record().metadata.roles; track $index) {
         <p-tag [severity]="$any(getRoleTagSeverity(role))">
-          {{ role | translate }}
+          {{ role | transloco }}
         </p-tag>
       }
     </div>

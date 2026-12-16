@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject, Injectable } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MenuItem } from '@openng/optimus-ui/api';
 import { AppStore } from '@rero/shared';
 import { cloneDeep } from 'lodash-es';
@@ -13,7 +13,7 @@ type QueryParams = Record<string, unknown>;
   providedIn: 'root',
 })
 export class MenuTranslateService {
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private appStore = inject(AppStore);
 
   // Available variables for menu definitions.
@@ -56,7 +56,7 @@ export class MenuTranslateService {
       }
       return String(this.REPLACEMENT_VARIABLES[item.translateLabel as ReplacementVariableName]());
     } else {
-      return item.translateLabel ? this.translateService.instant(item.translateLabel) : item.label;
+      return item.translateLabel ? this.transloco.translate(item.translateLabel) : item.label;
     }
   }
 

@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject } from '@angular/core';
 import { ActivatedRoute, ActivatedRouteSnapshot, ResolveFn, Routes } from '@angular/router';
-import { _, TranslateService } from '@ngx-translate/core';
-import { Bucket, capitalize, IFilter, RecordService, RecordType } from '@rero/ng-core';
+import { TranslocoService } from '@jsverse/transloco';
+import { _, Bucket, capitalize, IFilter, RecordService, RecordType } from '@rero/ng-core';
 import { EntityBriefViewComponent } from '@rero/shared';
 import { map, Observable, of } from 'rxjs';
 
@@ -22,7 +22,7 @@ export const documentsRouteResolver: ResolveFn<Partial<RecordType>[]> = (route: 
   return new DocumentsRoute(
     inject(AppConfigService),
     inject(ActivatedRoute),
-    inject(TranslateService),
+    inject(TranslocoService),
     inject(RecordService),
   ).getTypes(viewcode);
 };
@@ -39,7 +39,7 @@ class DocumentsRoute {
   constructor(
     private appConfigService: AppConfigService,
     private activatedRoute: ActivatedRoute,
-    private translateService: TranslateService,
+    private transloco: TranslocoService,
     private recordService: RecordService,
   ) {}
 
@@ -158,7 +158,7 @@ class DocumentsRoute {
     }
     switch (filter.aggregationKey) {
       case 'language':
-        return this.translateService.stream(`lang_${filter.key}`);
+        return this.transloco.selectTranslate(`lang_${filter.key}`);
       case 'library':
         return this.recordService
           .getRecord<{ metadata: { name: string } }>('libraries', filter.key)
@@ -172,7 +172,7 @@ class DocumentsRoute {
           .getRecord<{ metadata: { name: string } }>('organisations', filter.key)
           .pipe(map((record) => record.metadata.name));
       default:
-        return this.translateService.stream(filter.key);
+        return this.transloco.selectTranslate(filter.key);
     }
   }
 
@@ -182,9 +182,9 @@ class DocumentsRoute {
     }
     switch (bucket.aggregationKey) {
       case 'language':
-        return this.translateService.stream(`lang_${bucket.key}`);
+        return this.transloco.selectTranslate(`lang_${bucket.key}`);
       default:
-        return this.translateService.stream(bucket.key);
+        return this.transloco.selectTranslate(bucket.key);
     }
   }
 

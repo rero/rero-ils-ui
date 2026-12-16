@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject, Pipe, PipeTransform } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 
 @Pipe({ name: 'patronBlockedMessage' })
 export class PatronBlockedMessagePipe implements PipeTransform {
-  protected translate: TranslateService = inject(TranslateService);
+  protected transloco: TranslocoService = inject(TranslocoService);
 
   /**
    * Display a message if patron is blocked
@@ -15,6 +15,6 @@ export class PatronBlockedMessagePipe implements PipeTransform {
     if (patron == null || patron.patron == null || patron.patron.blocked !== true) {
       return null;
     }
-    return `${this.translate.instant('This patron is currently blocked.')} ${this.translate.instant('Reason')}: ${patron.patron.blocked_note}`;
+    return `${this.transloco.translate('This patron is currently blocked.')} ${this.transloco.translate('Reason')}: ${patron.patron.blocked_note}`;
   }
 }

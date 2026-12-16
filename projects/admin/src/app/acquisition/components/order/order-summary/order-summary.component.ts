@@ -5,7 +5,7 @@
 import { AsyncPipe, CurrencyPipe, NgTemplateOutlet } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
 import { DateTranslatePipe, GetRecordPipe } from '@rero/ng-core';
@@ -25,7 +25,7 @@ import { OrderDetailStore } from '../order-detail-view/store/order-detail.store'
     CurrencyPipe,
     DateTranslatePipe,
     GetRecordPipe,
-    TranslatePipe,
+    TranslocoPipe,
   ],
 })
 export class OrderSummaryComponent {

@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: UCLouvain
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject, Pipe, PipeTransform } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 
 /**
  * This pipe get the best possible label about a RERO `Entity` depending on the language used
@@ -32,7 +32,7 @@ import { TranslateService } from '@ngx-translate/core';
  */
 @Pipe({ name: 'entityLabel' })
 export class EntityLabelPipe implements PipeTransform {
-  protected translateService: TranslateService = inject(TranslateService);
+  protected transloco: TranslocoService = inject(TranslocoService);
 
   // PIPE ATTRIBUTES ==========================================================
   /** the basic key where to find the entity label */
@@ -51,7 +51,7 @@ export class EntityLabelPipe implements PipeTransform {
    */
   transform(entity: any, partSeparator: string = this._defaultPartSeparator): string {
     const parts: string[] = [];
-    const currentLangKey = `${this._authorizedKey}_${this.translateService.getCurrentLang()}`;
+    const currentLangKey = `${this._authorizedKey}_${this.transloco.getActiveLang()}`;
     const fallbackLangKey = `${this._authorizedKey}_en`;
     parts.push(entity[currentLangKey] || entity[fallbackLangKey] || entity[this._authorizedKey]);
     if (entity?.subdivisions) {

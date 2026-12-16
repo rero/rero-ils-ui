@@ -3,12 +3,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { Component, input } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'admin-remote-entities-organisation-detail-view',
   templateUrl: './remote-entities-organisation-detail-view.component.html',
-  imports: [TranslatePipe],
+  imports: [TranslocoPipe],
 })
 export class RemoteEntitiesOrganisationDetailViewComponent {
   /** Record metadata */

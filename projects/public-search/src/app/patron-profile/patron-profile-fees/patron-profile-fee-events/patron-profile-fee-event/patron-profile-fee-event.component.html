@@ -8,9 +8,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       class="ui:md:flex"
       [ngClass]="{ 'event-highlight': event.metadata.type === 'dispute', '': !(event.metadata.type === 'dispute') }">
       <div class="ui:flex-grow">
-        {{ event.metadata.type | translate }}
+        {{ event.metadata.type | transloco }}
         @if (event.metadata.subtype) {
-          [{{ event.metadata.subtype | translate }}]
+          [{{ event.metadata.subtype | transloco }}]
         }
       </div>
       <div>
@@ -24,8 +24,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     @if (event.metadata.note) {
       <dl class="ui:grid ui:grid-cols-4">
         <dt class="ui:font-bold ui:mr-2">
-          <i class="fa-regular fa-note-sticky ui:pr-1" [title]="'Note' | translate"></i>
-          <span class="ui:md:inline-block ui:hidden">{{ 'Note' | translate }}</span>
+          <i class="fa-regular fa-note-sticky ui:pr-1" [title]="'Note' | transloco"></i>
+          <span class="ui:md:inline-block ui:hidden">{{ 'Note' | transloco }}</span>
         </dt>
         <dd class="ui:col-span-3">{{ event.metadata.note }}</dd>
       </dl>
@@ -33,8 +33,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     @if (event.metadata.library) {
       <dl class="ui:grid ui:grid-cols-4">
         <dt class="ui:font-bold ui:mr-2">
-          <i class="fa-solid fa-location-dot ui:pr-1" [title]="'Library' | translate"></i>
-          <span class="ui:md:inline-block ui:hidden">{{ 'Library' | translate }}</span>
+          <i class="fa-solid fa-location-dot ui:pr-1" [title]="'Library' | transloco"></i>
+          <span class="ui:md:inline-block ui:hidden">{{ 'Library' | transloco }}</span>
         </dt>
         <dd class="ui:col-span-3">
           {{ event.metadata.library.name }}

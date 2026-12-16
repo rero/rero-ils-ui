@@ -5,7 +5,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { PartOfComponent } from './part-of.component';
 
@@ -16,7 +16,7 @@ describe('PartOfComponent', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [RouterModule, PartOfComponent],
-      providers: [provideTranslateService({}), provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideCoreTranslateTesting(), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
   });
 

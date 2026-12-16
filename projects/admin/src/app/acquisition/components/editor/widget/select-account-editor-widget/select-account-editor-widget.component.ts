@@ -5,8 +5,8 @@ import { CurrencyPipe, NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IAcqAccount } from '@app/admin/acquisition/classes/account';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { FieldType } from '@ngx-formly/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MessageService } from '@openng/optimus-ui/api';
 import { SelectModule } from '@openng/optimus-ui/select';
 import { ApiService } from '@rero/ng-core';
@@ -18,7 +18,7 @@ import { orderAccountsAsTree } from '../../../../utils/account';
 @Component({
   selector: 'admin-select-account-editor-widget',
   templateUrl: './select-account-editor-widget.component.html',
-  imports: [FormsModule, NgTemplateOutlet, CurrencyPipe, TranslatePipe, SelectModule],
+  imports: [FormsModule, NgTemplateOutlet, CurrencyPipe, TranslocoPipe, SelectModule],
 })
 export class SelectAccountEditorWidgetComponent extends FieldType implements OnInit {
   // services
@@ -26,7 +26,7 @@ export class SelectAccountEditorWidgetComponent extends FieldType implements OnI
   private apiService: ApiService = inject(ApiService);
   private appStore = inject(AppStore);
   private messageService = inject(MessageService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   // COMPONENT ATTRIBUTES =======================================================
   /** accounts list */
@@ -72,8 +72,8 @@ export class SelectAccountEditorWidgetComponent extends FieldType implements OnI
       error: () =>
         this.messageService.add({
           severity: 'error',
-          summary: this.translateService.instant('Acquisition accounts'),
-          detail: this.translateService.instant('An error has occurred. Please try again.'),
+          summary: this.transloco.translate('Acquisition accounts'),
+          detail: this.transloco.translate('An error has occurred. Please try again.'),
           sticky: true,
           closable: true,
         }),

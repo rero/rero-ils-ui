@@ -3,7 +3,7 @@
 
 import { AsyncPipe } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { DateTranslatePipe, GetRecordPipe, Nl2brPipe } from '@rero/ng-core';
 import { HoldingsNoteType, NotesFilterPipe } from '@rero/shared';
 
@@ -16,7 +16,7 @@ import { HoldingSharedViewComponent } from '../holding-shared-view/holding-share
   imports: [
     HoldingSharedViewComponent,
     AsyncPipe,
-    TranslatePipe,
+    TranslocoPipe,
     DateTranslatePipe,
     GetRecordPipe,
     Nl2brPipe,

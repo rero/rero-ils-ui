@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject, Injectable } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { ApiService, RecordService, TruncateTextPipe } from '@rero/ng-core';
 import { IQueryOptions, ISuggestionItem } from '@rero/ng-core/editor';
 import { MainTitlePipe } from '@rero/shared';
@@ -17,7 +17,7 @@ export class ItemsRemoteService implements IRemoteAutocomplete {
   private truncateTextPipe: TruncateTextPipe = inject(TruncateTextPipe);
   private mainTitlePipe: MainTitlePipe = inject(MainTitlePipe);
   private apiService: ApiService = inject(ApiService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   getName(): string {
     return 'items';
@@ -88,10 +88,10 @@ export class ItemsRemoteService implements IRemoteAutocomplete {
             ${this.mainTitlePipe.transform(document.title)}
           </div>
           <div>
-            <span class="ui:font-bold">${this.translateService.instant('Library')}</span>: ${library.name}
+            <span class="ui:font-bold">${this.transloco.translate('Library')}</span>: ${library.name}
           </div>
           <div>
-            <span class="ui:font-bold">${this.translateService.instant('Barcode')}</span>: ${record.metadata.barcode}
+            <span class="ui:font-bold">${this.transloco.translate('Barcode')}</span>: ${record.metadata.barcode}
           </div>
         </div>
       `,

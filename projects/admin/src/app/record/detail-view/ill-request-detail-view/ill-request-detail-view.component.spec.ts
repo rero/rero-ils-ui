@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
-import { RecordService } from '@rero/ng-core';
+import { provideCoreTranslateTesting, RecordService } from '@rero/ng-core';
 import { of } from 'rxjs';
 
 import { IllRequestDetailViewComponent } from './ill-request-detail-view.component';
@@ -28,7 +27,7 @@ describe('IllRequestDetailViewComponent', () => {
     TestBed.configureTestingModule({
       imports: [IllRequestDetailViewComponent],
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         provideRouter([]),
         { provide: RecordService, useValue: { getRecord: vi.fn(() => of(null)) } },
       ],

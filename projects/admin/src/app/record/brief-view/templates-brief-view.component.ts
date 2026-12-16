@@ -3,7 +3,7 @@
 import { AsyncPipe } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { GetRecordPipe, TruncateTextPipe } from '@rero/ng-core';
 
 @Component({
@@ -13,7 +13,7 @@ import { GetRecordPipe, TruncateTextPipe } from '@rero/ng-core';
       <div class="ui:flex ui:gap-3 ui:items-center">
         <a [routerLink]="[detailUrl().link]">{{ record().metadata.name }}</a>
         @if (record().metadata.visibility === 'private') {
-          <i [title]="'private' | translate" class="fa-solid fa-lock ui:text-muted-color" aria-hidden="true"></i>
+          <i [title]="'private' | transloco" class="fa-solid fa-lock ui:text-muted-color" aria-hidden="true"></i>
         }
       </div>
     </h5>
@@ -28,12 +28,12 @@ import { GetRecordPipe, TruncateTextPipe } from '@rero/ng-core';
       }
       @if (record().metadata.template_type) {
         <li>
-          {{ record().metadata.template_type | translate }}
+          {{ record().metadata.template_type | transloco }}
         </li>
       }
     </ul>
   `,
-  imports: [RouterLink, AsyncPipe, TruncateTextPipe, TranslatePipe, GetRecordPipe],
+  imports: [RouterLink, AsyncPipe, TruncateTextPipe, TranslocoPipe, GetRecordPipe],
 })
 export class TemplatesBriefViewComponent {
   /** Record data */

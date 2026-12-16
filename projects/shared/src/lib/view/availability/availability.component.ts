@@ -4,9 +4,9 @@
 import { NgClass } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { DateTranslatePipe } from '@rero/ng-core';
-import { combineLatest, filter, map, startWith, switchMap } from 'rxjs';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { CoreLocaleService, DateTranslatePipe } from '@rero/ng-core';
+import { combineLatest, filter, switchMap } from 'rxjs';
 
 import { IAvailability } from '../../interface/i-availability';
 import { GetTranslatedLabelPipe } from '../../pipe/get-translated-label.pipe';
@@ -15,10 +15,10 @@ import { IAvailabilityService } from '../../service/i-availability.service';
 @Component({
   selector: 'shared-availability',
   templateUrl: './availability.component.html',
-  imports: [NgClass, DateTranslatePipe, TranslatePipe, GetTranslatedLabelPipe],
+  imports: [NgClass, DateTranslatePipe, TranslocoPipe, GetTranslatedLabelPipe],
 })
 export class AvailabilityComponent {
-  private readonly translateService = inject(TranslateService);
+  private readonly transloco = inject(TranslocoService);
 
   /** Record Type */
   readonly recordType = input.required<string>();
@@ -35,13 +35,7 @@ export class AvailabilityComponent {
   readonly class = input('ui:justify-top');
 
   /** Current language as a reactive signal */
-  readonly language = toSignal(
-    this.translateService.onLangChange.pipe(
-      map((e) => e.lang),
-      startWith(this.translateService.getCurrentLang()),
-    ),
-    { requireSync: true },
-  );
+  readonly language = inject(CoreLocaleService).lang;
 
   /** Availability data as a reactive signal, re-fetched when inputs change */
   readonly availability = toSignal<IAvailability>(

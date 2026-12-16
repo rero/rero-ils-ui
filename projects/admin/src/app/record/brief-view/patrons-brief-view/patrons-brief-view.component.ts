@@ -3,7 +3,7 @@
 
 import { Component, inject, input } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { Tag } from '@openng/optimus-ui/tag';
@@ -15,7 +15,7 @@ import { roleTagSeverity } from '../../../utils/roles';
 @Component({
   selector: 'admin-patrons-brief-view',
   templateUrl: './patrons-brief-view.component.html',
-  imports: [RouterLink, Bind, Button, Tag, TranslatePipe, DateTranslatePipe],
+  imports: [RouterLink, Bind, Button, Tag, TranslocoPipe, DateTranslatePipe],
 })
 export class PatronsBriefViewComponent {
   private appStore = inject(AppStore);

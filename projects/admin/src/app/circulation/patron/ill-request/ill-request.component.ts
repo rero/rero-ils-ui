@@ -4,7 +4,7 @@
 import { Component, inject } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { IllRequestApiService } from '@app/admin/api/ill-request-api.service';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { CardModule } from '@openng/optimus-ui/card';
 import { filter, switchMap } from 'rxjs/operators';
 
@@ -14,7 +14,7 @@ import { IllRequestItemComponent } from './ill-request-item/ill-request-item.com
 @Component({
   selector: 'admin-ill-request',
   templateUrl: './ill-request.component.html',
-  imports: [TranslatePipe, IllRequestItemComponent, CardModule],
+  imports: [TranslocoPipe, IllRequestItemComponent, CardModule],
 })
 export class IllRequestComponent {
   private illRequestApiService: IllRequestApiService = inject(IllRequestApiService);

@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { Component, computed, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { Button } from '@openng/optimus-ui/button';
 import { DialogService } from '@openng/optimus-ui/dynamicdialog';
+import { CoreLocaleService } from '@rero/ng-core';
 import { AppStore } from '@rero/shared';
-import { map, take } from 'rxjs';
+import { take } from 'rxjs';
 
 import { TransactionsHistoryComponent } from '../transactions-history/transactions-history.component';
 
@@ -18,18 +18,15 @@ import { TransactionsHistoryComponent } from '../transactions-history/transactio
 })
 export class TransactionsHistoryDialogComponent {
   private dialogService = inject(DialogService);
-  private translateService = inject(TranslateService);
+  private transloco = inject(TranslocoService);
   private appStoreUser = inject(AppStore).user();
 
   /** Current language, to rebuild the label when the language changes. */
-  private currentLanguage = toSignal(
-    this.translateService.onLangChange.pipe(map((event: LangChangeEvent) => event.lang)),
-    { initialValue: this.translateService.getCurrentLang() },
-  );
+  private currentLanguage = inject(CoreLocaleService).lang;
 
   protected label = computed(() => {
     this.currentLanguage();
-    return this.translateService.instant('Operation history') + ' (' + this.appStoreUser.fullname + ')';
+    return this.transloco.translate('Operation history') + ' (' + this.appStoreUser.fullname + ')';
   });
 
   openDialog(): void {

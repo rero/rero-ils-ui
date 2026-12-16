@@ -2,8 +2,7 @@
 // SPDX-FileCopyrightText: UCLouvain
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { ResolveFn, Routes } from '@angular/router';
-import { _ } from '@ngx-translate/core';
-import { RecordType, RouteDataTypesInterface, unsavedChangesGuard } from '@rero/ng-core';
+import { _, RecordType, RouteDataTypesInterface, unsavedChangesGuard } from '@rero/ng-core';
 import { EditorComponent } from '@rero/ng-core/editor';
 
 import { CAN_ACCESS_ACTIONS, canAccessGuard } from '../../guard/can-access.guard';

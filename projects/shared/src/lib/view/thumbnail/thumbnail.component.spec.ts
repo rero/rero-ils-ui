@@ -3,7 +3,7 @@
 
 import { provideHttpClient } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { ThumbnailComponent } from './thumbnail.component';
 
@@ -25,7 +25,7 @@ describe('ThumbnailComponent', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [ThumbnailComponent],
-      providers: [provideHttpClient(), provideTranslateService()],
+      providers: [provideHttpClient(), provideCoreTranslateTesting()],
     }).compileComponents();
   });
 

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Panel } from '@openng/optimus-ui/panel';
 import { Tag } from '@openng/optimus-ui/tag';
@@ -27,11 +27,11 @@ import { LocalWorkDetailViewComponent } from './local-work-detail-view/local-wor
     LocalPlaceDetailViewComponent,
     LocalTopicDetailViewComponent,
     LocalWorkDetailViewComponent,
-    TranslatePipe,
+    TranslocoPipe,
   ],
 })
 export class EntitiesLocalDetailViewComponent {
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private router: Router = inject(Router);
   protected appStore = inject(AppStore);
 
@@ -51,19 +51,19 @@ export class EntitiesLocalDetailViewComponent {
   icon(type: string): { class: string; title: string } {
     switch (type) {
       case EntityType.ORGANISATION:
-        return { class: EntityTypeIcon.ORGANISATION, title: this.translateService.instant('Organisation') };
+        return { class: EntityTypeIcon.ORGANISATION, title: this.transloco.translate('Organisation') };
       case EntityType.PERSON:
-        return { class: EntityTypeIcon.PERSON, title: this.translateService.instant('Person') };
+        return { class: EntityTypeIcon.PERSON, title: this.transloco.translate('Person') };
       case EntityType.PLACE:
-        return { class: EntityTypeIcon.PLACE, title: this.translateService.instant('Place') };
+        return { class: EntityTypeIcon.PLACE, title: this.transloco.translate('Place') };
       case EntityType.TEMPORAL:
-        return { class: EntityTypeIcon.TEMPORAL, title: this.translateService.instant('Temporal') };
+        return { class: EntityTypeIcon.TEMPORAL, title: this.transloco.translate('Temporal') };
       case EntityType.TOPIC:
-        return { class: EntityTypeIcon.TOPIC, title: this.translateService.instant('Topic') };
+        return { class: EntityTypeIcon.TOPIC, title: this.transloco.translate('Topic') };
       case EntityType.WORK:
-        return { class: EntityTypeIcon.WORK, title: this.translateService.instant('Work') };
+        return { class: EntityTypeIcon.WORK, title: this.transloco.translate('Work') };
       default:
-        return { class: 'fa-solid fa-question', title: this.translateService.instant('Missing type') };
+        return { class: 'fa-solid fa-question', title: this.transloco.translate('Missing type') };
     }
   }
 

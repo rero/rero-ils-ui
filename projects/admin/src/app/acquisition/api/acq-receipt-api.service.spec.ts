@@ -3,8 +3,7 @@
 
 import { HttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
-import { RecordService, RecordUiService } from '@rero/ng-core';
+import { provideCoreTranslateTesting, RecordService, RecordUiService } from '@rero/ng-core';
 import { apiResponse } from '@rero/shared';
 import { of } from 'rxjs';
 
@@ -58,7 +57,7 @@ describe('AcqReceiptApiService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         AcqReceiptApiService,
         { provide: RecordService, useValue: recordServiceSpy },
         { provide: RecordUiService, useValue: recordUiServiceSpy },

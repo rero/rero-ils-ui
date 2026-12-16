@@ -1,8 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
-import { RecordService } from '@rero/ng-core';
+import { provideCoreTranslateTesting, RecordService } from '@rero/ng-core';
 import { of } from 'rxjs';
 
 import { ItemInCollectionPipe } from './item-in-collection.pipe';
@@ -35,7 +34,7 @@ describe('ItemInCollectionPipe', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         ItemInCollectionPipe,
         { provide: RecordService, useValue: recordServiceSpy },
       ],

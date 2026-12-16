@@ -3,7 +3,7 @@
 
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { AbstractUnsavedChangesComponent, CONFIG, RecordService } from '@rero/ng-core';
 import { EditorComponent } from '@rero/ng-core/editor';
@@ -23,7 +23,7 @@ import { EditorService } from '../../../service/editor.service';
 export class DocumentEditorComponent extends AbstractUnsavedChangesComponent {
   private cdr: ChangeDetectorRef = inject(ChangeDetectorRef);
   private editorService: EditorService = inject(EditorService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private route: ActivatedRoute = inject(ActivatedRoute);
   private recordService: RecordService = inject(RecordService);
   private messageService: MessageService = inject(MessageService);
@@ -47,8 +47,8 @@ export class DocumentEditorComponent extends AbstractUnsavedChangesComponent {
       } else {
         this.messageService.add({
           severity: 'warn',
-          summary: this.translateService.instant('Import'),
-          detail: this.translateService.instant('Does not exists on the remote server!'),
+          summary: this.transloco.translate('Import'),
+          detail: this.transloco.translate('Does not exists on the remote server!'),
           life: CONFIG.MESSAGE_LIFE,
         });
       }
@@ -69,15 +69,15 @@ export class DocumentEditorComponent extends AbstractUnsavedChangesComponent {
         this.cdr.markForCheck();
         this.messageService.add({
           severity: 'success',
-          summary: this.translateService.instant('Duplicate'),
-          detail: this.translateService.instant('Document duplicated'),
+          summary: this.transloco.translate('Duplicate'),
+          detail: this.transloco.translate('Document duplicated'),
           life: CONFIG.MESSAGE_LIFE,
         });
       } else {
         this.messageService.add({
           severity: 'warn',
-          summary: this.translateService.instant('Duplicate'),
-          detail: this.translateService.instant('This document does not exists!'),
+          summary: this.transloco.translate('Duplicate'),
+          detail: this.transloco.translate('This document does not exists!'),
           life: CONFIG.MESSAGE_LIFE,
         });
       }

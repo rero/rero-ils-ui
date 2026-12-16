@@ -3,9 +3,9 @@
 import { AsyncPipe } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { FieldWrapper } from '@ngx-formly/core';
-import { _, TranslatePipe } from '@ngx-translate/core';
-import { RecordService } from '@rero/ng-core';
+import { _, RecordService } from '@rero/ng-core';
 import issn from 'issn';
 import { combineLatest, Observable, of } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
@@ -19,19 +19,19 @@ import { IdentifierTypes } from '../../../classes/identifiers';
     <ng-container #fieldComponent></ng-container>
     @if (message$ | async; as message) {
       <div class="text-error ui:block">
-        {{ message | translate }}
+        {{ message | transloco }}
       </div>
     }
     @if (asyncRecord$ | async; as record) {
       <div class="text-info ui:block">
-        {{ 'A document already exists under this reference' | translate }}:
+        {{ 'A document already exists under this reference' | transloco }}:
         <a [routerLink]="['/records', 'documents', 'detail', $any(record).pid]" target="_blank">
-          {{ 'Show' | translate }}
+          {{ 'Show' | transloco }}
         </a>
       </div>
     }
   `,
-  imports: [RouterLink, AsyncPipe, TranslatePipe],
+  imports: [RouterLink, AsyncPipe, TranslocoPipe],
 })
 export class IdentifiedbyValueComponent extends FieldWrapper implements OnInit {
   private recordService: RecordService = inject(RecordService);

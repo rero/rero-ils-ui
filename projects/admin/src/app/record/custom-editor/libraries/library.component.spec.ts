@@ -4,7 +4,7 @@ import { Location } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CountryCodeTranslatePipe } from '@app/admin/pipe/country-code-translate.pipe';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { DialogService } from '@openng/optimus-ui/dynamicdialog';
 import { ApiService, RecordService, RecordUiService } from '@rero/ng-core';
@@ -31,7 +31,7 @@ describe('LibraryComponent', () => {
       LibraryFormService,
       MessageService,
       RecordService,
-      TranslateService,
+      TranslocoService,
     ];
     const router = {
       lastSuccessfulNavigation: () => ({ previousNavigation: openedFrom === 'app' ? {} : null }),

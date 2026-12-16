@@ -4,7 +4,7 @@ import { Component, inject, input, OnInit, output, signal } from '@angular/core'
 import { RouterLink } from '@angular/router';
 import { HoldingsService } from '@app/admin/service/holdings.service';
 import { RecordPermissionService } from '@app/admin/service/record-permission.service';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DialogService, DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
@@ -28,7 +28,7 @@ import { HoldingDetailComponent } from '../holding-detail/holding-detail.compone
     RouterLink,
     Tooltip,
     HoldingDetailComponent,
-    TranslatePipe,
+    TranslocoPipe,
     GetTranslatedLabelPipe,
     Nl2brPipe,
   ],
@@ -37,7 +37,7 @@ export class HoldingHeaderComponent implements OnInit {
   private recordPermissionService: RecordPermissionService = inject(RecordPermissionService);
   private holdingService: HoldingsService = inject(HoldingsService);
   private appStore = inject(AppStore);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private dialogService: DialogService = inject(DialogService);
   protected documentDetailStore = inject(DocumentDetailStore);
 
@@ -52,7 +52,7 @@ export class HoldingHeaderComponent implements OnInit {
   permissions = signal<any>(undefined);
 
   get language(): string {
-    return this.translateService.getCurrentLang();
+    return this.transloco.getActiveLang();
   }
 
   get cannotRequestInfoMessage(): string {
@@ -73,7 +73,7 @@ export class HoldingHeaderComponent implements OnInit {
 
   addRequest(recordPid: string, recordType: string): void {
     const ref: DynamicDialogRef = this.dialogService.open(ItemRequestComponent, {
-      header: this.translateService.instant('Holdings Request'),
+      header: this.transloco.translate('Holdings Request'),
       modal: true,
       width: '30vw',
       closable: true,

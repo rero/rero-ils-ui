@@ -3,14 +3,14 @@
 import { Location } from '@angular/common';
 import { Component, inject, input, OnDestroy, OnInit, signal } from '@angular/core';
 import { ReactiveFormsModule, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 import { FormlyJsonschema } from '@ngx-formly/core/json-schema';
 import { LoadingBarModule } from '@ngx-loading-bar/core';
-import { _, TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Button } from '@openng/optimus-ui/button';
 import { Toast } from '@openng/optimus-ui/toast';
-import { CONFIG, HttpPendingService, RecordService, removeEmptyValues } from '@rero/ng-core';
+import { _, CONFIG, HttpPendingService, RecordService, removeEmptyValues } from '@rero/ng-core';
 import { processJsonSchema, resolve$ref } from '@rero/ng-core/editor';
 import { AppStore } from '@rero/shared';
 import { forkJoin, of, Subscription } from 'rxjs';
@@ -19,13 +19,13 @@ import { debounceTime, map, switchMap, tap } from 'rxjs/operators';
 @Component({
   selector: 'public-search-patron-profile-personal-editor',
   templateUrl: './patron-profile-personal-editor.component.html',
-  imports: [ReactiveFormsModule, FormlyModule, TranslatePipe, LoadingBarModule, Button, Toast],
+  imports: [ReactiveFormsModule, FormlyModule, TranslocoPipe, LoadingBarModule, Button, Toast],
 })
 export class PatronProfilePersonalEditorComponent implements OnInit, OnDestroy {
   private location: Location = inject(Location);
   private recordService: RecordService = inject(RecordService);
   private formlyJsonschema: FormlyJsonschema = inject(FormlyJsonschema);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private appStore = inject(AppStore);
   private messageService: MessageService = inject(MessageService);
   readonly httpPending = inject(HttpPendingService);
@@ -90,13 +90,13 @@ export class PatronProfilePersonalEditorComponent implements OnInit, OnDestroy {
                   }
                   if (fkey === 'country') {
                     field.props!.options?.forEach((option: any) => {
-                      option.label = this.translateService.instant('country_' + option.value);
+                      option.label = this.transloco.translate('country_' + option.value);
                     });
                   }
                   // Translate validator message
                   if ('validation' in field && 'messages' in field.validation!) {
                     Object.keys(jsonSchema.widget.formlyConfig.validation.messages).forEach((key: string) => {
-                      field.validation!.messages![key] = this.translateService.instant(
+                      field.validation!.messages![key] = this.transloco.translate(
                         String(field.validation!.messages![key]),
                       );
                     });
@@ -176,8 +176,8 @@ export class PatronProfilePersonalEditorComponent implements OnInit, OnDestroy {
     if (this.form.valid === false) {
       this.messageService.add({
         severity: 'error',
-        summary: this.translateService.instant('Error'),
-        detail: this.translateService.instant('The form contains errors.'),
+        summary: this.transloco.translate('Error'),
+        detail: this.transloco.translate('The form contains errors.'),
         closable: true,
       });
       return;
@@ -191,8 +191,8 @@ export class PatronProfilePersonalEditorComponent implements OnInit, OnDestroy {
         next: () => {
           this.messageService.add({
             severity: 'success',
-            summary: this.translateService.instant('Success'),
-            detail: this.translateService.instant('Your personal data has been updated.'),
+            summary: this.transloco.translate('Success'),
+            detail: this.transloco.translate('Your personal data has been updated.'),
             life: CONFIG.MESSAGE_LIFE,
           });
           this.redirect();
@@ -202,8 +202,8 @@ export class PatronProfilePersonalEditorComponent implements OnInit, OnDestroy {
             error.status === 409 || error.status === 412
               ? {
                   severity: 'warn',
-                  summary: this.translateService.instant('Record conflict'),
-                  detail: this.translateService.instant(
+                  summary: this.transloco.translate('Record conflict'),
+                  detail: this.transloco.translate(
                     'This record has been modified by another user. Please reload the page — your local changes will be lost.',
                   ),
                   sticky: true,
@@ -211,8 +211,8 @@ export class PatronProfilePersonalEditorComponent implements OnInit, OnDestroy {
                 }
               : {
                   severity: 'error',
-                  summary: this.translateService.instant('Error'),
-                  detail: this.translateService.instant('An error occurred on the server: ') + error.title,
+                  summary: this.transloco.translate('Error'),
+                  detail: this.transloco.translate('An error occurred on the server: ') + error.title,
                   closable: true,
                 },
           );
@@ -254,7 +254,7 @@ export class PatronProfilePersonalEditorComponent implements OnInit, OnDestroy {
               }),
             );
       },
-      message: this.translateService.instant(message),
+      message: this.transloco.translate(message),
     };
   }
 }

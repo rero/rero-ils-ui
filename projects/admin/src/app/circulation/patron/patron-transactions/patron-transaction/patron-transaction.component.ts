@@ -12,7 +12,7 @@ import {
   PatronTransactionEventType,
   PatronTransactionStatus,
 } from '@app/admin/classes/patron-transaction';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MenuItem } from '@openng/optimus-ui/api';
 import { DialogService } from '@openng/optimus-ui/dynamicdialog';
 import { Select, SelectChangeEvent } from '@openng/optimus-ui/select';
@@ -39,7 +39,7 @@ import { PatronTransactionHistoryComponent } from './patron-transaction-history/
     CurrencyPipe,
     DateTranslatePipe,
     GetRecordPipe,
-    TranslatePipe,
+    TranslocoPipe,
     Select,
   ],
   providers: [CurrencyPipe],
@@ -50,7 +50,7 @@ export class PatronTransactionComponent {
   private circulationStore = inject(CirculationStore);
   private patronTransactionService: PatronTransactionService = inject(PatronTransactionService);
   private router: ActivatedRoute = inject(ActivatedRoute);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private currencyPipe: CurrencyPipe = inject(CurrencyPipe);
 
   // COMPONENT ATTRIBUTES ============================================
@@ -68,17 +68,17 @@ export class PatronTransactionComponent {
     return [
       {
         label: [
-          this.translateService.instant('Pay'),
+          this.transloco.translate('Pay'),
           this.currencyPipe.transform(t.total_amount, this.appStore.organisation()?.default_currency),
         ].join(' '),
         command: () => this.patronTransactionAction('pay', 'full'),
       },
       {
-        label: this.translateService.instant('Pay a part'),
+        label: this.transloco.translate('Pay a part'),
         command: () => this.patronTransactionAction('pay', 'part'),
       },
-      { label: this.translateService.instant('Dispute'), command: () => this.patronTransactionAction('dispute') },
-      { label: this.translateService.instant('Delete'), command: () => this.patronTransactionAction('cancel') },
+      { label: this.transloco.translate('Dispute'), command: () => this.patronTransactionAction('dispute') },
+      { label: this.transloco.translate('Delete'), command: () => this.patronTransactionAction('cancel') },
     ];
   });
 
@@ -129,7 +129,7 @@ export class PatronTransactionComponent {
     const t = this.currentTransaction();
     if (!t) return;
     const ref = this.dialogService.open(PatronTransactionEventFormComponent, {
-      header: this.translateService.instant(action),
+      header: this.transloco.translate(action),
       modal: true,
       focusOnShow: false,
       closable: true,
@@ -155,8 +155,8 @@ export class PatronTransactionComponent {
 
   eventLabel(event: any): string {
     return event.subtype
-      ? `${this.translateService.instant(event.type.toString())} [${this.translateService.instant(event.subtype)}]`
-      : this.translateService.instant(event.type.toString());
+      ? `${this.transloco.translate(event.type.toString())} [${this.transloco.translate(event.subtype)}]`
+      : this.transloco.translate(event.type.toString());
   }
 
   tagSeverity(event: any): string | undefined {

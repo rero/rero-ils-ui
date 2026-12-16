@@ -5,12 +5,12 @@ import { AsyncPipe } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { TransactionLoan, TransactionScan } from '@app/admin/circulation/model/circulation.model';
 import { Item } from '@app/admin/classes/items';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { GetRecordPipe, UpperCaseFirstPipe } from '@rero/ng-core';
 
 @Component({
   selector: 'admin-transaction-history-details',
-  imports: [AsyncPipe, GetRecordPipe, UpperCaseFirstPipe, TranslatePipe],
+  imports: [AsyncPipe, GetRecordPipe, UpperCaseFirstPipe, TranslocoPipe],
   templateUrl: './transaction-history-details.component.html',
 })
 export class TransactionHistoryDetailsComponent {

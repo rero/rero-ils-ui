@@ -4,7 +4,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <ngx-loading-bar [includeSpinner]="false" height="3px" />
 <ngx-spinner color="#fff" size="medium" type="ball-zig-zag" [fullScreen]="true">
-  <p class="ui:text-white">{{ 'Loading…' | translate }}</p>
+  <p class="ui:text-white">{{ 'Loading…' | transloco }}</p>
 </ngx-spinner>
 <header class="ui:bg-primary-950 ui:p-1">
   <div id="header-search" class="container ui:flex ui:w-full">
@@ -43,8 +43,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     </div>
   } @else {
     <div class="ui:text-center">
-      <h3 class="ui:mt-6 ui:mb-6">{{ 'Permission required' | translate }}</h3>
-      {{ 'You do not have sufficient permissions to view this page' | translate }}
+      <h3 class="ui:mt-6 ui:mb-6">{{ 'Permission required' | transloco }}</h3>
+      {{ 'You do not have sufficient permissions to view this page' | transloco }}
     </div>
   }
 </div>

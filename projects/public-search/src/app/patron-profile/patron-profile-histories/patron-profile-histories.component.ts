@@ -1,8 +1,9 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, effect, inject, OnInit, signal, untracked } from '@angular/core';
-import { _, TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { PanelModule } from '@openng/optimus-ui/panel';
+import { _ } from '@rero/ng-core';
 import { Paginator, ShowMorePagerComponent } from '@rero/shared';
 
 import { OperationLogsApiService } from '../../api/operation-logs-api.service';
@@ -12,7 +13,7 @@ import { PatronProfileHistoryComponent } from './patron-profile-history/patron-p
 @Component({
   selector: 'public-search-patron-profile-histories',
   templateUrl: './patron-profile-histories.component.html',
-  imports: [TranslatePipe, PanelModule, ShowMorePagerComponent, PatronProfileHistoryComponent],
+  imports: [TranslocoPipe, PanelModule, ShowMorePagerComponent, PatronProfileHistoryComponent],
 })
 export class PatronProfileHistoriesComponent implements OnInit {
   private operationLogsApiService = inject(OperationLogsApiService);

@@ -3,7 +3,7 @@
 import { AsyncPipe, NgClass } from '@angular/common';
 import { Component, DestroyRef, effect, inject, input, output, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { MessageModule } from '@openng/optimus-ui/message';
@@ -26,7 +26,7 @@ import { CirculationStore } from '../../store/circulation.store';
     GetRecordPipe,
     Nl2brPipe,
     UpperCaseFirstPipe,
-    TranslatePipe,
+    TranslocoPipe,
     MessageModule,
   ],
 })

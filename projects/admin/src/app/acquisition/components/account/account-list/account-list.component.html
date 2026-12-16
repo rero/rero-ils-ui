@@ -5,12 +5,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 @if (organisation()) {
   <header class="ui:flex ui:items-baseline ui:justify-between">
-    <h1>{{ 'Acquisition accounts' | translate }}</h1>
+    <h1>{{ 'Acquisition accounts' | transloco }}</h1>
     <div class="ui:flex ui:gap-2 ui:flex-wrap">
       <!-- ADD BUTTON -->
       <p-button
         icon="fa-regular fa-square-plus"
-        [label]="'Add' | translate"
+        [label]="'Add' | transloco"
         [routerLink]="['/acquisition', 'records', 'acq_accounts', 'new']"
         [queryParams]="{ budget: organisation().current_budget_pid }"
         [permissions]="permissions.ACAC_CREATE" />
@@ -22,7 +22,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <p-button
         icon="fa-solid fa-money-bill-transfer"
         outlined
-        [label]="'Transfer funds' | translate"
+        [label]="'Transfer funds' | transloco"
         [routerLink]="['/', 'acquisition', 'accounts', 'transfer']"
         [permissions]="permissions.ACAC_TRANSFER" />
       <!-- END TRANSFER BUTTON -->
@@ -36,24 +36,24 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           size="small"
           outlined
           icon="fa-solid fa-plus"
-          [label]="'Expand all' | translate"
+          [label]="'Expand all' | transloco"
           (onClick)="expandAll()" />
         <p-button
           size="small"
           outlined
           icon="fa-solid fa-minus"
-          [label]="'Collapse all' | translate"
+          [label]="'Collapse all' | transloco"
           (onClick)="collapseAll()" />
       </div>
       <p-treeTable autoLayout class="p-treetable-sm" [value]="rootAccounts()">
         <ng-template #header>
           <tr>
-            <th class="ui:min-w-75 ui:max-w-75">{{ 'Name' | translate }}</th>
-            <th class="ui:!text-right">{{ 'Amount' | translate }}</th>
-            <th class="ui:!text-right">{{ 'Available' | translate }}</th>
-            <th class="ui:!text-right">{{ 'Engagement' | translate }}</th>
-            <th class="ui:!text-right">{{ 'Expenditure' | translate }}</th>
-            <th class="ui:!text-right">{{ 'Balance' | translate }}</th>
+            <th class="ui:min-w-75 ui:max-w-75">{{ 'Name' | transloco }}</th>
+            <th class="ui:!text-right">{{ 'Amount' | transloco }}</th>
+            <th class="ui:!text-right">{{ 'Available' | transloco }}</th>
+            <th class="ui:!text-right">{{ 'Engagement' | transloco }}</th>
+            <th class="ui:!text-right">{{ 'Expenditure' | transloco }}</th>
+            <th class="ui:!text-right">{{ 'Balance' | transloco }}</th>
             <th></th>
           </tr>
         </ng-template>
@@ -113,7 +113,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     icon="fa-solid fa-pencil"
                     outlined
                     size="small"
-                    [title]="'Edit account' | translate"
+                    [title]="'Edit account' | transloco"
                     [routerLink]="['/acquisition', 'records', 'acq_accounts', 'edit', rowData.pid]" />
                 }
                 <!-- DELETE BUTTON -->
@@ -124,7 +124,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                   outlined
                   size="small"
                   (onClick)="accountDelete(rowNode)"
-                  [title]="'Delete account' | translate"
+                  [title]="'Delete account' | transloco"
                   [pTooltip]="tooltipContent"
                   tooltipPosition="top"
                   [disabled]="!rowData.permissions?.delete?.can"
@@ -138,7 +138,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         </ng-template>
       </p-treeTable>
     } @else {
-      <div class="ui:font-bold ui:mt-2">{{ 'No account available' | translate }}</div>
+      <div class="ui:font-bold ui:mt-2">{{ 'No account available' | transloco }}</div>
     }
   </section>
 }

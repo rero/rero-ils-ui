@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject } from '@angular/core';
-import { NgCoreTranslateService } from '@rero/ng-core';
+import { getBrowserLang, TranslocoService } from '@jsverse/transloco';
 import { AppStore, AppTranslateLanguageService, User } from '@rero/shared';
 import { from, Observable } from 'rxjs';
 import { switchMap, tap } from 'rxjs/operators';
@@ -13,7 +13,7 @@ import { AppConfigService } from './app-config.service';
 export function initializeApp(): Observable<any> {
   const appStore = inject(AppStore);
   const appConfigService = inject(AppConfigService);
-  const translateService = inject(NgCoreTranslateService);
+  const transloco = inject(TranslocoService);
   const translateLanguageService = inject(AppTranslateLanguageService);
   const remoteAutocompleteFactoryService = inject(RemoteAutocompleteFactoryService);
   const librarySwitchStorageService = inject(LibrarySwitchStorageService);
@@ -49,14 +49,15 @@ export function initializeApp(): Observable<any> {
     switchMap(() => {
       let language = appStore.settings()?.language;
       if (language == null) {
-        const browserLang = translateService.getBrowserLang();
+        const browserLang = getBrowserLang();
         language =
           browserLang && appStore.availableLanguageCodes().includes(browserLang)
             ? browserLang
             : appConfigService.defaultLanguage;
       }
       return from(translateLanguageService.loadLanguageNow(language)).pipe(
-        switchMap(() => translateService.use(language)),
+        switchMap(() => transloco.load(language)),
+        tap(() => transloco.setActiveLang(language)),
       );
     }),
   );

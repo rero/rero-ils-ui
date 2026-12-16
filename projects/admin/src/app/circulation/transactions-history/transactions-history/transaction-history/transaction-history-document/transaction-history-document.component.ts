@@ -4,12 +4,12 @@
 import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { DocumentRecord } from '@app/admin/circulation/model/circulation.model';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ContributionComponent } from '@rero/shared';
 
 @Component({
   selector: 'admin-transaction-history-document',
-  imports: [TranslatePipe, RouterLink, ContributionComponent],
+  imports: [TranslocoPipe, RouterLink, ContributionComponent],
   templateUrl: './transaction-history-document.component.html',
 })
 export class TransactionHistoryDocumentComponent {

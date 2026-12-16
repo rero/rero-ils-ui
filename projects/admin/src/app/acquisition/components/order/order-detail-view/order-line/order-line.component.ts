@@ -8,7 +8,7 @@ import { RouterLink } from '@angular/router';
 import { DocumentApiService } from '@app/admin/api/document-api.service';
 import { RecordPermissions } from '@app/admin/classes/permissions';
 import { RecordPermissionService } from '@app/admin/service/record-permission.service';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
 import { RecordService } from '@rero/ng-core';
@@ -34,7 +34,7 @@ import { NotesComponent } from '../../../notes/notes.component';
     ActionButtonComponent,
     RouterLink,
     CurrencyPipe,
-    TranslatePipe,
+    TranslocoPipe,
     NoteBadgeColorPipe,
   ],
 })

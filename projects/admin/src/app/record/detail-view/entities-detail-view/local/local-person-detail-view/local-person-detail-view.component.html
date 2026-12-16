@@ -7,37 +7,37 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <admin-entities-local-global [record]="record()">
   <!-- NAME -->
   @if (record().name) {
-    <dt>{{ 'Name' | translate }}</dt>
+    <dt>{{ 'Name' | transloco }}</dt>
     <dd>{{ record().name }}</dd>
   }
   <!-- DATE OF BIRTH -->
   @if (record().date_of_birth) {
-    <dt>{{ 'Birth date' | translate }}</dt>
+    <dt>{{ 'Birth date' | transloco }}</dt>
     <dd>{{ record().date_of_birth }}</dd>
   }
   <!-- DATE OF DEATH -->
   @if (record().date_of_death) {
-    <dt>{{ 'Death date' | translate }}</dt>
+    <dt>{{ 'Death date' | transloco }}</dt>
     <dd>{{ record().date_of_death }}</dd>
   }
   <!-- NUMERATION -->
   @if (record().numeration) {
-    <dt>{{ 'Numeration' | translate }}</dt>
+    <dt>{{ 'Numeration' | transloco }}</dt>
     <dd>{{ record().numeration }}</dd>
   }
   <!-- QUALIFIER -->
   @if (record().qualifier) {
-    <dt>{{ 'Qualifier' | translate }}</dt>
+    <dt>{{ 'Qualifier' | transloco }}</dt>
     <dd>{{ record().qualifier }}</dd>
   }
   <!-- FULLER FORM OF NAME -->
   @if (record().fuller_form_of_name) {
-    <dt>{{ 'Fuller form of name' | translate }}</dt>
+    <dt>{{ 'Fuller form of name' | transloco }}</dt>
     <dd>{{ record().fuller_form_of_name }}</dd>
   }
   <!-- ALTERNATIVE NAMES -->
   @if (record().alternative_names && record().alternative_names.length > 0) {
-    <dt>{{ 'Alternative names' | translate }}</dt>
+    <dt>{{ 'Alternative names' | transloco }}</dt>
     <dd>
       <ul class="ui:list-none">
         @for (name of record().alternative_names; track $index) {

@@ -2,11 +2,11 @@
 // SPDX-FileCopyrightText: UCLouvain
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject, Pipe, PipeTransform } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 
 @Pipe({ name: 'countryCodeTranslate' })
 export class CountryCodeTranslatePipe implements PipeTransform {
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   /**
    * Get the translation for a country code
@@ -14,6 +14,6 @@ export class CountryCodeTranslatePipe implements PipeTransform {
    * @returns string the translated country code.
    */
   transform(countryCode: string): string {
-    return this.translateService.instant('country_' + countryCode);
+    return this.transloco.translate('country_' + countryCode);
   }
 }

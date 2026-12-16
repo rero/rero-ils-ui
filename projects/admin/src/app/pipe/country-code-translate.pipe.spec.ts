@@ -2,26 +2,19 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { CountryCodeTranslatePipe } from './country-code-translate.pipe';
 
 describe('CountryCodeTranslatePipe', () => {
   let pipe: CountryCodeTranslatePipe;
-  let translateService: TranslateService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideTranslateService(), CountryCodeTranslatePipe, TranslateService],
+      providers: [provideCoreTranslateTesting({ fr: { country_ch: 'Suisse' } }, 'fr'), CountryCodeTranslatePipe],
     });
 
     pipe = TestBed.inject(CountryCodeTranslatePipe);
-    translateService = TestBed.inject(TranslateService);
-
-    translateService.setTranslation('fr', {
-      country_ch: 'Suisse',
-    });
-    translateService.use('fr');
   });
 
   it('should be created', () => {

@@ -6,20 +6,20 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 @if (!operationLogsResult()) {
   <i class="fa-solid fa-spinner fa-pulse"></i>
 } @else if (records().length === 0) {
-  <p>{{ 'No operation log found.' | translate }}</p>
+  <p>{{ 'No operation log found.' | transloco }}</p>
 } @else {
   <div class="ui:flex ui:justify-end ui:mb-2">
     <p-select appendTo="body" [ngModel]="sortCriteria()" [options]="sortOptions()" (onChange)="sortChange($event)">
       <ng-template #selectedItem let-item>
         <div class="ui:flex ui:items-center ui:gap-2">
           <i [class]="item.icon"></i>
-          <span>{{ item.label | translate }}</span>
+          <span>{{ item.label | transloco }}</span>
         </div>
       </ng-template>
       <ng-template #item let-item>
         <div class="ui:flex ui:items-center ui:gap-2">
           <i [class]="item.icon"></i>
-          <span>{{ item.label | translate }}</span>
+          <span>{{ item.label | transloco }}</span>
         </div>
       </ng-template>
     </p-select>
@@ -32,7 +32,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           {{ record.metadata.date | dateTranslate: 'mediumTime' }}
         </td>
         <td class="ui:font-bold ui:uppercase ui:w-1/4">
-          {{ record.metadata.operation | translate }}
+          {{ record.metadata.operation | transloco }}
         </td>
         <td class="ui:w-2/4">
           {{ record.metadata.user_name }}

@@ -6,9 +6,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- FICTION STATEMENT -->
   @if (metadata().fiction_statement) {
     <shared-description-zone>
-      <ng-container label>{{ 'Fiction statement' | translate }}</ng-container>
+      <ng-container label>{{ 'Fiction statement' | transloco }}</ng-container>
       <ng-container content>
-        {{ metadata().fiction_statement | translate }}
+        {{ metadata().fiction_statement | transloco }}
       </ng-container>
     </shared-description-zone>
   }
@@ -17,14 +17,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- SUPPLEMENT, RELATED TO -->
   @if (metadata().supplement) {
     <shared-other-edition
-      [fieldLabel]="'Supplement' | translate"
+      [fieldLabel]="'Supplement' | transloco"
       [field]="metadata().supplement"
       [viewcode]="viewcode()"
       [isPublicView]="isPublicView()" />
   }
   @if (metadata().relatedTo) {
     <shared-other-edition
-      [fieldLabel]="'Related to' | translate"
+      [fieldLabel]="'Related to' | transloco"
       [field]="metadata().relatedTo"
       [viewcode]="viewcode()"
       [isPublicView]="isPublicView()" />
@@ -33,7 +33,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- NOTE (TYPE GENERAL) -->
   @if (notesGeneral()) {
     <shared-description-zone>
-      <ng-container label>{{ 'General note' | translate }}</ng-container>
+      <ng-container label>{{ 'General note' | transloco }}</ng-container>
       <ng-container content>
         @for (noteType of notesGeneral() | keyvalue; track $index) {
           <ul class="ui:list-none">
@@ -49,7 +49,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!--CREDITS -->
   @if (metadata().credits) {
     <shared-description-zone>
-      <ng-container label>{{ 'Other responsibilities' | translate }}</ng-container>
+      <ng-container label>{{ 'Other responsibilities' | transloco }}</ng-container>
       <ng-container content>
         <ul class="ui:list-none">
           @for (credit of metadata().credits; track $index) {
@@ -63,7 +63,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- LANGUAGE -->
   @if (metadata().language && metadata().language.length > 0) {
     <shared-description-zone>
-      <ng-container label>{{ 'Language' | translate }}</ng-container>
+      <ng-container label>{{ 'Language' | transloco }}</ng-container>
       <ng-container content>
         @for (lang of metadata().language; track $index; let isLast = $last) {
           @let label = lang.value | translateLanguage: currentLanguage;
@@ -76,7 +76,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- ORIGINAL LANGUAGE -->
   @if (metadata().originalLanguage) {
     <shared-description-zone>
-      <ng-container label>{{ 'Original language' | translate }}</ng-container>
+      <ng-container label>{{ 'Original language' | transloco }}</ng-container>
       <ng-container content>
         @for (lang of metadata().originalLanguage; track $index; let isLast = $last) {
           {{ lang | translateLanguage: currentLanguage }}{{ isLast ? '' : ',' }}
@@ -88,7 +88,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- ORIGINAL TITLE -->
   @if (metadata().originalTitle) {
     <shared-description-zone>
-      <ng-container label>{{ 'Original title' | translate }}</ng-container>
+      <ng-container label>{{ 'Original title' | transloco }}</ng-container>
       <ng-container content>
         <ul class="ui:list-none">
           @for (title of metadata().originalTitle; track $index) {
@@ -102,7 +102,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- WORK ACCESS POINT -->
   @if (workAccessPoint().length > 0) {
     <shared-description-zone>
-      <ng-container label>{{ 'Work' | translate }}</ng-container>
+      <ng-container label>{{ 'Work' | transloco }}</ng-container>
       <ng-container content>
         <ul class="ui:list-none">
           @for (work of workAccessPoint(); track $index) {
@@ -116,7 +116,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- TABLE OF CONTENTS -->
   @if (metadata().tableOfContents) {
     <shared-description-zone>
-      <ng-container label>{{ 'Contents' | translate }}</ng-container>
+      <ng-container label>{{ 'Contents' | transloco }}</ng-container>
       <ng-container content>
         <ul class="ui:list-none">
           @for (table of metadata().tableOfContents; track $index) {
@@ -130,7 +130,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- DISSERTATION -->
   @if (metadata().dissertation) {
     <shared-description-zone>
-      <ng-container label>{{ 'Thesis' | translate }}</ng-container>
+      <ng-container label>{{ 'Thesis' | transloco }}</ng-container>
       <ng-container content>
         <ul class="ui:list-none">
           @for (dissertation of metadata().dissertation; track $index) {
@@ -146,10 +146,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- INTENDED AUDIENCE -->
   @if (metadata().intendedAudience) {
     <shared-description-zone>
-      <ng-container label>{{ 'Intended audience' | translate }}</ng-container>
+      <ng-container label>{{ 'Intended audience' | transloco }}</ng-container>
       <ng-container content>
         @for (audience of metadata().intendedAudience; track $index; let isLast = $last) {
-          {{ audience.value | translate }}{{ isLast ? '' : ',' }}
+          {{ audience.value | transloco }}{{ isLast ? '' : ',' }}
         }
       </ng-container>
     </shared-description-zone>
@@ -158,7 +158,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- ILLUSTRATIVE CONTENT -->
   @if (metadata().illustrativeContent) {
     <shared-description-zone>
-      <ng-container label>{{ 'Illustrations' | translate }}</ng-container>
+      <ng-container label>{{ 'Illustrations' | transloco }}</ng-container>
       <ng-container content>
         {{ metadata().illustrativeContent.join(', ') }}
       </ng-container>
@@ -168,10 +168,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- COLOR CONTENT -->
   @if (metadata().colorContent) {
     <shared-description-zone>
-      <ng-container label>{{ 'Colors' | translate }}</ng-container>
+      <ng-container label>{{ 'Colors' | transloco }}</ng-container>
       <ng-container content>
         @for (color of metadata().colorContent; track $index; let isLast = $last) {
-          {{ color | translate }}{{ isLast ? '' : ',' }}
+          {{ color | transloco }}{{ isLast ? '' : ',' }}
         }
       </ng-container>
     </shared-description-zone>
@@ -180,7 +180,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- SCALE -->
   @if (metadata().scale) {
     <shared-description-zone>
-      <ng-container label>{{ 'Scale' | translate }}</ng-container>
+      <ng-container label>{{ 'Scale' | transloco }}</ng-container>
       <ng-container content>
         <ul class="ui:list-none">
           @for (scale of metadata().scale; track $index) {
@@ -190,7 +190,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <span class="ui:text-muted-color">({{ ratios }})</span>
               }
               @if (scale.type) {
-                <p-tag class="ui:ml-1 ui:text-sm" [value]="scale.type | translate" severity="secondary" />
+                <p-tag class="ui:ml-1 ui:text-sm" [value]="scale.type | transloco" severity="secondary" />
               }
             </li>
           }
@@ -202,7 +202,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- CARTOGRAPHIC ATTRIBUTES -->
   @if (cartographicAttributes().length > 0) {
     <shared-description-zone>
-      <ng-container label>{{ 'Cartographic data' | translate }}</ng-container>
+      <ng-container label>{{ 'Cartographic data' | transloco }}</ng-container>
       <ng-container content>
         <ul class="ui:list-none">
           @for (cartographic of cartographicAttributes(); track $index) {
@@ -220,7 +220,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 @if (cartographic.projection || cartographic.coordinates?.label) {
                   ;
                 }
-                {{ 'Equinox' | translate }}: {{ cartographic.equinox }}
+                {{ 'Equinox' | transloco }}: {{ cartographic.equinox }}
               }
             </li>
           }
@@ -232,7 +232,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- TEMPORAL COVERAGE -->
   @if (temporalCoverages().length > 0) {
     <shared-description-zone>
-      <ng-container label>{{ 'Temporal coverage' | translate }}</ng-container>
+      <ng-container label>{{ 'Temporal coverage' | transloco }}</ng-container>
       <ng-container content>
         <ul class="ui:list-none">
           @for (coverage of temporalCoverages(); track $index) {
@@ -246,7 +246,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- CLASSIFICATION -->
   @if (metadata().classification) {
     <shared-description-zone>
-      <ng-container label>{{ 'Classification' | translate }}</ng-container>
+      <ng-container label>{{ 'Classification' | transloco }}</ng-container>
       <ng-container content>
         <ul class="ui:list-none">
           @for (classification of metadata().classification; track $index) {
@@ -268,7 +268,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- USAGE AND ACCESS POLICY -->
   @if (metadata().usageAndAccessPolicy) {
     <shared-description-zone>
-      <ng-container label>{{ 'Use and access condition' | translate }}</ng-container>
+      <ng-container label>{{ 'Use and access condition' | transloco }}</ng-container>
       <ng-container content>
         <ul class="ui:list-none">
           @for (usage of metadata().usageAndAccessPolicy; track $index) {
@@ -282,21 +282,21 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- OTHER EDITION, OTHER PHYSICAL FORMAT, HAS REPRODUCTION -->
   @if (metadata().otherEdition) {
     <shared-other-edition
-      [fieldLabel]="'Other edition' | translate"
+      [fieldLabel]="'Other edition' | transloco"
       [field]="metadata().otherEdition"
       [viewcode]="viewcode()"
       [isPublicView]="isPublicView()" />
   }
   @if (metadata().otherPhysicalFormat) {
     <shared-other-edition
-      [fieldLabel]="'Also issued as' | translate"
+      [fieldLabel]="'Also issued as' | transloco"
       [field]="metadata().otherPhysicalFormat"
       [viewcode]="viewcode()"
       [isPublicView]="isPublicView()" />
   }
   @if (metadata().hasReproduction) {
     <shared-other-edition
-      [fieldLabel]="'Reproduced as' | translate"
+      [fieldLabel]="'Reproduced as' | transloco"
       [field]="metadata().hasReproduction"
       [viewcode]="viewcode()"
       [isPublicView]="isPublicView()" />
@@ -305,7 +305,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- TITLE (KEY TITLE, ABBREVIATED TITLE, VARIANT TITLE)-->
   @for (title of titleVariants() | keyvalue; track $index) {
     <shared-description-zone>
-      <ng-container label>{{ title.key | translate | ucfirst }}</ng-container>
+      <ng-container label>{{ title.key | transloco | ucfirst }}</ng-container>
       <ng-container content>
         <ul class="ui:list-none">
           @for (value of title.value; track $index) {
@@ -319,7 +319,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- RESPONSIBILITY STATEMENT -->
   @if (metadata().ui_responsibilities) {
     <shared-description-zone>
-      <ng-container label>{{ 'Statement of responsibility' | translate }}</ng-container>
+      <ng-container label>{{ 'Statement of responsibility' | transloco }}</ng-container>
       <ng-container content>
         <ul class="ui:list-none">
           @for (responsibility of metadata().ui_responsibilities; track $index) {
@@ -333,7 +333,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- SERIES STATEMENT -->
   @if (seriesStatement().length > 0) {
     <shared-description-zone>
-      <ng-container label>{{ 'Series statement' | translate }}</ng-container>
+      <ng-container label>{{ 'Series statement' | transloco }}</ng-container>
       <ng-container content>
         <ul class="ui:list-none">
           @for (serie of seriesStatement(); track $index) {
@@ -354,7 +354,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   ) {
     @for (provision of provisionActivity; track $index) {
       <shared-description-zone>
-        <ng-container label>{{ provision.key | translate }}</ng-container>
+        <ng-container label>{{ provision.key | transloco }}</ng-container>
         <ng-container content>
           <ul class="ui:list-none">
             @for (value of provision.value; track $index; let isLast = $last) {
@@ -369,7 +369,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- PROVISION ACTIVITY ORIGINAL DATE (TYPES PRODUCTION, DIFFUSION/DISTRIBUTION, FABRICATION) -->
   @if (provisionActivityOriginalDate().length > 0) {
     <shared-description-zone>
-      <ng-container label>{{ 'Date of the original' | translate }}</ng-container>
+      <ng-container label>{{ 'Date of the original' | transloco }}</ng-container>
       <ng-container content>
         @for (provision of provisionActivityOriginalDate(); track $index; let isLast = $last) {
           {{ provision.original_date }}{{ isLast ? '' : ',' }}
@@ -382,7 +382,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   @if (provisionActivityNotes()) {
     @for (provisionNote of provisionActivityNotes() | keyvalue; track $index) {
       <shared-description-zone>
-        <ng-container label>{{ provisionNote.key | translate }} ({{ 'Note' | translate }})</ng-container>
+        <ng-container label>{{ provisionNote.key | transloco }} ({{ 'Note' | transloco }})</ng-container>
         <ng-container content>
           <ul class="ui:list-none">
             @for (note of provisionNote.value; track $index) {
@@ -397,7 +397,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- COPYRIGHT DATE -->
   @if (metadata().copyrightDate) {
     <shared-description-zone>
-      <ng-container label>{{ 'Copyright date' | translate }}</ng-container>
+      <ng-container label>{{ 'Copyright date' | transloco }}</ng-container>
       <ng-container content>
         {{ metadata().copyrightDate.join(', ') }}
       </ng-container>
@@ -407,7 +407,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- SEQUENCE NUMBERING -->
   @if (metadata().sequence_numbering) {
     <shared-description-zone>
-      <ng-container label>{{ 'Numbering' | translate }}</ng-container>
+      <ng-container label>{{ 'Numbering' | transloco }}</ng-container>
       <ng-container content>
         {{ metadata().sequence_numbering }}
       </ng-container>
@@ -417,7 +417,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- DIMENSIONS -->
   @if (metadata().dimensions) {
     <shared-description-zone>
-      <ng-container label>{{ 'Dimensions' | translate }}</ng-container>
+      <ng-container label>{{ 'Dimensions' | transloco }}</ng-container>
       <ng-container content>
         {{ metadata().dimensions.join(', ') }}
       </ng-container>
@@ -427,7 +427,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- BOOK FORMAT -->
   @if (metadata().bookFormat) {
     <shared-description-zone>
-      <ng-container label>{{ 'Format' | translate }}</ng-container>
+      <ng-container label>{{ 'Format' | transloco }}</ng-container>
       <ng-container content>
         {{ metadata().bookFormat.join(', ') }}
       </ng-container>
@@ -437,10 +437,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- PRODUCTION METHOD -->
   @if (metadata().productionMethod) {
     <shared-description-zone>
-      <ng-container label>{{ 'Production method' | translate }}</ng-container>
+      <ng-container label>{{ 'Production method' | transloco }}</ng-container>
       <ng-container content>
         @for (method of metadata().productionMethod; track $index; let isLast = $last) {
-          {{ method | translate }}{{ isLast ? '' : ',' }}
+          {{ method | transloco }}{{ isLast ? '' : ',' }}
         }
       </ng-container>
     </shared-description-zone>
@@ -450,7 +450,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   @if (notesExceptGeneral()) {
     @for (noteType of notesExceptGeneral() | keyvalue; track $index) {
       <shared-description-zone>
-        <ng-container label>{{ noteType.key | translate | ucfirst }}</ng-container>
+        <ng-container label>{{ noteType.key | transloco | ucfirst }}</ng-container>
         <ng-container content>
           <ul class="ui:list-none">
             @for (note of noteType.value; track $index) {
@@ -465,7 +465,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- SUPPLEMENTARY CONTENT -->
   @if (metadata().supplementaryContent) {
     <shared-description-zone>
-      <ng-container label>{{ 'Supplementary content' | translate }}</ng-container>
+      <ng-container label>{{ 'Supplementary content' | transloco }}</ng-container>
       <ng-container content>
         <ul class="ui:list-none">
           @for (sup of metadata().supplementaryContent; track $index) {
@@ -479,7 +479,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- ACQUISITION TERMS -->
   @if (metadata().acquisitionTerms) {
     <shared-description-zone>
-      <ng-container label>{{ 'Terms of availability' | translate }}</ng-container>
+      <ng-container label>{{ 'Terms of availability' | transloco }}</ng-container>
       <ng-container content>
         <ul class="ui:list-none">
           @for (term of metadata().acquisitionTerms; track $index) {
@@ -493,7 +493,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- IDENTIFIED BY -->
   @if (identifiedBy().length > 0) {
     <shared-description-zone>
-      <ng-container label>{{ 'Identifier' | translate }}</ng-container>
+      <ng-container label>{{ 'Identifier' | transloco }}</ng-container>
       <ng-container content>
         <ul class="ui:list-none">
           @for (identifier of identifiedBy(); track $index; let i = $index) {
@@ -508,7 +508,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               }
               <p-tag
                 class="ui:ml-1 ui:uppercase ui:text-sm"
-                [value]="identifier.type | translate"
+                [value]="identifier.type | transloco"
                 severity="secondary" />
             </li>
           }
@@ -522,7 +522,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- CONTENT MEDIA CARRIER -->
   @if (contentMediaCarriers()) {
     <shared-description-zone>
-      <ng-container label>{{ 'Carrier and content type' | translate }}</ng-container>
+      <ng-container label>{{ 'Carrier and content type' | transloco }}</ng-container>
       <ng-container content>{{ contentMediaCarriers() }}</ng-container>
     </shared-description-zone>
   }
@@ -530,9 +530,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- ISSUANCE -->
   @if (metadata().issuance) {
     <shared-description-zone>
-      <ng-container label>{{ 'Mode of issuance' | translate }}</ng-container>
+      <ng-container label>{{ 'Mode of issuance' | transloco }}</ng-container>
       <ng-container content>
-        {{ metadata().issuance.main_type | translate }} / {{ metadata().issuance.subtype | translate }}
+        {{ metadata().issuance.main_type | transloco }} / {{ metadata().issuance.subtype | transloco }}
       </ng-container>
     </shared-description-zone>
   }
@@ -545,7 +545,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <!-- CATALOGUING SOURCE -->
     @if (adminMetadata?.source) {
       <shared-description-zone>
-        <ng-container label>{{ 'Cataloguing source' | translate }}</ng-container>
+        <ng-container label>{{ 'Cataloguing source' | transloco }}</ng-container>
         <ng-container content>{{ adminMetadata.source }}</ng-container>
       </shared-description-zone>
     }
@@ -553,7 +553,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <!-- DESCRIPTION MODIFIER -->
     @if (adminMetadata?.descriptionModifier) {
       <shared-description-zone>
-        <ng-container label>{{ 'Description modifier' | translate }}</ng-container>
+        <ng-container label>{{ 'Description modifier' | transloco }}</ng-container>
         <ng-container content>
           <ul class="ui:list-none">
             @for (modifier of adminMetadata.descriptionModifier; track $index) {
@@ -567,7 +567,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <!-- LANGUAGE OF CATALOGUING -->
     @if (adminMetadata?.descriptionLanguage) {
       <shared-description-zone>
-        <ng-container label>{{ 'Language of cataloguing' | translate }}</ng-container>
+        <ng-container label>{{ 'Language of cataloguing' | transloco }}</ng-container>
         <ng-container content>
           {{ adminMetadata.descriptionLanguage | translateLanguage: currentLanguage }}
         </ng-container>
@@ -577,7 +577,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <!-- DESCRIPTION CONVENTIONS -->
     @if (adminMetadata?.descriptionConventions) {
       <shared-description-zone>
-        <ng-container label>{{ 'Description conventions' | translate }}</ng-container>
+        <ng-container label>{{ 'Description conventions' | transloco }}</ng-container>
         <ng-container content>
           <ul class="ui:list-none">
             @for (convention of adminMetadata.descriptionConventions; track $index) {

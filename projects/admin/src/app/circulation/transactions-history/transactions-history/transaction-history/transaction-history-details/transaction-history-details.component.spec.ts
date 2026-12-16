@@ -3,8 +3,7 @@
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Item } from '@app/admin/classes/items';
-import { provideTranslateService } from '@ngx-translate/core';
-import { RecordService } from '@rero/ng-core';
+import { provideCoreTranslateTesting, RecordService } from '@rero/ng-core';
 import { of } from 'rxjs';
 
 import { TransactionHistoryDetailsComponent } from './transaction-history-details.component';
@@ -47,7 +46,7 @@ describe('TransactionHistoryDetailsComponent', () => {
 
     await TestBed.configureTestingModule({
       imports: [TransactionHistoryDetailsComponent],
-      providers: [provideTranslateService(), { provide: RecordService, useValue: recordServiceMock }],
+      providers: [provideCoreTranslateTesting(), { provide: RecordService, useValue: recordServiceMock }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TransactionHistoryDetailsComponent);

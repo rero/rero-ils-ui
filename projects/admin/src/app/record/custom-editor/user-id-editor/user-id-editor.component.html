@@ -4,7 +4,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
 <ng-core-search-input
-  [placeholder]="'username or email' | translate"
+  [placeholder]="'username or email' | transloco"
   [searchText]="searchText"
   (searchQuery)="searchValueUpdated($event)"
   [focus]="false"
@@ -22,14 +22,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       id="user-editor-delete-button"
       (onClick)="closeDialog()"
       icon="fa-solid fa-xmark"
-      [label]="'Cancel' | translate" />
+      [label]="'Cancel' | transloco" />
     <p-button
       type="submit"
       id="user-editor-save-button"
       size="small"
       icon="fa-solid fa-floppy-disk"
       [disabled]="httpPending.isPending()"
-      [label]="'Save' | translate" />
+      [label]="'Save' | transloco" />
   </div>
   <formly-form [model]="model()" [fields]="fields" [form]="form" />
 </form>

@@ -2,13 +2,14 @@
 // SPDX-FileCopyrightText: UCLouvain
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { EntityLabelPipe } from './entity-label.pipe';
 
 describe('EntityLabelPipe', () => {
   let entityLabelPipe: EntityLabelPipe;
-  let translateService: TranslateService;
+  let transloco: TranslocoService;
 
   const entities = [
     {
@@ -38,10 +39,10 @@ describe('EntityLabelPipe', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideTranslateService(), EntityLabelPipe, TranslateService],
+      providers: [provideCoreTranslateTesting(), EntityLabelPipe, TranslocoService],
     });
     entityLabelPipe = TestBed.inject(EntityLabelPipe);
-    translateService = TestBed.inject(TranslateService);
+    transloco = TestBed.inject(TranslocoService);
   });
 
   it('create an instance', () => {
@@ -49,17 +50,17 @@ describe('EntityLabelPipe', () => {
   });
 
   it('Test normal transformation behavior', () => {
-    translateService.use('fr');
+    transloco.setActiveLang('fr');
     expect(entityLabelPipe.transform(entities[0])).toEqual('Fédération suisse de pêche');
     expect(entityLabelPipe.transform(entities[1])).toEqual('French name person');
 
-    translateService.use('en');
+    transloco.setActiveLang('en');
     expect(entityLabelPipe.transform(entities[0])).toEqual('Swiss Fishing Federation');
     expect(entityLabelPipe.transform(entities[1])).toEqual('English name person');
   });
 
   it('Test transformation behavior when translations are undefined', () => {
-    translateService.use('it');
+    transloco.setActiveLang('it');
     expect(entityLabelPipe.transform(entities[0])).toEqual('Federazione svizzera della pesca');
     expect(entityLabelPipe.transform(entities[1])).toEqual('Italian name person');
     expect(entityLabelPipe.transform(entities[2])).toEqual('Local entity');
@@ -67,7 +68,7 @@ describe('EntityLabelPipe', () => {
   });
 
   it('Test transformation behavior when language in unknown', () => {
-    translateService.use('ru');
+    transloco.setActiveLang('ru');
     expect(entityLabelPipe.transform(entities[0])).toEqual('Swiss Fishing Federation');
     expect(entityLabelPipe.transform(entities[1])).toEqual('English name person');
     expect(entityLabelPipe.transform(entities[2])).toEqual('Local entity');

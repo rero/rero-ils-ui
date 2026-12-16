@@ -9,19 +9,26 @@ import {
   provideZonelessChangeDetection,
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
+import { TranslocoService } from '@jsverse/transloco';
 import { provideLoadingBarInterceptor } from '@ngx-loading-bar/http-client';
-import { provideTranslateLoader, provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
 import { provideOptimus } from '@openng/optimus-ui/config';
 import {
   CoreConfigService,
   httpPendingInterceptor,
-  NgCoreTranslateService,
   optimusUIConfig,
+  provideCore,
   TranslateLanguageService,
   TruncateTextPipe,
+  withTranslations,
 } from '@rero/ng-core';
-import { AppTranslateLanguageService, AppTranslateLoader, AppTranslateService, MainTitlePipe } from '@rero/shared';
+import {
+  APP_LANGUAGES,
+  APP_LOCALES,
+  AppTranslateLanguageService,
+  AppTranslateLoader,
+  MainTitlePipe,
+} from '@rero/shared';
 
 import { AppConfigService } from './app-config.service';
 import { AppInitializerService } from './app-initializer.service';
@@ -33,22 +40,18 @@ export const appConfig: ApplicationConfig = {
     provideRouter(APP_ROUTES),
     provideHttpClient(withInterceptors([httpPendingInterceptor]), withInterceptorsFromDi()),
     provideLoadingBarInterceptor(),
-    provideTranslateService({
-      loader: provideTranslateLoader(AppTranslateLoader),
-    }),
+    provideCore(withTranslations({ availableLangs: APP_LANGUAGES, loader: AppTranslateLoader, locales: APP_LOCALES })),
     provideOptimus(optimusUIConfig),
     provideAppInitializer(() => {
       const appInitializerService = inject(AppInitializerService);
       return appInitializerService.load();
     }),
     { provide: CoreConfigService, useExisting: AppConfigService },
-    { provide: TranslateService, useExisting: NgCoreTranslateService },
-    { provide: NgCoreTranslateService, useExisting: AppTranslateService },
     { provide: TranslateLanguageService, useExisting: AppTranslateLanguageService },
     {
       provide: LOCALE_ID,
-      useFactory: (translate: TranslateService) => translate.getCurrentLang(),
-      deps: [TranslateService],
+      useFactory: (transloco: TranslocoService) => transloco.getActiveLang(),
+      deps: [TranslocoService],
     },
     MainTitlePipe,
     TruncateTextPipe,

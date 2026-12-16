@@ -3,7 +3,7 @@
 
 import { Pipe, PipeTransform } from '@angular/core';
 import { isScanItemMetadata, TransactionRecord } from '@app/admin/circulation/model/circulation.model';
-import { _ } from '@ngx-translate/core';
+import { _ } from '@rero/ng-core';
 
 export type TransactionStatus = {
   label: string;

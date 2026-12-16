@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { Routes, UrlSegment } from '@angular/router';
-import { _ } from '@ngx-translate/core';
-import { RecordSearchPageComponent } from '@rero/ng-core';
+import { _, RecordSearchPageComponent } from '@rero/ng-core';
 import { of } from 'rxjs';
 
 import { MigrationDataBriefComponent as ConversionMigrationDataComponent } from './conversion/record/brief-view/migration-data/migration-data.component';

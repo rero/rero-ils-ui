@@ -6,7 +6,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <form class="ui:flex ui:flex-col ui:gap-2" [formGroup]="form" (ngSubmit)="onSubmit(model)">
     <!-- FORM HEADER :: title and action buttons -->
     <section class="ui:flex ui:gap-2 ui:justify-between ui:items-center">
-      <h1>{{ 'Receipt' | translate }}</h1>
+      <h1>{{ 'Receipt' | transloco }}</h1>
       <div class="ui:flex ui:gap-1">
         <p-button
           outlined
@@ -14,13 +14,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           size="small"
           (onClick)="redirectToOrder()"
           icon="fa-solid fa-xmark"
-          [label]="'Cancel' | translate" />
+          [label]="'Cancel' | transloco" />
         <p-button
           type="submit"
           size="small"
           [disabled]="!form.valid || httpPending.isPending()"
           [icon]="httpPending.isPending() ? 'fa-solid fa-spinner fa-pulse' : 'fa-solid fa-floppy-disk'"
-          [label]="'Save' | translate" />
+          [label]="'Save' | transloco" />
       </div>
     </section>
 

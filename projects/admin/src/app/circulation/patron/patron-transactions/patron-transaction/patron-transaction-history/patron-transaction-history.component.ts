@@ -4,7 +4,7 @@ import { AsyncPipe, CurrencyPipe, NgClass } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 import { PatronTransactionEventType } from '@app/admin/classes/patron-transaction';
 import { PatronNamePipe } from '@app/admin/pipe/patron-name.pipe';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
 import { Timeline } from '@openng/optimus-ui/timeline';
@@ -24,11 +24,11 @@ import { AppStore } from '@rero/shared';
     DateTranslatePipe,
     GetRecordPipe,
     PatronNamePipe,
-    TranslatePipe,
+    TranslocoPipe,
   ],
 })
 export class PatronTransactionHistoryComponent {
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private appStore = inject(AppStore);
 
   events = input.required<any[]>();
@@ -41,8 +41,8 @@ export class PatronTransactionHistoryComponent {
 
   eventLabel(event: any): string {
     return event.subtype
-      ? `${this.translateService.instant(event.type.toString())} [${this.translateService.instant(event.subtype)}]`
-      : this.translateService.instant(event.type.toString());
+      ? `${this.transloco.translate(event.type.toString())} [${this.transloco.translate(event.subtype)}]`
+      : this.transloco.translate(event.type.toString());
   }
 
   tagSeverity(event: any) {

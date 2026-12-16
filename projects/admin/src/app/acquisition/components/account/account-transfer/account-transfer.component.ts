@@ -7,7 +7,7 @@ import { Component, computed, effect, inject, signal, untracked } from '@angular
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule, ReactiveFormsModule, UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -37,7 +37,7 @@ import { orderAccountsAsTree } from '../../../utils/account';
     AsyncPipe,
     CurrencyPipe,
     GetRecordPipe,
-    TranslatePipe,
+    TranslocoPipe,
     SelectModule,
     CardModule,
     RadioButtonModule,
@@ -49,7 +49,7 @@ import { orderAccountsAsTree } from '../../../utils/account';
 export class AccountTransferComponent {
   private acqAccountApiService = inject(AcqAccountApiService);
   private formBuilder = inject(UntypedFormBuilder);
-  private translateService = inject(TranslateService);
+  private transloco = inject(TranslocoService);
   private router = inject(Router);
   private appStore = inject(AppStore);
   private messageService = inject(MessageService);
@@ -119,7 +119,7 @@ export class AccountTransferComponent {
   get currencySymbol(): string {
     const org = this.organisation();
     if (!org) return '';
-    return Tools.currencySymbol(this.translateService.getCurrentLang(), org.default_currency);
+    return Tools.currencySymbol(this.transloco.getActiveLang(), org.default_currency);
   }
 
   // PUBLIC FUNCTIONS ===========================================================
@@ -134,8 +134,8 @@ export class AccountTransferComponent {
         next: () => {
           this.messageService.add({
             severity: 'success',
-            summary: this.translateService.instant('Account'),
-            detail: this.translateService.instant('Fund transfer successful!'),
+            summary: this.transloco.translate('Account'),
+            detail: this.transloco.translate('Fund transfer successful!'),
             life: CONFIG.MESSAGE_LIFE,
           });
           this.router.navigate(['/', 'acquisition', 'accounts']);
@@ -143,8 +143,8 @@ export class AccountTransferComponent {
         error: (err) =>
           this.messageService.add({
             severity: 'error',
-            summary: this.translateService.instant('Account'),
-            detail: this.translateService.instant(err.error.message),
+            summary: this.transloco.translate('Account'),
+            detail: this.transloco.translate(err.error.message),
             sticky: true,
             closable: true,
           }),

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { KeyExistsPipe } from '@rero/shared';
 
 import { RecordMaskedComponent } from './record-masked.component';
@@ -34,7 +34,7 @@ describe('MaskedComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [RecordMaskedComponent, KeyExistsPipe],
-      providers: [provideTranslateService()],
+      providers: [provideCoreTranslateTesting()],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
     }).compileComponents();
   });

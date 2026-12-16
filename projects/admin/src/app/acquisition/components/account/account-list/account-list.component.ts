@@ -10,7 +10,7 @@ import { AcqAccountApiService } from '@app/admin/acquisition/api/acq-account-api
 import { IAcqAccount } from '@app/admin/acquisition/classes/account';
 import { exportFormats } from '@app/admin/acquisition/routes/accounts-route';
 import { RecordPermissionService } from '@app/admin/service/record-permission.service';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { TreeNode, TreeTableNode } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -35,7 +35,7 @@ import { AccountAvailableAmountPipe } from '../../../pipes/account-available-amo
     TreeTableModule,
     CurrencyPipe,
     Nl2brPipe,
-    TranslatePipe,
+    TranslocoPipe,
     AccountAvailableAmountPipe,
     TooltipModule,
   ],
@@ -44,7 +44,7 @@ export class AccountListComponent {
   private appStore = inject(AppStore);
   private acqAccountApiService: AcqAccountApiService = inject(AcqAccountApiService);
   private apiService: ApiService = inject(ApiService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private recordPermissionService: RecordPermissionService = inject(RecordPermissionService);
   private recordUiService = inject(RecordUiService);
 
@@ -93,8 +93,8 @@ export class AccountListComponent {
   /** Get a message containing the reasons why record list cannot be exported */
   get exportInfoMessage(): string {
     return this.rootAccounts().length === 0
-      ? this.translateService.instant('Result list is empty.')
-      : this.translateService.instant('Too many items. Should be less than {{max}}.', {
+      ? this.transloco.translate('Result list is empty.')
+      : this.transloco.translate('Too many items. Should be less than {{max}}.', {
           max: RecordService.MAX_REST_RESULTS_SIZE,
         });
   }

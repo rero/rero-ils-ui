@@ -11,7 +11,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           {{ t.creation_date | dateTranslate: 'shortDate' }}
         </div>
       </div>
-      <div class="ui:col-span-2">{{ t.type | translate }}</div>
+      <div class="ui:col-span-2">{{ t.type | transloco }}</div>
       <div class="ui:col-span-2">
         @if (t.library) {
           <span>{{ t.library.pid | getRecord: 'libraries' : 'field' : 'name' | async }}</span>
@@ -28,7 +28,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <div class="ui:col-span-2 ui:flex ui:justify-end">
         @if (t.status === patronTransactionStatus.OPEN) {
           <p-select
-            [placeholder]="'Action' | translate"
+            [placeholder]="'Action' | transloco"
             [options]="menuItems()"
             [ngModel]="menuSelectedAction()"
             (ngModelChange)="menuSelectedAction.set($event)"
@@ -41,7 +41,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <div class="ui:grid ui:grid-cols-12">
         <div class="ui:col-start-3 ui:col-span-9 ui:mt-2">
           <!-- Transaction detail -->
-          <h6>{{ 'Details' | translate }}</h6>
+          <h6>{{ 'Details' | transloco }}</h6>
           <section class="ui:mb-4">
             @switch (t.type) {
               @case ('overdue') {
@@ -53,7 +53,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             }
           </section>
           <!-- Transaction history -->
-          <h6>{{ 'Transaction history' | translate }}</h6>
+          <h6>{{ 'Transaction history' | transloco }}</h6>
           <admin-patron-transaction-history [events]="t.get_events()" />
         </div>
       </div>

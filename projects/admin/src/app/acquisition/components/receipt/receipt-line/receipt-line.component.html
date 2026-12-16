@@ -11,7 +11,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <shared-document-brief-view [record]="doc.metadata" />
         } @else if (document().notFound) {
           <span class="ui:text-muted-color"
-            ><i class="fa-solid fa-triangle-exclamation"></i>&nbsp;{{ 'Unknown document' | translate }} (pid
+            ><i class="fa-solid fa-triangle-exclamation"></i>&nbsp;{{ 'Unknown document' | transloco }} (pid
             {{ line().document?.pid }})</span
           >
         }
@@ -33,13 +33,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <div class="ui:col-span-2 ui:flex ui:gap-1 ui:justify-end">
         @if (permissions().update?.can) {
           <shared-action-button
-            [title]="'Edit' | translate"
+            [title]="'Edit' | transloco"
             [class]="'btn-outline-primary mr-1'"
             [routerLink]="['/acquisition', 'records', 'acq_receipt_lines', 'edit', line().pid]"
             icon="fa-solid fa-pen" />
         }
         <shared-action-button
-          [title]="'Delete' | translate"
+          [title]="'Delete' | transloco"
           [class]="'btn-outline-danger'"
           severity="danger"
           [message]="deleteInfoMessage"

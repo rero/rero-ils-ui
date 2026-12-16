@@ -3,14 +3,14 @@
 
 import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { HoldingsApiService } from '@app/public-search/api/holdings-api.service';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ButtonDirective } from '@openng/optimus-ui/button';
 import { Card } from '@openng/optimus-ui/card';
 
 @Component({
   selector: 'public-search-electronic-holdings',
   templateUrl: './electronic-holdings.component.html',
-  imports: [TranslatePipe, Card, ButtonDirective],
+  imports: [TranslocoPipe, Card, ButtonDirective],
 })
 export class ElectronicHoldingsComponent implements OnInit {
   private holdingsApiService: HoldingsApiService = inject(HoldingsApiService);

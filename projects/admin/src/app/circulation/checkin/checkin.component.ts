@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { _, TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { DialogService, DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
-import { CONFIG, RecordService, SearchInputComponent } from '@rero/ng-core';
+import { _, CONFIG, RecordService, SearchInputComponent } from '@rero/ng-core';
 import { AppStore, ItemStatus, User } from '@rero/shared';
 import { forkJoin } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -22,7 +22,7 @@ import { CheckinActionComponent } from './checkin-action/checkin-action.componen
 @Component({
   selector: 'admin-circulation-checkout',
   templateUrl: './checkin.component.html',
-  imports: [SearchInputComponent, CardComponent, ItemsListComponent, TranslatePipe, TransactionsHistoryDialogComponent],
+  imports: [SearchInputComponent, CardComponent, ItemsListComponent, TranslocoPipe, TransactionsHistoryDialogComponent],
 })
 export class CheckinComponent {
   private messageService: MessageService = inject(MessageService);
@@ -31,7 +31,7 @@ export class CheckinComponent {
   private recordService: RecordService = inject(RecordService);
   private itemsService: ItemsService = inject(ItemsService);
   private router: Router = inject(Router);
-  private translate: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private patronService: PatronService = inject(PatronService);
 
   constructor() {
@@ -74,8 +74,8 @@ export class CheckinComponent {
         if (item === null) {
           this.messageService.add({
             severity: 'error',
-            summary: this.translate.instant('Checkin'),
-            detail: this.translate.instant('Item or patron not found!'),
+            summary: this.transloco.translate('Checkin'),
+            detail: this.transloco.translate('Item or patron not found!'),
             sticky: true,
             closable: true,
           });
@@ -88,7 +88,7 @@ export class CheckinComponent {
             item.notes = [];
           }
           item.notes.push({
-            content: this.translate.instant('Temporary item type removed: {{ name }}', {
+            content: this.transloco.translate('Temporary item type removed: {{ name }}', {
               name: item.removed_temporary_item_type.name,
             }),
             type: ItemNoteType.API,
@@ -97,8 +97,8 @@ export class CheckinComponent {
         if (item.hasRequests) {
           this.messageService.add({
             severity: 'warn',
-            summary: this.translate.instant('Checkin'),
-            detail: this.translate.instant('The item contains requests'),
+            summary: this.transloco.translate('Checkin'),
+            detail: this.transloco.translate('The item contains requests'),
             life: CONFIG.MESSAGE_LIFE,
           });
         }
@@ -106,8 +106,8 @@ export class CheckinComponent {
           case ItemAction.return_missing:
             this.messageService.add({
               severity: 'warn',
-              summary: this.translate.instant('Checkin'),
-              detail: this.translate.instant('The item has been returned from missing'),
+              summary: this.transloco.translate('Checkin'),
+              detail: this.transloco.translate('The item has been returned from missing'),
               life: CONFIG.MESSAGE_LIFE,
             });
             break;
@@ -120,8 +120,8 @@ export class CheckinComponent {
               const destination = item.loan.item_destination.library_name;
               this.messageService.add({
                 severity: 'warn',
-                summary: this.translate.instant('Checkin'),
-                detail: this.translate.instant('The item is in transit to {{ destination }}', { destination }),
+                summary: this.transloco.translate('Checkin'),
+                detail: this.transloco.translate('The item is in transit to {{ destination }}', { destination }),
                 life: CONFIG.MESSAGE_LIFE,
               });
             }
@@ -157,7 +157,7 @@ export class CheckinComponent {
             // Add note about removed temporary item type if applicable
             if (error.error?.removed_temporary_item_type) {
               item.notes.push({
-                content: this.translate.instant('Temporary item type removed: {{ name }}', {
+                content: this.transloco.translate('Temporary item type removed: {{ name }}', {
                   name: error.error.removed_temporary_item_type.name,
                 }),
                 type: ItemNoteType.API,
@@ -171,7 +171,7 @@ export class CheckinComponent {
         } else if (error.error) {
           this.messageService.add({
             severity: 'warn',
-            summary: this.translate.instant('Checkin'),
+            summary: this.transloco.translate('Checkin'),
             detail: error.error.message,
             life: CONFIG.MESSAGE_LIFE,
           });
@@ -193,7 +193,7 @@ export class CheckinComponent {
         error: (error) =>
           this.messageService.add({
             severity: 'error',
-            summary: this.translate.instant('Checkin'),
+            summary: this.transloco.translate('Checkin'),
             detail: error.message,
             sticky: true,
             closable: true,
@@ -222,22 +222,22 @@ export class CheckinComponent {
         if (patron.total === 0 && item.total === 0) {
           this.messageService.add({
             severity: 'warn',
-            summary: this.translate.instant('Checkin'),
-            detail: this.translate.instant('Item or patron not found!'),
+            summary: this.transloco.translate('Checkin'),
+            detail: this.transloco.translate('Item or patron not found!'),
             life: CONFIG.MESSAGE_LIFE,
           });
         }
         if (patron.total > 1 && item.total === 0) {
           this.messageService.add({
             severity: 'warn',
-            summary: this.translate.instant('Checkin'),
-            detail: this.translate.instant('Found more than one patron.'),
+            summary: this.transloco.translate('Checkin'),
+            detail: this.transloco.translate('Found more than one patron.'),
             life: CONFIG.MESSAGE_LIFE,
           });
         }
         if (patron.total === 1 && item.total === 1) {
           const ref: DynamicDialogRef = this.dialogService.open(CheckinActionComponent, {
-            header: this.translate.instant('Circulation action'),
+            header: this.transloco.translate('Circulation action'),
             modal: true,
             focusOnShow: false,
             closable: true,
@@ -265,8 +265,8 @@ export class CheckinComponent {
           if (this.items().find((it: Item) => it.barcode === barcode)) {
             this.messageService.add({
               severity: 'warn',
-              summary: this.translate.instant('Checkin'),
-              detail: this.translate.instant('The item is already in the list.'),
+              summary: this.transloco.translate('Checkin'),
+              detail: this.transloco.translate('The item is already in the list.'),
               life: CONFIG.MESSAGE_LIFE,
             });
             this._resetSearchInput();
@@ -280,7 +280,7 @@ export class CheckinComponent {
       error: (error) =>
         this.messageService.add({
           severity: 'error',
-          summary: this.translate.instant('Checkin'),
+          summary: this.transloco.translate('Checkin'),
           detail: error.message,
           sticky: true,
           closable: true,
@@ -304,7 +304,7 @@ export class CheckinComponent {
         message.push('<br/>');
       }
       message.push(
-        this.translate.instant('Temporary item type removed: {{ name }}', {
+        this.transloco.translate('Temporary item type removed: {{ name }}', {
           name: item.removed_temporary_item_type.name,
         }),
       );
@@ -322,7 +322,7 @@ export class CheckinComponent {
     if (message.length > 0) {
       this.messageService.add({
         severity: 'warn',
-        summary: this.translate.instant('Checkin'),
+        summary: this.transloco.translate('Checkin'),
         detail: message.join(''),
         life: CONFIG.MESSAGE_LIFE,
       });
@@ -338,19 +338,19 @@ export class CheckinComponent {
     // get the error message from the raised error. This will be the Toast message core.
     let message =
       Object.hasOwn(error, 'error') && Object.hasOwn(error.error, 'message') ? error.error.message : error.message;
-    message = this.translate.instant(message);
-    message += `<br/>${this.translate.instant('Status')}: ${this.translate.instant(item.status.toString())}`;
+    message = this.transloco.translate(message);
+    message += `<br/>${this.transloco.translate('Status')}: ${this.transloco.translate(item.status.toString())}`;
     if (item.status === ItemStatus.IN_TRANSIT && item.loan && item.loan.item_destination) {
       const { library_name } = item.loan.item_destination;
-      message += ` (${this.translate.instant('to')} ${library_name})`;
+      message += ` (${this.transloco.translate('to')} ${library_name})`;
     }
     const checkinNote = item.getNote(ItemNoteType.CHECKIN);
     if (checkinNote) {
-      message += `<br/>${this.translate.instant('Note')}: ${checkinNote.content}`;
+      message += `<br/>${this.transloco.translate('Note')}: ${checkinNote.content}`;
     }
     // Add removed temporary item type message if applicable
     if (error.error?.removed_temporary_item_type) {
-      message += `<br/>${this.translate.instant('Temporary item type removed: {{ name }}', {
+      message += `<br/>${this.transloco.translate('Temporary item type removed: {{ name }}', {
         name: error.error.removed_temporary_item_type.name,
       })}`;
     }
@@ -363,7 +363,7 @@ export class CheckinComponent {
     }
     this.messageService.add({
       severity: 'warn',
-      summary: this.translate.instant('Checkin'),
+      summary: this.transloco.translate('Checkin'),
       detail: message,
       life: CONFIG.MESSAGE_LIFE,
     });
@@ -373,15 +373,17 @@ export class CheckinComponent {
   private displayCollectionsAndTemporaryLocation(item: Item): string {
     const message = [];
     if (item.collections && item.collections.length > 0) {
-      message.push(`${this.translate.instant('This item is in exhibition/course')} "${item.collections[0]}"`);
+      message.push(`${this.transloco.translate('This item is in exhibition/course')} "${item.collections[0]}"`);
       if (item.collections.length > 1) {
-        message.push(` ${this.translate.instant('and {{ count }} other(s)', { count: item.collections.length - 1 })}`);
+        message.push(
+          ` ${this.transloco.translate('and {{ count }} other(s)', { count: item.collections.length - 1 })}`,
+        );
       }
       message.push('.');
     }
     if (item.temporary_location) {
       message.push(
-        `<br/>${this.translate.instant('This item is in temporary location')} "${item.temporary_location.name}".`,
+        `<br/>${this.transloco.translate('This item is in temporary location')} "${item.temporary_location.name}".`,
       );
     }
 
@@ -392,8 +394,8 @@ export class CheckinComponent {
     if (event) {
       this.messageService.add({
         severity: 'warn',
-        summary: this.translate.instant('Checkin'),
-        detail: this.translate.instant('The item has fees'),
+        summary: this.transloco.translate('Checkin'),
+        detail: this.transloco.translate('The item has fees'),
         life: CONFIG.MESSAGE_LIFE,
       });
     }

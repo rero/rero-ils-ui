@@ -5,7 +5,7 @@
 import { NgClass } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'admin-budgets-brief-view',
@@ -22,7 +22,7 @@ import { TranslateService } from '@ngx-translate/core';
   imports: [NgClass, RouterLink],
 })
 export class BudgetsBriefViewComponent {
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   /** The record to display */
   record = input<any>();
@@ -36,8 +36,6 @@ export class BudgetsBriefViewComponent {
    * @returns string - status
    */
   get title(): string {
-    return this.record().metadata.is_active
-      ? this.translateService.instant('Active')
-      : this.translateService.instant('Inactive');
+    return this.record().metadata.is_active ? this.transloco.translate('Active') : this.transloco.translate('Inactive');
   }
 }

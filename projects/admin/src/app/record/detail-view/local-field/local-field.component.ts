@@ -6,7 +6,7 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { LocalFieldApiService } from '@app/admin/api/local-field-api.service';
 import { RecordPermissionService } from '@app/admin/service/record-permission.service';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { AppStore, JoinPipe } from '@rero/shared';
@@ -16,7 +16,7 @@ import { catchError, map, of, switchMap, tap } from 'rxjs';
   selector: 'admin-local-field',
   templateUrl: './local-field.component.html',
   providers: [JoinPipe],
-  imports: [Bind, Button, RouterLink, TranslatePipe, JoinPipe],
+  imports: [Bind, Button, RouterLink, TranslocoPipe, JoinPipe],
 })
 export class LocalFieldComponent {
   private localFieldApiService: LocalFieldApiService = inject(LocalFieldApiService);

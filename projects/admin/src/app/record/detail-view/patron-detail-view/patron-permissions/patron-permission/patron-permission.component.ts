@@ -4,12 +4,12 @@
 import { KeyValuePipe, NgClass } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { IPatronPermission } from '@app/admin/api/permission-api.service';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'admin-patron-permission',
   templateUrl: './patron-permission.component.html',
-  imports: [NgClass, KeyValuePipe, TranslatePipe],
+  imports: [NgClass, KeyValuePipe, TranslocoPipe],
 })
 export class PatronPermissionComponent {
   // COMPONENT ATTRIBUTES =====================================================

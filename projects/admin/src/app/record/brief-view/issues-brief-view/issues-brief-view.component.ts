@@ -4,7 +4,7 @@
 import { AsyncPipe, JsonPipe, NgClass, NgPlural, NgPluralCase } from '@angular/common';
 import { Component, inject, input, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { DateTranslatePipe, GetRecordPipe, RecordUiService } from '@rero/ng-core';
 import { InheritedCallNumberComponent, IssueItemStatus, ItemHoldingsCallNumberPipe } from '@rero/shared';
 
@@ -19,7 +19,7 @@ import { InheritedCallNumberComponent, IssueItemStatus, ItemHoldingsCallNumberPi
     NgClass,
     AsyncPipe,
     JsonPipe,
-    TranslatePipe,
+    TranslocoPipe,
     DateTranslatePipe,
     GetRecordPipe,
     ItemHoldingsCallNumberPipe,

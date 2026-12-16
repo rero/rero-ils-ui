@@ -12,7 +12,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       [ngTemplateOutletContext]="{ preview, position: ['previewMessage'] }" />
   }
 
-  <h5>{{ 'Who do you want to send the message to?' | translate }}</h5>
+  <h5>{{ 'Who do you want to send the message to?' | transloco }}</h5>
 
   <!-- SUGGESTED EMAILS -->
   @if (emails().length > 0) {
@@ -20,12 +20,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <ng-template #header>
         <div class="p-panel-title">
           @if (emails().length < 2) {
-            {{ 'Suggested email address' | translate }}
+            {{ 'Suggested email address' | transloco }}
           } @else {
-            {{ 'Suggested email addresses' | translate }}
+            {{ 'Suggested email addresses' | transloco }}
           }
           <small class="ui:ml-1"
-            >(<span class="ui:italic">{{ 'Drag and drop' | translate }}</span
+            >(<span class="ui:italic">{{ 'Drag and drop' | transloco }}</span
             >)</small
           >
         </div>
@@ -45,11 +45,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   }
 
   <!-- RECIPIENTS -->
-  <p-panel [header]="'Recipients' | translate">
+  <p-panel [header]="'Recipients' | transloco">
     <div class="ui:grid ui:grid-cols-12 ui:gap-4 ui:mt-2 ui:mb-4 ui:mx-4">
       @for (type of emailTypes(); track $index) {
         <div class="ui:col-span-2" [class.field-required]="mandatoryEmailTypes().includes(type)">
-          {{ 'email_' + type | translate }}&nbsp;:
+          {{ 'email_' + type | transloco }}&nbsp;:
         </div>
         <div class="ui:col-span-10">
           <p-autocomplete
@@ -75,15 +75,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 </div>
 
 <div class="ui:flex ui:justify-end ui:gap-1 ui:mt-2">
-  <p-button severity="danger" outlined [label]="'Cancel' | translate" (onClick)="close()" aria-label="Close" />
-  <p-button [label]="'Confirm' | translate" [disabled]="!formValid() || isSending()" (onClick)="confirm()" />
+  <p-button severity="danger" outlined [label]="'Cancel' | transloco" (onClick)="close()" aria-label="Close" />
+  <p-button [label]="'Confirm' | transloco" [disabled]="!formValid() || isSending()" (onClick)="confirm()" />
 </div>
 
 <ng-template #messagePreview let-preview="preview" let-position="position">
   <p-panel>
     <ng-template #header>
       <div class="ui:grid ui:grid-flow-row ui:auto-rows-max">
-        <div class="ui:font-bold">{{ 'Message' | translate }}</div>
+        <div class="ui:font-bold">{{ 'Message' | transloco }}</div>
         <div class="ui:italic ui:text-sm">
           <ng-content [select]="position" />
         </div>

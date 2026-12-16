@@ -7,7 +7,7 @@ import { FormsModule, ReactiveFormsModule, UntypedFormBuilder, UntypedFormGroup,
 import { ActivatedRoute, Router } from '@angular/router';
 import { ItemApiService } from '@app/admin/api/item-api.service';
 import { LocationService } from '@app/admin/service/location.service';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MessageService, SelectItemGroup } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -21,7 +21,7 @@ import { map, switchMap } from 'rxjs/operators';
 @Component({
   selector: 'admin-item-switch-location',
   templateUrl: './item-switch-location.component.html',
-  imports: [FormsModule, ReactiveFormsModule, Bind, Card, Select, Button, TranslatePipe],
+  imports: [FormsModule, ReactiveFormsModule, Bind, Card, Select, Button, TranslocoPipe],
 })
 export class ItemSwitchLocationComponent implements OnInit {
   private formBuilder: UntypedFormBuilder = inject(UntypedFormBuilder);
@@ -30,7 +30,7 @@ export class ItemSwitchLocationComponent implements OnInit {
   private itemApiService: ItemApiService = inject(ItemApiService);
   private recordService: RecordService = inject(RecordService);
   private locationService: LocationService = inject(LocationService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private appStore = inject(AppStore);
   private messageService: MessageService = inject(MessageService);
   readonly httpPending = inject(HttpPendingService);
@@ -100,7 +100,7 @@ export class ItemSwitchLocationComponent implements OnInit {
       error: (err: Error) =>
         this.messageService.add({
           severity: 'error',
-          summary: this.translateService.instant('Locations'),
+          summary: this.transloco.translate('Locations'),
           detail: err.title,
           sticky: true,
           closable: true,

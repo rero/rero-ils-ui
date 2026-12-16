@@ -4,7 +4,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { HotkeysService } from '@ngneat/hotkeys';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { KeyboardShortcutsService } from './keyboard-shortcuts.service';
 
@@ -14,7 +14,7 @@ describe('KeyboardShortcutsService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideTranslateService(), KeyboardShortcutsService, HotkeysService, Router],
+      providers: [provideCoreTranslateTesting(), KeyboardShortcutsService, HotkeysService, Router],
     });
 
     service = TestBed.inject(KeyboardShortcutsService);

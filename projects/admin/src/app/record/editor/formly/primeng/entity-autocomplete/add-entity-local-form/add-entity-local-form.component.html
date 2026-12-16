@@ -12,12 +12,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         severity="danger"
         [outlined]="true"
         icon="fa-solid fa-xmark"
-        [label]="'Cancel' | translate"
+        [label]="'Cancel' | transloco"
         (onClick)="closeDialog()" />
       <p-button
         type="submit"
         icon="fa-solid fa-floppy-disk"
-        [label]="'Save' | translate"
+        [label]="'Save' | transloco"
         [disabled]="httpPending.isPending()" />
     </div>
   </form>

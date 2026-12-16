@@ -22,7 +22,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             {{ issue().metadata.enumerationAndChronology }}
           </a>
           @if (issue().new_issue) {
-            <p-tag severity="info" [value]="'New' | translate" />
+            <p-tag severity="info" [value]="'New' | transloco" />
           }
           @if (issue().metadata.notes) {
             <i class="fa-regular fa-note-sticky text-warning"></i>
@@ -44,38 +44,38 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 <dt></dt>
                 <dd class="text-error">
                   <i class="fa-solid fa-eye-slash"></i>&nbsp;
-                  {{ 'This issue has been marked as masked' | translate }}
+                  {{ 'This issue has been marked as masked' | transloco }}
                 </dd>
               }
-              <dt>{{ 'Status' | translate }}</dt>
+              <dt>{{ 'Status' | transloco }}</dt>
               <dd>
                 <i [class]="getIcon(true)"></i>&nbsp;
-                {{ issue().metadata.issue.status | translate }}
+                {{ issue().metadata.issue.status | transloco }}
                 <span class="ui:text-sm ui:text-muted-color">
-                  ({{ 'Assigned on' | translate }} {{ issue().metadata.issue.status_date | dateTranslate }})
+                  ({{ 'Assigned on' | transloco }} {{ issue().metadata.issue.status_date | dateTranslate }})
                 </span>
               </dd>
               @if (issue().metadata.issue.sort_date) {
-                <dt>{{ 'Sorting date' | translate }}</dt>
+                <dt>{{ 'Sorting date' | transloco }}</dt>
                 <dd>{{ issue().metadata.issue.sort_date | dateTranslate }}</dd>
               }
-              <dt>{{ 'Expected date' | translate }}</dt>
+              <dt>{{ 'Expected date' | transloco }}</dt>
               <dd>{{ issue().metadata.issue.expected_date | dateTranslate }}</dd>
               @if (issue().metadata.issue.status === issueItemStatusRef.RECEIVED) {
-                <dt>{{ 'Received date' | translate }}</dt>
+                <dt>{{ 'Received date' | transloco }}</dt>
                 <dd>{{ issue().metadata.issue.received_date | dateTranslate }}</dd>
               }
               @if (issue().metadata?.issue?.claims?.counter > 0) {
                 <dt>
                   <span [ngPlural]="issue().metadata.issue.claims.counter">
-                    <ng-template ngPluralCase="=1">{{ 'Claim' | translate }}</ng-template>
-                    <ng-template ngPluralCase="other">{{ 'Claims' | translate }}</ng-template>
+                    <ng-template ngPluralCase="=1">{{ 'Claim' | transloco }}</ng-template>
+                    <ng-template ngPluralCase="other">{{ 'Claims' | transloco }}</ng-template>
                   </span>
                 </dt>
                 <dd>
                   {{ issue().metadata.issue.claims.counter }}
                   <span class="ui:text-sm ui:text-muted-color">
-                    ({{ 'last claim' | translate }}: {{ claimLastDate | dateTranslate: 'short' }})
+                    ({{ 'last claim' | transloco }}: {{ claimLastDate | dateTranslate: 'short' }})
                   </span>
                 </dd>
               }
@@ -91,7 +91,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <p-button
             icon="fa-solid fa-bell-concierge"
             size="small"
-            [title]="'Claim' | translate"
+            [title]="'Claim' | transloco"
             outlined
             (onClick)="openClaimEmailDialog()" />
         }
@@ -99,7 +99,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <p-button
           icon="fa-solid fa-pencil"
           size="small"
-          [title]="'Edit' | translate"
+          [title]="'Edit' | transloco"
           outlined
           [routerLink]="['/records', 'items', 'edit', issue().metadata.pid]"
           [queryParams]="{ redirectTo: 'records/holdings/detail/' + holding().metadata.pid }" />
@@ -111,7 +111,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         size="small"
         icon="fa-solid fa-trash-can"
         severity="danger"
-        [title]="'Delete' | translate"
+        [title]="'Delete' | transloco"
         outlined
         [pTooltip]="tooltipContent"
         tooltipPosition="top"

@@ -4,7 +4,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { DocumentRecord } from '@app/admin/circulation/model/circulation.model';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { TransactionHistoryDocumentComponent } from './transaction-history-document.component';
 
@@ -15,7 +15,7 @@ describe('TransactionHistoryDocumentComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [TransactionHistoryDocumentComponent],
-      providers: [provideTranslateService(), provideRouter([])],
+      providers: [provideCoreTranslateTesting(), provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(TransactionHistoryDocumentComponent);

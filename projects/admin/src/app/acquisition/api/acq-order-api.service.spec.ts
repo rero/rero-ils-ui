@@ -5,9 +5,8 @@ import { HttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { Notification, NotificationType } from '@app/admin/classes/notification';
 import { IPreview } from '@app/admin/shared/preview-email/IPreviewInterface';
-import { provideTranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
-import { RecordService, RecordUiService } from '@rero/ng-core';
+import { provideCoreTranslateTesting, RecordService, RecordUiService } from '@rero/ng-core';
 import { apiResponse } from '@rero/shared';
 import { of } from 'rxjs';
 
@@ -126,7 +125,7 @@ describe('AcqOrderApiService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         AcqOrderApiService,
         ConfirmationService,
         MessageService,

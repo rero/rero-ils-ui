@@ -10,9 +10,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       [text]="true"
       severity="secondary"
       [routerLink]="['/records', 'holdings', 'detail', record()?.metadata.holding.pid]"
-      [label]="'Back to parent holding' | translate" />
+      [label]="'Back to parent holding' | transloco" />
   }
-  <h1>{{ 'Barcode' | translate }} {{ record()?.metadata.barcode }}</h1>
+  <h1>{{ 'Barcode' | transloco }} {{ record()?.metadata.barcode }}</h1>
   <section class="ui:mt-4">
     @if (record()?.metadata._masked) {
       <admin-record-masked [record]="record()" [withLabel]="true" />
@@ -21,7 +21,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <!-- INHERITED CALL NUMBER -->
       @if (record() | itemHoldingsCallNumber | async; as callNumber) {
         @if ((callNumber | json) !== ({ first: {}, second: {} } | json)) {
-          <dt>{{ 'Call number' | translate }}</dt>
+          <dt>{{ 'Call number' | transloco }}</dt>
           <dd>
             <shared-inherited-call-number [item]="record()" context="first" />
           </dd>
@@ -29,17 +29,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       }
       <!-- SECOND CALL NUMBER -->
       @if (record()?.metadata.second_call_number) {
-        <dt>{{ 'Second call number' | translate }}</dt>
+        <dt>{{ 'Second call number' | transloco }}</dt>
         <dd>{{ record()?.metadata.second_call_number }}</dd>
       }
       <!-- ENUMERATION AND CHRONOLOGY / UNIT -->
       @if (record()?.metadata.enumerationAndChronology) {
-        <dt>{{ 'Unit' | translate }}</dt>
+        <dt>{{ 'Unit' | transloco }}</dt>
         <dd>{{ record()?.metadata.enumerationAndChronology }}</dd>
       }
       <!-- ITEM TYPE -->
       @let defaultItty = record()?.metadata.item_type.pid | getRecord: 'item_types' : 'field' : 'name' | async;
-      <dt>{{ 'Type' | translate }}</dt>
+      <dt>{{ 'Type' | transloco }}</dt>
       <dd>
         @if (hasTemporaryItemType()) {
           <del class="text-error">{{ defaultItty }}</del>
@@ -57,7 +57,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         }
       </dd>
       <!-- DOCUMENT -->
-      <dt>{{ 'Document' | translate }}</dt>
+      <dt>{{ 'Document' | transloco }}</dt>
       <dd>
         <a [routerLink]="['/records', 'documents', 'detail', record()?.metadata.document.pid]">
           {{ record()?.metadata.document.pid | getRecord: 'documents' : 'field' : 'title' | async | mainTitle }}
@@ -65,25 +65,25 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       </dd>
       <!-- LIBRARY -->
       @if (location()) {
-        <dt>{{ 'Library' | translate }}</dt>
+        <dt>{{ 'Library' | transloco }}</dt>
         <dd>
           {{ location().metadata.library.pid | getRecord: 'libraries' : 'field' : 'name' | async }}
         </dd>
       }
       <!-- LOCATION -->
       @if (location()) {
-        <dt>{{ 'Location' | translate }}</dt>
+        <dt>{{ 'Location' | transloco }}</dt>
         <dd>{{ location().metadata.name }}</dd>
       }
       <!-- TEMPORARY LOCATION -->
       @if (record()?.metadata.temporary_location) {
-        <dt>{{ 'Temporary location' | translate }}</dt>
+        <dt>{{ 'Temporary location' | transloco }}</dt>
         <dd>{{ record()?.metadata.temporary_location.pid | getRecord: 'locations' : 'field' : 'name' | async }}</dd>
       }
       <!-- ITEM IN COLLECTION -->
       @if (record()?.metadata.pid | itemInCollection | async; as collections) {
         @if (collections.length > 0) {
-          <dt>{{ 'Exhibition/course' | translate }}</dt>
+          <dt>{{ 'Exhibition/course' | transloco }}</dt>
           <dd>
             @for (collection of collections; track $any(collection).metadata.pid; let last = $last) {
               <a [routerLink]="['/records', 'collections', 'detail', $any(collection).metadata.pid]">{{
@@ -95,12 +95,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         }
       }
       <!-- AVAILABILITY -->
-      <dt>{{ 'Availability' | translate }}</dt>
+      <dt>{{ 'Availability' | transloco }}</dt>
       <dd>
         <shared-availability recordType="item" [record]="record()" [apiService]="itemApiService" />
       </dd>
       <!-- ACQUISITION -->
-      <dt>{{ 'New acquisition' | translate }}</dt>
+      <dt>{{ 'New acquisition' | transloco }}</dt>
       <dd>
         <i
           [ngClass]="
@@ -114,17 +114,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       </dd>
       <!-- PRICE -->
       @if (record()?.metadata | keyExists: 'price') {
-        <dt>{{ 'Price' | translate }}</dt>
+        <dt>{{ 'Price' | transloco }}</dt>
         <dd>{{ record()?.metadata.price | currency: organisationCurrency : 'symbol' }}</dd>
       }
       <!-- PAC CODE -->
       @if (record()?.metadata | keyExists: 'pac_code') {
-        <dt>{{ 'PAC code' | translate }}</dt>
-        <dd>{{ record()?.metadata.pac_code | translate }}</dd>
+        <dt>{{ 'PAC code' | transloco }}</dt>
+        <dd>{{ record()?.metadata.pac_code | transloco }}</dd>
       }
       <!-- URL -->
       @if (record()?.metadata | keyExists: 'url') {
-        <dt>{{ 'Online access' | translate }}</dt>
+        <dt>{{ 'Online access' | transloco }}</dt>
         <dd>
           <a [href]="record()?.metadata.url | safeUrl">{{ record()?.metadata.url }}</a>
         </dd>
@@ -135,10 +135,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- ISSUE DATA -->
   @if (record()?.metadata.type === 'issue') {
     <section class="ui:mt-4">
-      <h3>{{ 'Issue data' | translate }}</h3>
+      <h3>{{ 'Issue data' | transloco }}</h3>
       <dl class="metadata">
         <!-- is regular -->
-        <dt>{{ 'Regular issue' | translate }}</dt>
+        <dt>{{ 'Regular issue' | transloco }}</dt>
         <dd>
           <i
             [ngClass]="
@@ -148,26 +148,26 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           </i>
         </dd>
         @if (record()?.metadata.issue.sort_date) {
-          <dt>{{ 'Sorting date' | translate }}</dt>
+          <dt>{{ 'Sorting date' | transloco }}</dt>
           <dd>{{ record()?.metadata.issue.sort_date | dateTranslate }}</dd>
         }
         <!-- expected date -->
-        <dt>{{ 'Expected date' | translate }}</dt>
+        <dt>{{ 'Expected date' | transloco }}</dt>
         <dd>{{ record()?.metadata.issue.expected_date | dateTranslate }}</dd>
         <!-- received date -->
-        <dt>{{ 'Received date' | translate }}</dt>
+        <dt>{{ 'Received date' | transloco }}</dt>
         <dd>
           @if (record()?.metadata.issue.status === issueItemStatus.RECEIVED) {
             {{ record()?.metadata.issue.received_date | dateTranslate }}
           } @else {
-            <span class="ui:text-muted-color ui:italic">{{ 'Not yet received' | translate }}</span>
+            <span class="ui:text-muted-color ui:italic">{{ 'Not yet received' | transloco }}</span>
           }
         </dd>
         <!-- issue status -->
-        <dt>{{ 'Status' | translate }}</dt>
+        <dt>{{ 'Status' | transloco }}</dt>
         <dd>
           <i [ngClass]="getIcon(record()?.metadata.issue.status)"></i>
-          {{ record()?.metadata.issue.status | translate }} ({{ record()?.metadata.issue.status_date | dateTranslate }})
+          {{ record()?.metadata.issue.status | transloco }} ({{ record()?.metadata.issue.status_date | dateTranslate }})
         </dd>
       </dl>
     </section>
@@ -176,19 +176,19 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- NOTES -->
   @if (record()?.metadata.notes) {
     <section class="ui:mt-4">
-      <h3>{{ 'Notes' | translate }}</h3>
+      <h3>{{ 'Notes' | transloco }}</h3>
       <dl class="metadata">
         @for (note of record()?.metadata.notes; track $index) {
           <dt>
             <i
               class="fa-solid ui:text-sm"
-              [pTooltip]="isPublicNote(note) ? ('Public notes' | translate) : ('Staff notes' | translate)"
+              [pTooltip]="isPublicNote(note) ? ('Public notes' | transloco) : ('Staff notes' | transloco)"
               tooltipPosition="top"
               [ngClass]="{
                 'fa-eye text-success': isPublicNote(note),
                 'fa-eye-slash ui:text-muted-color': !isPublicNote(note),
               }"></i>
-            &nbsp;{{ note.type | translate }}
+            &nbsp;{{ note.type | transloco }}
           </dt>
           <dd [innerHTML]="note.content | nl2br"></dd>
         }
@@ -201,21 +201,21 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <p-tablist>
         <p-tab value="circulation" class="ui:flex ui:items-center ui:!gap-2">
           <i class="fa-solid fa-right-left"></i>
-          <span>{{ 'Circulation' | translate }}</span>
+          <span>{{ 'Circulation' | transloco }}</span>
         </p-tab>
         @if (showLocalFieldsTab()) {
           <p-tab value="field" class="ui:flex ui:items-center ui:!gap-2">
             <i class="fa-solid fa-building-columns"></i>&nbsp;
-            <span>{{ 'Local fields' | translate }}</span>
+            <span>{{ 'Local fields' | transloco }}</span>
           </p-tab>
         }
         @if (record()?.metadata?.issue?.claims) {
           <p-tab value="claim" class="ui:flex ui:items-center ui:!gap-2">
             <i class="fa-solid fa-bell-concierge"></i>
             <span [ngPlural]="record()?.metadata.issue.claims.counter">
-              <ng-template ngPluralCase="=0">{{ 'Claim' | translate }}</ng-template>
-              <ng-template ngPluralCase="=1">{{ 'Claim' | translate }}</ng-template>
-              <ng-template ngPluralCase="other">{{ 'Claims' | translate }}</ng-template>
+              <ng-template ngPluralCase="=0">{{ 'Claim' | transloco }}</ng-template>
+              <ng-template ngPluralCase="=1">{{ 'Claim' | transloco }}</ng-template>
+              <ng-template ngPluralCase="other">{{ 'Claims' | transloco }}</ng-template>
             </span>
             <p-badge severity="info" [value]="record()?.metadata.issue.claims.counter" />
           </p-tab>
@@ -233,7 +233,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               <section class="ui:border ui:rounded-border ui:border-surface ui:p-2">
                 <dl class="metadata">
                   <dt>
-                    {{ 'Legacy checkout count' | translate }}
+                    {{ 'Legacy checkout count' | transloco }}
                   </dt>
                   <dd>
                     {{ record()?.metadata.legacy_checkout_count }}

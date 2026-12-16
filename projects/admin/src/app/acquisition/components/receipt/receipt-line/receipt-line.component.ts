@@ -10,7 +10,7 @@ import { IAcqReceipt, IAcqReceiptLine } from '@app/admin/acquisition/classes/rec
 import { DocumentApiService } from '@app/admin/api/document-api.service';
 import { RecordPermissions } from '@app/admin/classes/permissions';
 import { RecordPermissionService } from '@app/admin/service/record-permission.service';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { GetRecordPipe } from '@rero/ng-core';
 import { ActionButtonComponent, AppStore, DocumentBriefViewComponent } from '@rero/shared';
 import { catchError, map, of, switchMap } from 'rxjs';
@@ -27,7 +27,7 @@ import { ReceiptLineTotalAmountPipe } from '../../../pipes/receipt-line-total-am
     AsyncPipe,
     CurrencyPipe,
     GetRecordPipe,
-    TranslatePipe,
+    TranslocoPipe,
     ReceiptLineTotalAmountPipe,
   ],
 })

@@ -10,7 +10,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <!-- METADATA COLUMN -->
       <dl class="metadata">
         <!-- Barcode -->
-        <dt>{{ 'Barcode' | translate }}</dt>
+        <dt>{{ 'Barcode' | transloco }}</dt>
         <dd>
           @if (item.metadata._masked) {
             <admin-record-masked [record]="item" />
@@ -26,33 +26,33 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         </dd>
         <!-- Unit -->
         @if (item.metadata.enumerationAndChronology) {
-          <dt>{{ 'Unit' | translate }}</dt>
+          <dt>{{ 'Unit' | transloco }}</dt>
           <dd>{{ item.metadata.enumerationAndChronology }}</dd>
         }
         <!-- Call numbers -->
         @if (item | itemHoldingsCallNumber | async; as callNumber) {
           @if ((callNumber | json) !== ({ first: {}, second: {} } | json)) {
-            <dt>{{ 'Call number' | translate }}</dt>
+            <dt>{{ 'Call number' | transloco }}</dt>
             <dd>
               <shared-inherited-call-number [item]="item" />
             </dd>
           }
         }
         <!-- Status -->
-        <dt>{{ 'Status' | translate }}</dt>
+        <dt>{{ 'Status' | transloco }}</dt>
         <dd>
           <shared-availability recordType="item" [record]="item" [apiService]="itemApiService"></shared-availability>
         </dd>
         <!-- URL -->
         @if (item.metadata.url) {
-          <dt>{{ 'Online access' | translate }}</dt>
+          <dt>{{ 'Online access' | transloco }}</dt>
           <dd>
             <a target="_blank" [href]="item.metadata.url | safeUrl">{{ item.metadata.url }}</a>
           </dd>
         }
         <!-- TEMPORARY LOCATION -->
         @if (item.metadata.temporary_location) {
-          <dt>{{ 'Temporary location' | translate }}</dt>
+          <dt>{{ 'Temporary location' | transloco }}</dt>
           <dd>{{ item.metadata.temporary_location.name }}</dd>
         }
         <!-- ITEM IN COLLECTION (hide if not current organisation) -->
@@ -60,7 +60,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         @if (itemPid) {
           @let collections = permissions && itemPid | itemInCollection | async;
           @if (collections && collections.length > 0) {
-            <dt>{{ 'Exhibition/course' | translate }}</dt>
+            <dt>{{ 'Exhibition/course' | transloco }}</dt>
             <dd>
               @for (collection of collections; track $any(collection).metadata.pid; let last = $last) {
                 <a [routerLink]="['/records', 'collections', 'detail', $any(collection).metadata.pid]">
@@ -85,7 +85,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           icon="fa-solid fa-basket-shopping"
           class="ui:pointer-events-auto"
           size="small"
-          [title]="'Item request' | translate"
+          [title]="'Item request' | transloco"
           [outlined]="true"
           (onClick)="addRequest(item.metadata.pid, 'item')"
           [pTooltip]="cannotRequestTooltipContent"
@@ -100,7 +100,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <p-button
             icon="fa-solid fa-shuffle"
             size="small"
-            [title]="'Switch location' | translate"
+            [title]="'Switch location' | transloco"
             [outlined]="true"
             [routerLink]="['/records', 'items', 'switch_location', item.metadata.pid]" />
         }
@@ -108,7 +108,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <p-button
             icon="fa-solid fa-pencil"
             size="small"
-            [title]="'Edit' | translate"
+            [title]="'Edit' | transloco"
             [outlined]="true"
             [routerLink]="['/records', 'items', 'edit', item.metadata.pid]" />
         }
@@ -118,7 +118,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           size="small"
           [outlined]="true"
           severity="danger"
-          [title]="'Delete' | translate"
+          [title]="'Delete' | transloco"
           [pTooltip]="tooltipContent"
           tooltipPosition="top"
           [disabled]="documentDetailStore.isDeletingChild() || !permissions().delete?.can"

@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { Component, input } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { SafeUrlPipe } from '@rero/shared';
 
 @Component({
   selector: 'admin-related-resource',
   templateUrl: './related-resource.component.html',
-  imports: [TranslatePipe, SafeUrlPipe],
+  imports: [TranslocoPipe, SafeUrlPipe],
 })
 export class RelatedResourceComponent {
   electronicLocator = input<any>();

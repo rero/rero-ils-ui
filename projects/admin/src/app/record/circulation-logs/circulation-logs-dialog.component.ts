@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, inject, input } from '@angular/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DialogService } from '@openng/optimus-ui/dynamicdialog';
@@ -15,18 +15,18 @@ import { CirculationLogsComponent } from './circulation-logs.component';
     <p-button
       icon="fa-solid fa-clock-rotate-left"
       id="{{ resourceType() }}-circulation-history"
-      [label]="'Circulation history' | translate"
+      [label]="'Circulation history' | transloco"
       outlined
       severity="secondary"
       [permissions]="[permissions.CIRC_ADMIN, permissions.OPLG_SEARCH]"
       [operator]="permissionOperator.AND"
       (onClick)="openDialog()" />
   `,
-  imports: [Bind, Button, PermissionsDirective, TranslatePipe],
+  imports: [Bind, Button, PermissionsDirective, TranslocoPipe],
 })
 export class CirculationLogsDialogComponent {
   private dialogService: DialogService = inject(DialogService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   // COMPONENT ATTRIBUTES =====================================================
   /** Resource pid */
   resourcePid = input<string>();
@@ -43,7 +43,7 @@ export class CirculationLogsDialogComponent {
   /** Open operation logs dialog */
   openDialog(): void {
     this.dialogService.open(CirculationLogsComponent, {
-      header: this.translateService.instant('Circulation history'),
+      header: this.transloco.translate('Circulation history'),
       modal: true,
       closable: true,
       width: '60vw',

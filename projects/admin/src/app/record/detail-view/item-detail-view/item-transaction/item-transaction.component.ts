@@ -7,7 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ItemsService } from '@app/admin/service/items.service';
 import { LoanService } from '@app/admin/service/loan.service';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ConfirmationService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -31,7 +31,7 @@ import { map, of, switchMap } from 'rxjs';
     ConfirmDialog,
     Tooltip,
     AsyncPipe,
-    TranslatePipe,
+    TranslocoPipe,
     DateTranslatePipe,
     GetRecordPipe,
   ],
@@ -41,7 +41,7 @@ export class ItemTransactionComponent {
   private itemService: ItemsService = inject(ItemsService);
   private loanService: LoanService = inject(LoanService);
   private confirmationService = inject(ConfirmationService);
-  private translateService = inject(TranslateService);
+  private transloco = inject(TranslocoService);
 
   readonly transaction = input<any>();
   readonly type = input<string>();
@@ -94,10 +94,10 @@ export class ItemTransactionComponent {
 
   showCancelRequestDialog(): void {
     this.confirmationService.confirm({
-      header: this.translateService.instant('Cancel request'),
-      message: this.translateService.instant('Do you really want to cancel the request?'),
-      acceptLabel: this.translateService.instant('Yes'),
-      rejectLabel: this.translateService.instant('No'),
+      header: this.transloco.translate('Cancel request'),
+      message: this.transloco.translate('Do you really want to cancel the request?'),
+      acceptLabel: this.transloco.translate('Yes'),
+      rejectLabel: this.transloco.translate('No'),
       icon: 'fa-solid fa-triangle-exclamation fa-2x core:text-red-500',
       acceptButtonStyleClass: 'core:bg-red-500 core:border-red-500',
       rejectButtonStyleClass: 'p-button-text',

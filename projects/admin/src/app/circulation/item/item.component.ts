@@ -11,7 +11,7 @@ import { Organisation } from '@app/admin/classes/core';
 import { Item, ItemAction, ItemNote, ItemNoteType } from '@app/admin/classes/items';
 import { Loan, LoanState } from '@app/admin/classes/loans';
 import { ItemsService } from '@app/admin/service/items.service';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button, ButtonDirective } from '@openng/optimus-ui/button';
 import { ScrollPanel } from '@openng/optimus-ui/scrollpanel';
@@ -54,7 +54,7 @@ import { computeTotalTransactionsAmount } from '../utils/transaction.utils';
     IdAttributePipe,
     MainTitlePipe,
     TruncateTextPipe,
-    TranslatePipe,
+    TranslocoPipe,
     GetLoanCipoPipe,
   ],
 })

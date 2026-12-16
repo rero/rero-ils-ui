@@ -1,10 +1,9 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
-
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { NgCoreTranslateService } from '@rero/ng-core';
+import { TranslocoService } from '@jsverse/transloco';
 import { AppStore, AppTranslateLanguageService, testUserPatronWithSettings, User } from '@rero/shared';
 import { of } from 'rxjs';
 
@@ -24,7 +23,7 @@ describe('AppInitializerService', () => {
         provideHttpClientTesting(),
         { provide: AppStore, useValue: appStoreSpy },
         {
-          provide: NgCoreTranslateService,
+          provide: TranslocoService,
           useValue: {
             getBrowserLang: vi.fn().mockReturnValue('en'),
             initialize: vi.fn(),

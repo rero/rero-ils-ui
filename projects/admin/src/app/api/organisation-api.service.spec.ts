@@ -4,8 +4,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
-import { RecordService } from '@rero/ng-core';
+import { provideCoreTranslateTesting, RecordService } from '@rero/ng-core';
 import { of } from 'rxjs';
 
 import { OrganisationApiService } from './organisation-api.service';
@@ -24,7 +23,7 @@ describe('OrganisationApiService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         { provide: RecordService, useValue: recordServiceSpy },
         provideHttpClient(),
         provideHttpClientTesting(),

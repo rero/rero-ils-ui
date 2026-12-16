@@ -3,7 +3,7 @@
 
 import { AsyncPipe, CurrencyPipe, I18nPluralPipe, KeyValuePipe, NgClass } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Panel } from '@openng/optimus-ui/panel';
 import { TableModule } from '@openng/optimus-ui/table';
@@ -22,7 +22,7 @@ import { AppStore } from '@rero/shared';
     CurrencyPipe,
     I18nPluralPipe,
     KeyValuePipe,
-    TranslatePipe,
+    TranslocoPipe,
     GetRecordPipe,
   ],
 })

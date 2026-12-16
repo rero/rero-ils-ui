@@ -4,7 +4,7 @@
 import { DatePipe, JsonPipe, NgClass } from '@angular/common';
 import { Component, inject, input, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DialogService } from '@openng/optimus-ui/dynamicdialog';
@@ -29,14 +29,14 @@ import { CirculationLogsComponent } from '../../circulation-logs/circulation-log
     ScrollPanel,
     JsonPipe,
     DatePipe,
-    TranslatePipe,
+    TranslocoPipe,
     MainTitlePipe,
   ],
 })
 export class LoansBriefViewComponent implements OnInit {
   private dialogService: DialogService = inject(DialogService);
   private appStore = inject(AppStore);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   // COMPONENT ATTRIBUTES =====================================================
   /** Information to build the URL on the record detail view. */
@@ -80,7 +80,7 @@ export class LoansBriefViewComponent implements OnInit {
   /** Open transaction history logs dialog */
   openTransactionHistoryDialog(loanPid: string): void {
     this.dialogService.open(CirculationLogsComponent, {
-      header: this.translateService.instant('Circulation history'),
+      header: this.transloco.translate('Circulation history'),
       modal: true,
       width: '60vw',
       closable: true,

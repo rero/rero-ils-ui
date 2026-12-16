@@ -4,7 +4,7 @@
 import { AsyncPipe } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 import { NotificationApiService } from '@app/admin/api/notification-api.service';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
 import { DateTranslatePipe, GetRecordPipe } from '@rero/ng-core';
@@ -14,7 +14,7 @@ import { CirculationLogComponent } from '../circulation-log.component';
 @Component({
   selector: 'admin-circulation-log-notification',
   templateUrl: './circulation-log-notification.component.html',
-  imports: [CirculationLogComponent, Bind, Tag, AsyncPipe, TranslatePipe, DateTranslatePipe, GetRecordPipe],
+  imports: [CirculationLogComponent, Bind, Tag, AsyncPipe, TranslocoPipe, DateTranslatePipe, GetRecordPipe],
 })
 export class CirculationLogNotificationComponent {
   private NotificationApiService: NotificationApiService = inject(NotificationApiService);

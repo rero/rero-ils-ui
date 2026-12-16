@@ -1,13 +1,12 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
-
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { AppConfigService } from '@app/admin/service/app-config.service';
 import { PatronProfileStore } from '@app/public-search/patron-profile/store/patron-profile.store';
-import { provideTranslateService } from '@ngx-translate/core';
-import { NgCoreTranslateService } from '@rero/ng-core';
+import { TranslocoService } from '@jsverse/transloco';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { AppStore, AppTranslateLanguageService } from '@rero/shared';
 import { of } from 'rxjs';
 
@@ -30,7 +29,7 @@ describe('AppInitializerService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         provideHttpClient(),
         provideHttpClientTesting(),
         {
@@ -42,7 +41,7 @@ describe('AppInitializerService', () => {
           },
         },
         { provide: PatronProfileStore, useValue: { init: vi.fn() } },
-        { provide: NgCoreTranslateService, useValue: ngCoreTranslateServiceSpy },
+        { provide: TranslocoService, useValue: ngCoreTranslateServiceSpy },
         { provide: AppTranslateLanguageService, useValue: { loadLanguageNow: vi.fn().mockResolvedValue(undefined) } },
         { provide: AppConfigService, useValue: appConfigServiceSpy },
       ],

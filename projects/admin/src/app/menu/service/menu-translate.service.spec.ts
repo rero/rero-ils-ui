@@ -1,15 +1,14 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { MenuItem } from '@openng/optimus-ui/api';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { AppStore } from '@rero/shared';
 
 import { MenuTranslateService } from './menu-translate.service';
 
 describe('MenuTranslateService', () => {
   let service: MenuTranslateService;
-  let translate: TranslateService;
 
   const appStoreSpy = {
     currentLibraryPid: () => '1',
@@ -111,12 +110,12 @@ describe('MenuTranslateService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideTranslateService(), { provide: AppStore, useValue: appStoreSpy }, TranslateService],
+      providers: [
+        provideCoreTranslateTesting({ fr: translations }, 'fr'),
+        { provide: AppStore, useValue: appStoreSpy },
+      ],
     });
     service = TestBed.inject(MenuTranslateService);
-    translate = TestBed.inject(TranslateService);
-    translate.setTranslation('fr', translations);
-    translate.use('fr');
   });
 
   it('should be created', () => {

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { RecordPermissionService } from '@app/admin/service/record-permission.service';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { Menu } from '@openng/optimus-ui/menu';
@@ -12,12 +12,12 @@ import { forkJoin } from 'rxjs';
 @Component({
   selector: 'admin-menu-actions',
   templateUrl: './menu-actions.component.html',
-  imports: [PermissionsDirective, Bind, Button, TranslatePipe, Menu],
+  imports: [PermissionsDirective, Bind, Button, TranslocoPipe, Menu],
 })
 export class MenuActionsComponent {
   protected appStore = inject(AppStore);
   protected recordPermissionService = inject(RecordPermissionService);
-  protected translateService = inject(TranslateService);
+  protected transloco = inject(TranslocoService);
 
   document = input.required<EsRecord>();
 
@@ -48,13 +48,13 @@ export class MenuActionsComponent {
     if (!perms) return [];
     return [
       {
-        label: this.translateService.instant('an item'),
+        label: this.transloco.translate('an item'),
         routerLink: ['/', 'records', 'items', 'new'],
         queryParams: { document: this.document().metadata.pid },
         visible: this.appStore.canAccess(PERMISSIONS.ITEM_CREATE),
       },
       {
-        label: this.translateService.instant('a holdings'),
+        label: this.transloco.translate('a holdings'),
         routerLink: ['/', 'records', 'holdings', 'new'],
         queryParams: { document: this.document().metadata.pid },
         visible: this.appStore.canAccess(PERMISSIONS.HOLD_CREATE),

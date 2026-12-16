@@ -3,7 +3,7 @@
 
 import { AsyncPipe } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { DateTranslatePipe, GetRecordPipe } from '@rero/ng-core';
 import { DateTime } from 'luxon';
 
@@ -13,7 +13,7 @@ import { DateTime } from 'luxon';
     @if (hasTemporaryItemType()) {
       <dl class="metadata">
         <dt>
-          <span class="text-warning">{{ 'Temporary item type' | translate }}</span>&nbsp;
+          <span class="text-warning">{{ 'Temporary item type' | transloco }}</span>&nbsp;
           <i class="fa-solid fa-triangle-exclamation text-warning"></i>
         </dt>
         <dd>
@@ -28,7 +28,7 @@ import { DateTime } from 'luxon';
       </dl>
     }
   `,
-  imports: [TranslatePipe, AsyncPipe, DateTranslatePipe, GetRecordPipe],
+  imports: [TranslocoPipe, AsyncPipe, DateTranslatePipe, GetRecordPipe],
 })
 export class HoldingItemTemporaryItemTypeComponent {
   /** Item record */

@@ -6,7 +6,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Library } from '@app/admin/classes/library';
 import { DateValidators } from '@app/admin/utils/validators';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { CheckboxModule } from '@openng/optimus-ui/checkbox';
@@ -25,7 +25,7 @@ import { AppStore } from '@rero/shared';
     NgTemplateOutlet,
     Bind,
     Button,
-    TranslatePipe,
+    TranslocoPipe,
     DatePickerModule,
     CheckboxModule,
   ],

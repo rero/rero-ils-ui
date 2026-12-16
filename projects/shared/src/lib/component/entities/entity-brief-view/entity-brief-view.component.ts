@@ -14,7 +14,7 @@ import {
   ViewChild,
   ViewContainerRef,
 } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
 
@@ -31,7 +31,7 @@ import { EntityBriefViewRemotePersonComponent } from './entity-brief-view.person
   template: `
     <shared-brief-view [title]="entityTitle()" [link]="routerLink()" [tags]="tags()">
       <ng-template rTemplate="icon">
-        <i class="fa-2x" [class]="entityIcon()" [title]="record().metadata.type | translate"></i>
+        <i class="fa-2x" [class]="entityIcon()" [title]="record().metadata.type | transloco"></i>
       </ng-template>
       <ng-template rTemplate="content">
         <ng-container #contentTemplate></ng-container>
@@ -45,7 +45,7 @@ import { EntityBriefViewRemotePersonComponent } from './entity-brief-view.person
       </ng-template>
     </shared-brief-view>
   `,
-  imports: [BriefViewComponent, ReroTemplateDirective, Bind, Tag, TranslatePipe],
+  imports: [BriefViewComponent, ReroTemplateDirective, Bind, Tag, TranslocoPipe],
 })
 export class EntityBriefViewComponent implements AfterViewInit {
   protected extractedSourceFieldPipe: ExtractSourceFieldPipe = inject(ExtractSourceFieldPipe);

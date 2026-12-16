@@ -58,7 +58,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           class="ui:self-start ui:justify-start"
           severity="info"
           [icon]="status.icon"
-          [value]="status.label | translate" />
+          [value]="status.label | transloco" />
       </div>
     </div>
 
@@ -72,7 +72,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               >{{ currentItem.metadata.barcode }}</a
             >
             @if (loan?.note || scan?.note || notes.length > 0) {
-              <i class="fa-regular fa-note-sticky text-warning" [title]="'Note' | translate"></i>
+              <i class="fa-regular fa-note-sticky text-warning" [title]="'Note' | transloco"></i>
             }
           </div>
         }
@@ -80,7 +80,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <div>{{ currentItem.metadata.call_number }}</div>
         }
       } @else if (itemNotFound()) {
-        <span class="ui:text-muted-color ui:italic">{{ 'Item not found' | translate }}</span>
+        <span class="ui:text-muted-color ui:italic">{{ 'Item not found' | transloco }}</span>
         @if (scan?.item?.call_number; as callNumber) {
           <div>{{ callNumber }}</div>
         }
@@ -121,7 +121,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       }
       @if (canUseDebugMode && isDebugMode) {
         <div class="ui:col-span-12">
-          <h5 class="text-error"><i class="fa-solid fa-bug"></i>&nbsp;{{ 'Debug' | translate }}</h5>
+          <h5 class="text-error"><i class="fa-solid fa-bug"></i>&nbsp;{{ 'Debug' | transloco }}</h5>
           <p-scrollPanel class="ui:w-full" [style]="{ height: '500px' }">
             <pre class="ui:text-sm">{{ transaction() | json }}</pre>
           </p-scrollPanel>

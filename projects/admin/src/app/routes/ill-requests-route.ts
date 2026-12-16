@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject } from '@angular/core';
 import { ResolveFn, Routes } from '@angular/router';
-import { _ } from '@ngx-translate/core';
 import {
+  _,
   ActionStatus,
   DetailComponent,
   IFilter,
@@ -109,7 +109,7 @@ class IllRequestsRoute extends BaseRoute implements RouteDataTypesInterface {
           .getRecord<{ metadata: { name: string } }>('libraries', filter.key)
           .pipe(map((record) => record.metadata.name));
       default:
-        return this.routeToolService.translateService.stream(filter.key);
+        return this.routeToolService.transloco.selectTranslate(filter.key);
     }
   }
 }

@@ -4,8 +4,7 @@ import { HttpClient, provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { LoanOverduePreview } from '@app/admin/classes/loans';
-import { provideTranslateService } from '@ngx-translate/core';
-import { ApiService, RecordService } from '@rero/ng-core';
+import { ApiService, provideCoreTranslateTesting, RecordService } from '@rero/ng-core';
 import { of } from 'rxjs';
 
 import { CanExtend, LoanApiService } from './loan-api.service';
@@ -62,7 +61,7 @@ describe('LoanApiService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         { provide: RecordService, useValue: recordServiceSpy },
         { provide: ApiService, useValue: { getEndpointByType: vi.fn().mockReturnValue('/api/loan') } },
         provideHttpClient(),

@@ -3,21 +3,21 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, inject, OnDestroy, OnInit } from '@angular/core';
 import { FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 import { FormlyJsonschema } from '@ngx-formly/core/json-schema';
-import { TranslatePipe } from '@ngx-translate/core';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DynamicDialogConfig, DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
-import { HttpPendingService, NgCoreTranslateService, RecordService } from '@rero/ng-core';
+import { HttpPendingService, RecordService } from '@rero/ng-core';
 import { processJsonSchema } from '@rero/ng-core/editor';
 import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'admin-add-entity-local-form',
   templateUrl: './add-entity-local-form.component.html',
-  imports: [FormsModule, ReactiveFormsModule, FormlyModule, Bind, Button, TranslatePipe],
+  imports: [FormsModule, ReactiveFormsModule, FormlyModule, Bind, Button, TranslocoPipe],
 })
 export class AddEntityLocalFormComponent implements OnInit, OnDestroy {
   private messageService = inject(MessageService);
@@ -25,7 +25,7 @@ export class AddEntityLocalFormComponent implements OnInit, OnDestroy {
   private dynamicDialogConfig: DynamicDialogConfig = inject(DynamicDialogConfig);
   private recordService: RecordService = inject(RecordService);
   private formlyJsonschema: FormlyJsonschema = inject(FormlyJsonschema);
-  private translateService: NgCoreTranslateService = inject(NgCoreTranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   readonly httpPending = inject(HttpPendingService);
 
   /** TODO: Find a better solution for next iteration */
@@ -106,8 +106,8 @@ export class AddEntityLocalFormComponent implements OnInit, OnDestroy {
           error: () =>
             this.messageService.add({
               severity: 'error',
-              summary: this.translateService.instant('Add local entity'),
-              detail: this.translateService.instant('Data submission generated an error.'),
+              summary: this.transloco.translate('Add local entity'),
+              detail: this.transloco.translate('Data submission generated an error.'),
               sticky: true,
               closable: true,
             }),

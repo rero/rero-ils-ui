@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, computed, inject, input, OnInit, output, signal } from '@angular/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Button } from '@openng/optimus-ui/button';
 import { Tooltip } from '@openng/optimus-ui/tooltip';
 import { AppStore, EsRecord, IPatron } from '@rero/shared';
@@ -11,7 +11,7 @@ import { canRequest } from '../model/can-request-model';
 
 @Component({
   selector: 'public-search-item-request',
-  imports: [Button, TranslatePipe, Tooltip],
+  imports: [Button, TranslocoPipe, Tooltip],
   template: `
     <p-button
       class="ui:pointer-events-auto"
@@ -23,14 +23,14 @@ import { canRequest } from '../model/can-request-model';
       tooltipPosition="top"
       (onClick)="request.emit(true)">
       <i class="fa-solid fa-cart-arrow-down ui:mr-2"></i>
-      {{ 'Request' | translate }}
+      {{ 'Request' | transloco }}
     </p-button>
   `,
 })
 export class ItemRequestComponent implements OnInit {
   private itemApiService = inject(ItemApiService);
   private appStore = inject(AppStore);
-  private translateService = inject(TranslateService);
+  private transloco = inject(TranslocoService);
 
   record = input.required<EsRecord>();
 
@@ -55,7 +55,7 @@ export class ItemRequestComponent implements OnInit {
 
   tooltip = computed(() =>
     Object.values(this.canRequest().reasons || {})
-      .map((reason: string) => '- ' + this.translateService.instant(reason))
+      .map((reason: string) => '- ' + this.transloco.translate(reason))
       .join('\n'),
   );
 

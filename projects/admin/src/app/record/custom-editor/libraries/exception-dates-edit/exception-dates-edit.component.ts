@@ -3,7 +3,7 @@
 import { TitleCasePipe } from '@angular/common';
 import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, UntypedFormArray, Validators } from '@angular/forms';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DatePicker } from '@openng/optimus-ui/datepicker';
@@ -29,7 +29,7 @@ import { LibraryExceptionFormService } from '../library-exception-form.service';
     InputNumber,
     Select,
     TitleCasePipe,
-    TranslatePipe,
+    TranslocoPipe,
     DatePicker,
   ],
 })
@@ -37,21 +37,21 @@ export class ExceptionDatesEditComponent implements OnInit, OnDestroy {
   private dynamicDialogConfig: DynamicDialogConfig = inject(DynamicDialogConfig);
   private dynamicDialogRef: DynamicDialogRef = inject(DynamicDialogRef);
   protected formService: LibraryExceptionFormService = inject(LibraryExceptionFormService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   readonly isSending = signal(false);
 
   periods: { label: string; value: string }[] = [
     {
-      label: this.translateService.instant('week'),
+      label: this.transloco.translate('week'),
       value: 'weekly',
     },
     {
-      label: this.translateService.instant('month'),
+      label: this.transloco.translate('month'),
       value: 'monthly',
     },
     {
-      label: this.translateService.instant('year'),
+      label: this.transloco.translate('year'),
       value: 'yearly',
     },
   ];

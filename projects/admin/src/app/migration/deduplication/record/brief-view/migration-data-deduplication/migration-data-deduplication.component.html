@@ -42,14 +42,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <p-button
         size="small"
         [outlined]="true"
-        [label]="'Validate' | translate"
+        [label]="'Validate' | transloco"
         (onClick)="save()"
         icon="fa-solid fa-check"
         [disabled]="httpPending.isPending()" />
       <p-button
         [outlined]="true"
         size="small"
-        [label]="'Reject' | translate"
+        [label]="'Reject' | transloco"
         (onClick)="reject()"
         icon="fa-solid fa-trash-can"
         severity="danger"
@@ -67,7 +67,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <div class="ui:flex ui:items-center ui:justify-center">
       <p-tag
         [severity]="status() === 'match' ? 'success' : status().endsWith('check') ? 'warn' : 'secondary'"
-        [value]="record().metadata.deduplication.status | translate" />
+        [value]="record().metadata.deduplication.status | transloco" />
       @if (record()?.metadata?.deduplication?.modified_by) {
         <small class="ui:ml-2">
           ({{ record()?.metadata?.deduplication?.modified_by }} /
@@ -79,9 +79,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     @if (currentCandidate()) {
       <div class="ui:flex ui:items-center ui:justify-center">
         @if (currentCandidate()?.score) {
-          <strong>{{ 'Score' | translate }}</strong>&nbsp;{{ currentCandidate()!.score | number }}
+          <strong>{{ 'Score' | transloco }}</strong>&nbsp;{{ currentCandidate()!.score | number }}
         } @else {
-          <strong>{{ 'Manually added' | translate }}</strong>
+          <strong>{{ 'Manually added' | transloco }}</strong>
         }
       </div>
     }

@@ -5,7 +5,7 @@
 import { AsyncPipe, CurrencyPipe, NgClass } from '@angular/common';
 import { Component, input, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { DateTranslatePipe, GetRecordPipe, Nl2brPipe, TruncateTextPipe } from '@rero/ng-core';
 import { NotesFilterPipe } from '@rero/shared';
 
@@ -25,7 +25,7 @@ import { AcqOrderStatus, IAcqOrder, orderDefaultData } from '../../../classes/or
     Nl2brPipe,
     NotesFilterPipe,
     TruncateTextPipe,
-    TranslatePipe,
+    TranslocoPipe,
   ],
 })
 export class OrderBriefViewComponent implements OnInit {

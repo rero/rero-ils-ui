@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, inject } from '@angular/core';
 import { LoanFixedDateService } from '@app/admin/circulation/services/loan-fixed-date.service';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MenuItem } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -20,7 +20,7 @@ import { FixedDateFormComponent } from '../fixed-date-form/fixed-date-form.compo
   imports: [Bind, Menu, Button],
 })
 export class CirculationSettingsComponent {
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private dialogService: DialogService = inject(DialogService);
   private dateTranslatePipe: DateTranslatePipe = inject(DateTranslatePipe);
   private store = inject(CirculationStore);
@@ -28,12 +28,12 @@ export class CirculationSettingsComponent {
 
   items: MenuItem[] = [
     {
-      label: this.translateService.instant('Check-out for a fix date'),
+      label: this.transloco.translate('Check-out for a fix date'),
       code: 'fix-date',
       command: () => this.openFixedEndDateDialog(),
     },
     {
-      label: this.translateService.instant('Override blockings'),
+      label: this.transloco.translate('Override blockings'),
       code: 'override',
       command: () => this.overrideBlocking(),
     },
@@ -50,7 +50,7 @@ export class CirculationSettingsComponent {
 
   private openFixedEndDateDialog(): void {
     this.dialogRef = this.dialogService.open(FixedDateFormComponent, {
-      header: this.translateService.instant('Choose a due date'),
+      header: this.transloco.translate('Choose a due date'),
       modal: true,
       focusOnShow: false,
       width: '30vw',
@@ -65,7 +65,7 @@ export class CirculationSettingsComponent {
   private overrideBlocking(): void {
     this._setCheckoutSetting({
       key: 'overrideBlocking',
-      label: this.translateService.instant('Override blockings'),
+      label: this.transloco.translate('Override blockings'),
       value: true,
     });
   }
@@ -75,7 +75,7 @@ export class CirculationSettingsComponent {
     const formattedDate = this.dateTranslatePipe.transform(endDate, 'shortDate');
     const setting: ICirculationSetting = {
       key: 'endDate',
-      label: this.translateService.instant('Active chosen due date: {{ endDate }}', { endDate: formattedDate }),
+      label: this.transloco.translate('Active chosen due date: {{ endDate }}', { endDate: formattedDate }),
       value: endDate.toISOString(),
       extra: {
         remember,

@@ -5,8 +5,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { Router, RouterModule, RouterStateSnapshot, UrlTree } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
-import { RecordUiService } from '@rero/ng-core';
+import { provideCoreTranslateTesting, RecordUiService } from '@rero/ng-core';
 import { AppStore } from '@rero/shared';
 import { cloneDeep } from 'lodash-es';
 import { firstValueFrom, of } from 'rxjs';
@@ -40,7 +39,7 @@ describe('canAddLocalFieldsGuard', () => {
     TestBed.configureTestingModule({
       imports: [RouterModule.forRoot(routes)],
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         { provide: AppStore, useValue: appStoreSpy },
         { provide: RecordUiService, useValue: {} },
         provideHttpClient(),

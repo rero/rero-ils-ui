@@ -9,7 +9,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <shared-open-close-button (status)="isCollapsed = $event" />
       <i
         class="ui:mt-1"
-        title="{{ orderLine().status | translate }}"
+        title="{{ orderLine().status | transloco }}"
         [ngClass]="{
           'fa-solid': true,
           'fa-inbox': orderLine().status === orderLineStatus.APPROVED,
@@ -27,7 +27,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               <shared-document-brief-view [record]="document().metadata" />
             } @else if (document() === null) {
               <span class="ui:text-muted-color"
-                ><i class="fa-solid fa-triangle-exclamation"></i>&nbsp;{{ 'Unknown document' | translate }} (pid
+                ><i class="fa-solid fa-triangle-exclamation"></i>&nbsp;{{ 'Unknown document' | transloco }} (pid
                 {{ orderLine().document.pid }})</span
               >
             }
@@ -38,12 +38,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 @for (note of orderLine().notes; track $index) {
                   <i
                     class="fa-regular fa-note-sticky text-{{ note | noteBadgeColor }}"
-                    [title]="note.type | translate"></i>
+                    [title]="note.type | transloco"></i>
                 }
               </div>
             }
             @if (orderLine().priority > 0) {
-              <p-tag [severity]="severity()" [title]="'Priority' | translate">
+              <p-tag [severity]="severity()" [title]="'Priority' | transloco">
                 <i class="fa-solid fa-flag"></i>&nbsp;{{ orderLine().priority }}
               </p-tag>
             }
@@ -52,15 +52,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <div [hidden]="!isCollapsed">{{ account().metadata.number }}</div>
         <div class="ui:mt-2" [hidden]="isCollapsed">
           <dl class="metadata">
-            <dt>{{ 'Account' | translate }}</dt>
+            <dt>{{ 'Account' | transloco }}</dt>
             <dd>
               {{ account().metadata.name }}
               <span>{{ account().metadata.number }}</span>
             </dd>
-            <dt>{{ 'Status' | translate }}</dt>
-            <dd>{{ orderLine().status | translate }}</dd>
+            <dt>{{ 'Status' | transloco }}</dt>
+            <dd>{{ orderLine().status | transloco }}</dd>
             @if (orderLine().priority > 0) {
-              <dt>{{ 'priority' | translate }}</dt>
+              <dt>{{ 'priority' | transloco }}</dt>
               <dd>{{ orderLine().priority }}</dd>
             }
           </dl>
@@ -82,13 +82,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       @if (recordPermissions()?.update?.can) {
         <shared-action-button
           icon="fa-solid fa-pencil"
-          [title]="'Edit' | translate"
+          [title]="'Edit' | transloco"
           [routerLink]="['/acquisition', 'records', 'acq_order_lines', 'edit', orderLine().pid]" />
       }
       @if (recordPermissions()) {
         <shared-action-button
           icon="fa-solid fa-trash-can"
-          [title]="'Delete' | translate"
+          [title]="'Delete' | transloco"
           severity="danger"
           [disabled]="!recordPermissions().delete.can"
           [message]="deleteInfoMessage"
@@ -98,6 +98,6 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   </div>
 } @else {
   <div class="ui:my-3">
-    <i class="fa-solid fa-spinner ui:animate-spin"></i>&nbsp;{{ 'Loading in progress…' | translate }}
+    <i class="fa-solid fa-spinner ui:animate-spin"></i>&nbsp;{{ 'Loading in progress…' | transloco }}
   </div>
 }

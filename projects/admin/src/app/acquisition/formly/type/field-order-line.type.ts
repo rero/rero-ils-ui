@@ -4,8 +4,8 @@
 
 import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { DocumentApiService } from '@app/admin/api/document-api.service';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { FieldType } from '@ngx-formly/core';
-import { TranslatePipe } from '@ngx-translate/core';
 import { Bind } from '@openng/optimus-ui/bind';
 import { OverlayBadge } from '@openng/optimus-ui/overlaybadge';
 import { extractIdOnRef, RecordService } from '@rero/ng-core';
@@ -24,7 +24,7 @@ import { NotesComponent } from '../../components/notes/notes.component';
             <shared-document-brief-view [record]="document" />
           } @else if (document === null) {
             <span class="ui:text-muted-color"
-              ><i class="fa-solid fa-triangle-exclamation"></i>&nbsp;{{ 'Unknown document' | translate }} (pid
+              ><i class="fa-solid fa-triangle-exclamation"></i>&nbsp;{{ 'Unknown document' | transloco }} (pid
               {{ documentPid }})</span
             >
           }
@@ -40,7 +40,7 @@ import { NotesComponent } from '../../components/notes/notes.component';
       </div>
     }
   `,
-  imports: [DocumentBriefViewComponent, NotesComponent, Bind, OverlayBadge, TranslatePipe],
+  imports: [DocumentBriefViewComponent, NotesComponent, Bind, OverlayBadge, TranslocoPipe],
 })
 export class OrderLineTypeComponent extends FieldType implements OnInit {
   private recordService: RecordService = inject(RecordService);

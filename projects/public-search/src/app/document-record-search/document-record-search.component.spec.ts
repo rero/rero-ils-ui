@@ -4,8 +4,7 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { provideTranslateService } from '@ngx-translate/core';
-import { RecordSearchComponent, RecordService } from '@rero/ng-core';
+import { provideCoreTranslateTesting, RecordSearchComponent, RecordService } from '@rero/ng-core';
 import { of } from 'rxjs';
 
 import { DocumentRecordSearchComponent } from './document-record-search.component';
@@ -39,7 +38,7 @@ describe('DocumentRecordSearchComponent', () => {
             children: [{ path: '', component: DocumentRecordSearchComponent }],
           },
         ]),
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         { provide: RecordService, useValue: recordService },
       ],
     }).overrideComponent(DocumentRecordSearchComponent, {

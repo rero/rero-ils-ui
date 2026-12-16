@@ -6,17 +6,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <dl class="metadata">
   <!-- AUTHORIZED ACCESS POINT(S) -->
   @if (record().authorized_access_point) {
-    <dt>{{ 'Authorized access point' | translate }}</dt>
+    <dt>{{ 'Authorized access point' | transloco }}</dt>
     <dd>{{ record().authorized_access_point }}</dd>
   }
   <!-- BNF TYPE -->
   @if (record().bnf_type) {
-    <dt>{{ 'Type' | translate }}</dt>
+    <dt>{{ 'Type' | transloco }}</dt>
     <dd>{{ record().bnf_type }}</dd>
   }
   <!-- VARIANT ACCESS POINT(S) -->
   @if (record().variant_access_point) {
-    <dt>{{ 'Variant access point' | translate }}</dt>
+    <dt>{{ 'Variant access point' | transloco }}</dt>
     <dd>
       <ul class="ui:list-none">
         @for (variant_access_point of record().variant_access_point; track $index) {
@@ -27,7 +27,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   }
   <!-- BROADER -->
   @if (record().broader) {
-    <dt>{{ 'Broader' | translate }}</dt>
+    <dt>{{ 'Broader' | transloco }}</dt>
     <dd>
       <ul class="ui:list-none">
         @for (broader of record().broader; track $index) {
@@ -38,7 +38,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   }
   <!-- NARROWER -->
   @if (record().narrower) {
-    <dt>{{ 'Narrower' | translate }}</dt>
+    <dt>{{ 'Narrower' | transloco }}</dt>
     <dd>
       <ul class="ui:list-none">
         @for (narrower of record().narrower; track $index) {
@@ -49,7 +49,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   }
   <!-- RELATED -->
   @if (record().related) {
-    <dt>{{ 'Related' | translate }}</dt>
+    <dt>{{ 'Related' | transloco }}</dt>
     <dd>
       <ul class="ui:list-none">
         @for (related of record().related; track $index) {
@@ -61,7 +61,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
   <!-- CLASSIFICATION(S) -->
   @if (record().classification) {
-    <dt>{{ 'Classification' | translate }}</dt>
+    <dt>{{ 'Classification' | transloco }}</dt>
     <dd>
       <ul class="ui:list-none">
         @for (classification of record().classification; track $index) {
@@ -73,7 +73,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               <span>{{ classification.name }}</span>
             }
             @if (classification.type) {
-              <p-tag severity="secondary" [value]="classification.type | translate" />
+              <p-tag severity="secondary" [value]="classification.type | transloco" />
             }
           </li>
         }
@@ -84,18 +84,18 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   @if (exactMatch().length > 0) {
     <ng-container
       [ngTemplateOutlet]="match"
-      [ngTemplateOutletContext]="{ item: { match: exactMatch(), title: 'Exact match' | translate } }"></ng-container>
+      [ngTemplateOutletContext]="{ item: { match: exactMatch(), title: 'Exact match' | transloco } }"></ng-container>
   }
   <!-- CLOSE MATCH -->
   @if (closeMatch().length > 0) {
     <ng-container
       [ngTemplateOutlet]="match"
-      [ngTemplateOutletContext]="{ item: { match: closeMatch(), title: 'Close match' | translate } }"></ng-container>
+      [ngTemplateOutletContext]="{ item: { match: closeMatch(), title: 'Close match' | transloco } }"></ng-container>
   }
 </dl>
 
 <ng-template #match let-item="item">
-  <dt>{{ item.title | translate }}</dt>
+  <dt>{{ item.title | transloco }}</dt>
   <dd>
     <ul class="ui:list-none">
       @for (match of item.match; track $index) {

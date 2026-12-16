@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { TestBed } from '@angular/core/testing';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { testUserPatronMultipleOrganisationsWithSettings, User } from '@rero/shared';
 import { of } from 'rxjs';
@@ -41,7 +41,7 @@ describe('PatronProfileStore', () => {
             getPublicIllRequest: vi.fn().mockReturnValue(of({ hits: { hits: [], total: 0 } })),
           },
         },
-        { provide: TranslateService, useValue: { instant: vi.fn((value: string) => value) } },
+        { provide: TranslocoService, useValue: { translate: vi.fn((value: string) => value) } },
         { provide: MessageService, useValue: { add: vi.fn() } },
       ],
     }).inject(PatronProfileStore);

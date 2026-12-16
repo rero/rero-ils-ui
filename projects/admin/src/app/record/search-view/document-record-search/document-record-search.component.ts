@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { Component, computed, inject } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { RecordSearchComponent, RecordSearchPageComponent, RecordSearchStore } from '@rero/ng-core';
 import { AppStore } from '@rero/shared';
 
@@ -12,7 +12,7 @@ import { DocumentAdvancedSearchComponent } from '../document-advanced-search.com
 @Component({
   selector: 'admin-document-record-search',
   templateUrl: './document-record-search.component.html',
-  imports: [TranslatePipe, RecordSearchComponent, DocumentAdvancedSearchComponent],
+  imports: [TranslocoPipe, RecordSearchComponent, DocumentAdvancedSearchComponent],
   providers: [RecordSearchStore],
 })
 export class DocumentRecordSearchComponent extends RecordSearchPageComponent {

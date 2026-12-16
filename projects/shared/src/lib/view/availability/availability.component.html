@@ -12,7 +12,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       @case ('item') {
         @switch (data.status) {
           @case ('on_loan') {
-            {{ 'due until' | translate }}
+            {{ 'due until' | transloco }}
             {{ data.due_date | dateTranslate: 'shortDate' }}
           }
           @default {
@@ -20,11 +20,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           }
         }
         @if (data.number_of_request > 0) {
-          ({{ data.number_of_request }} {{ (data.number_of_request > 1 ? 'requests' : 'request') | translate }})
+          ({{ data.number_of_request }} {{ (data.number_of_request > 1 ? 'requests' : 'request') | transloco }})
         }
       }
       @default {
-        {{ (data.available ? 'available' : 'not available') | translate }}
+        {{ (data.available ? 'available' : 'not available') | transloco }}
       }
     }
   </div>

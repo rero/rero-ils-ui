@@ -8,7 +8,7 @@ import {
   PatronTransactionEvent,
   PatronTransactionEventType,
 } from '@app/admin/classes/patron-transaction';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
 import { AppStore } from '@rero/shared';
@@ -27,7 +27,7 @@ import { PatronTransactionEventOverdueComponent } from './patron-transaction-eve
     Tag,
     CurrencyPipe,
     DatePipe,
-    TranslatePipe,
+    TranslocoPipe,
   ],
 })
 export class PatronTransactionEventsBriefViewComponent implements OnInit {

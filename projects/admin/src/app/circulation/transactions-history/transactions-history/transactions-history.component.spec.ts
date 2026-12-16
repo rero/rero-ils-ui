@@ -4,7 +4,7 @@
 import { Component, input, output, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TransactionRecord } from '@app/admin/circulation/model/circulation.model';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { AppStore, OperationLogsApiService } from '@rero/shared';
 import { of } from 'rxjs';
 
@@ -77,7 +77,7 @@ describe('TransactionsHistoryComponent', () => {
     await TestBed.configureTestingModule({
       imports: [TransactionsHistoryComponent],
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         { provide: OperationLogsApiService, useValue: operationLogsApiServiceMock },
         { provide: AppStore, useValue: appStoreMock },
       ],

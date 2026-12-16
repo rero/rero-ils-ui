@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, UntypedFormControl, UntypedFormGroup } from '@angular/forms';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
 import { FormlyJsonschema } from '@ngx-formly/core/json-schema';
-import { TranslatePipe } from '@ngx-translate/core';
 import { MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -14,7 +14,6 @@ import {
   CONFIG,
   HttpPendingService,
   JSONSchema7,
-  NgCoreTranslateService,
   RecordService,
   removeEmptyValues,
   SearchInputComponent,
@@ -27,7 +26,7 @@ import { debounceTime, map, switchMap, tap } from 'rxjs/operators';
 @Component({
   selector: 'admin-user-id-editor',
   templateUrl: './user-id-editor.component.html',
-  imports: [SearchInputComponent, Bind, Divider, FormsModule, ReactiveFormsModule, Button, FormlyModule, TranslatePipe],
+  imports: [SearchInputComponent, Bind, Divider, FormsModule, ReactiveFormsModule, Button, FormlyModule, TranslocoPipe],
 })
 export class UserIdEditorComponent implements OnInit {
   private messageService: MessageService = inject(MessageService);
@@ -35,7 +34,7 @@ export class UserIdEditorComponent implements OnInit {
   private dynamicDialogRef: DynamicDialogRef = inject(DynamicDialogRef);
   private recordService: RecordService = inject(RecordService);
   private formlyJsonschema: FormlyJsonschema = inject(FormlyJsonschema);
-  private translateService: NgCoreTranslateService = inject(NgCoreTranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private appStore = inject(AppStore);
   readonly httpPending = inject(HttpPendingService);
 
@@ -148,8 +147,8 @@ export class UserIdEditorComponent implements OnInit {
           if (res.hits.hits.length === 0) {
             this.messageService.add({
               severity: 'warn',
-              summary: this.translateService.instant('User'),
-              detail: this.translateService.instant('User not found.'),
+              summary: this.transloco.translate('User'),
+              detail: this.transloco.translate('User not found.'),
               life: CONFIG.MESSAGE_LIFE,
             });
             return null;
@@ -171,8 +170,8 @@ export class UserIdEditorComponent implements OnInit {
             if (patronAccount != null) {
               this.messageService.add({
                 severity: 'info',
-                summary: this.translateService.instant('User'),
-                detail: this.translateService.instant('This person is already registered in your organisation.'),
+                summary: this.transloco.translate('User'),
+                detail: this.transloco.translate('This person is already registered in your organisation.'),
                 life: CONFIG.MESSAGE_LIFE,
               });
               return of(null);
@@ -180,8 +179,8 @@ export class UserIdEditorComponent implements OnInit {
           }
           this.messageService.add({
             severity: 'info',
-            summary: this.translateService.instant('User'),
-            detail: this.translateService.instant('The personal data has been successfully linked to this patron.'),
+            summary: this.transloco.translate('User'),
+            detail: this.transloco.translate('The personal data has been successfully linked to this patron.'),
             life: CONFIG.MESSAGE_LIFE,
           });
           this.loadedUserID = model.id;
@@ -212,8 +211,8 @@ export class UserIdEditorComponent implements OnInit {
     if (!this.form.valid) {
       this.messageService.add({
         severity: 'error',
-        summary: this.translateService.instant('User'),
-        detail: this.translateService.instant('The form contains errors.'),
+        summary: this.transloco.translate('User'),
+        detail: this.transloco.translate('The form contains errors.'),
         sticky: true,
         closable: true,
       });
@@ -233,8 +232,8 @@ export class UserIdEditorComponent implements OnInit {
             error.status === 409 || error.status === 412
               ? {
                   severity: 'warn',
-                  summary: this.translateService.instant('Record conflict'),
-                  detail: this.translateService.instant(
+                  summary: this.transloco.translate('Record conflict'),
+                  detail: this.transloco.translate(
                     'This record has been modified by another user. Please reload the page — your local changes will be lost.',
                   ),
                   sticky: true,
@@ -242,7 +241,7 @@ export class UserIdEditorComponent implements OnInit {
                 }
               : {
                   severity: 'error',
-                  summary: this.translateService.instant('User'),
+                  summary: this.transloco.translate('User'),
                   detail: error.title,
                   sticky: true,
                   closable: true,
@@ -259,7 +258,7 @@ export class UserIdEditorComponent implements OnInit {
         error: (error: any) => {
           this.messageService.add({
             severity: 'error',
-            summary: this.translateService.instant('User'),
+            summary: this.transloco.translate('User'),
             detail: error.title,
             sticky: true,
             closable: true,

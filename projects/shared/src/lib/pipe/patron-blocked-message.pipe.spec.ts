@@ -1,7 +1,8 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { PatronBlockedMessagePipe } from './patron-blocked-message.pipe';
 
@@ -21,7 +22,7 @@ describe('PatronBlockedMessagePipe', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideTranslateService(), PatronBlockedMessagePipe, TranslateService],
+      providers: [provideCoreTranslateTesting(), PatronBlockedMessagePipe, TranslocoService],
     });
     pipe = TestBed.inject(PatronBlockedMessagePipe);
   });

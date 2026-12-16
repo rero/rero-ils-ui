@@ -5,8 +5,8 @@ import { inject, Signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RecordPermissions } from '@app/admin/classes/permissions';
 import { RecordPermissionService } from '@app/admin/service/record-permission.service';
+import { TranslocoService } from '@jsverse/transloco';
 import { patchState, signalStore, withMethods, withProps, withState } from '@ngrx/signals';
-import { TranslateService } from '@ngx-translate/core';
 import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
 import { ActionStatus, CONFIG, RecordService } from '@rero/ng-core';
 import { combineLatest, filter, finalize, map, Observable, of, Subject, switchMap, take, tap } from 'rxjs';
@@ -28,7 +28,7 @@ export const DocumentDetailStore = signalStore(
     messageService: inject(MessageService),
     recordPermissionService: inject(RecordPermissionService),
     recordService: inject(RecordService),
-    translateService: inject(TranslateService),
+    transloco: inject(TranslocoService),
   })),
   withMethods((store) => ({
     clearHoldingsTotal(): void {
@@ -61,8 +61,8 @@ export const DocumentDetailStore = signalStore(
                 delete$.complete();
                 store.messageService.add({
                   severity: 'info',
-                  summary: store.translateService.instant('Confirmed'),
-                  detail: store.translateService.instant('Record deleted.'),
+                  summary: store.transloco.translate('Confirmed'),
+                  detail: store.transloco.translate('Record deleted.'),
                   life: CONFIG.MESSAGE_LIFE,
                 });
               },
@@ -71,8 +71,8 @@ export const DocumentDetailStore = signalStore(
                 delete$.complete();
                 store.messageService.add({
                   severity: 'error',
-                  summary: store.translateService.instant('Error'),
-                  detail: store.translateService.instant(error.title),
+                  summary: store.transloco.translate('Error'),
+                  detail: store.transloco.translate(error.title),
                   sticky: true,
                   closable: true,
                 });

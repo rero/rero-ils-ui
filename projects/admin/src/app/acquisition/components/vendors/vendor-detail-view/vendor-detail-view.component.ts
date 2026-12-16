@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, inject, input } from '@angular/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Ripple } from '@openng/optimus-ui/ripple';
 import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@openng/optimus-ui/tabs';
@@ -24,11 +24,11 @@ import { AddressTypeComponent } from '../../address-type/address-type.component'
     TabPanel,
     AddressTypeComponent,
     TranslateLanguagePipe,
-    TranslatePipe,
+    TranslocoPipe,
   ],
 })
 export class VendorDetailViewComponent {
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   /** Record data */
   readonly record = input<any>();
@@ -41,7 +41,7 @@ export class VendorDetailViewComponent {
    * @return string - language
    */
   get currentLanguage() {
-    return this.translateService.getCurrentLang();
+    return this.transloco.getActiveLang();
   }
 
   filterContact(contacts: any[], type: string): any {

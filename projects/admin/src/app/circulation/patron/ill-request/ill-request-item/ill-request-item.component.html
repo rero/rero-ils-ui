@@ -17,13 +17,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <div class="ui:col-span-2">
     <p-tag
       [severity]="$any(badgeColor(record().metadata.loan_status))"
-      [value]="record().metadata.loan_status | translate" />
+      [value]="record().metadata.loan_status | transloco" />
   </div>
   <div class="ui:col-span-1 ui:text-right">
     <p-button
       icon="fa-solid fa-eye"
       outlined
-      [title]="'Details' | translate"
+      [title]="'Details' | transloco"
       [routerLink]="['/', 'records', 'ill_requests', 'detail', record().metadata.pid]" />
   </div>
   <!-- DETAIL ROWS :: collapsible detail information's -->
@@ -32,22 +32,22 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <dl class="metadata ui:ml-11">
         <!-- PUBLISHER -->
         @if (record().metadata.document.publisher) {
-          <dt>{{ 'Publisher' | translate }}</dt>
+          <dt>{{ 'Publisher' | transloco }}</dt>
           <dd>{{ record().metadata.document.publisher }}</dd>
         }
         <!-- YEAR -->
         @if (record().metadata.document.year) {
-          <dt>{{ 'Year' | translate }}</dt>
+          <dt>{{ 'Year' | transloco }}</dt>
           <dd>{{ record().metadata.document.year }}</dd>
         }
         <!-- IDENTIFIER -->
         @if (record().metadata.document.identifier) {
-          <dt>{{ 'Identifier' | translate }}</dt>
+          <dt>{{ 'Identifier' | transloco }}</dt>
           <dd>{{ record().metadata.document.identifier }}</dd>
         }
         <!-- SOURCE -->
         @if (record().metadata.document.source) {
-          <dt>{{ 'Source' | translate }}</dt>
+          <dt>{{ 'Source' | transloco }}</dt>
           <dd>
             @if (record().metadata.document.source.volume || record().metadata.document.source.number) {
               {{ record().metadata.document.source | journalVolume }}
@@ -55,22 +55,22 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           </dd>
         }
         <!-- SCOPE -->
-        <dt>{{ 'Scope' | translate }}</dt>
+        <dt>{{ 'Scope' | transloco }}</dt>
         <dd>
           @if (record().metadata.copy) {
-            {{ 'Copy' | translate }}
+            {{ 'Copy' | transloco }}
           } @else {
-            {{ 'Loan' | translate }}
+            {{ 'Loan' | transloco }}
           }
         </dd>
         <!-- PAGES -->
         @if (record().metadata.copy && record().metadata.pages) {
-          <dt>{{ 'Pages' | translate }}</dt>
+          <dt>{{ 'Pages' | transloco }}</dt>
           <dd>{{ record().metadata.pages }}</dd>
         }
         <!-- FOUND IN -->
         @if (record().metadata.found_in) {
-          <dt>{{ 'Found in' | translate }}</dt>
+          <dt>{{ 'Found in' | transloco }}</dt>
           <dd>
             <a [title]="record().metadata.found_in.url" [href]="record().metadata.found_in.url" target="_blank">
               {{ record().metadata.found_in.url | truncateText: 80 : '…' : 'char' }}
@@ -79,15 +79,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           </dd>
         }
         <!-- STATUS -->
-        <dt>{{ 'Request status' | translate }}</dt>
+        <dt>{{ 'Request status' | transloco }}</dt>
         <dd>
           <p-tag
             [severity]="$any(badgeColor(record().metadata.status))"
-            [value]="record().metadata.status | translate" />
+            [value]="record().metadata.status | transloco" />
         </dd>
         <!-- NOTES -->
         @if (record().metadata.notes && record().metadata.notes.length > 0) {
-          <dt>{{ 'Note' | translate }}</dt>
+          <dt>{{ 'Note' | transloco }}</dt>
           <dd>
             <ul class="ui:list-none">
               @for (note of record().metadata.notes; track $index) {

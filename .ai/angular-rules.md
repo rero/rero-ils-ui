@@ -62,10 +62,23 @@ function transform(transaction: TransactionRecord): TransactionStatus {
 
 - Use the control flow syntax: `@if`, `@for`, `@switch`.
 - Do not introduce `*ngIf`, `*ngFor`, `*ngSwitch` directives.
-- Translate with the pipe, `{{ 'Key' | translate }}` or
-  `[label]="'Key' | translate"`. Never use the element content as key
-  (`<span translate>Key</span>`) nor a bare `translate` attribute:
-  ngx-translate 18 warns for each element and removes it in version 19.
+- Translate with the Transloco pipe, `{{ 'Key' | transloco }}` or
+  `[label]="'Key' | transloco"` (import `TranslocoPipe`), and in code with
+  `TranslocoService.translate()` or `selectTranslate()`.
+- `translate()` is not reactive: a `computed()` or `effect()` that
+  translates reads `CoreLocaleService.lang()` (`@rero/ng-core`), the
+  language once its translations are loaded. Never react to `langChanges$`
+  alone, it emits before the loading.
+- Mark a key translated at runtime only (a route title, a sort label, a key
+  in a constant) for the extraction with the `_()` marker of ng-core,
+  `title: _('Key')`, imported from `@rero/ng-core`, as in ng-core. Not with
+  `marker()` of the keys manager: `scripts/extract-messages.mjs` imports it
+  in its copy of the sources only. The keys manager does not detect a
+  `TranslocoService` got from an `Injector` either: mark its keys the same
+  way.
+- The languages of the applications are `APP_LANGUAGES` (`@rero/shared`),
+  given to `withTranslations()`: Transloco takes a language missing from
+  them for a scope and prefixes the keys with it (`fr.Key`).
 - Mark an `ngModel` that only drives a control of the component itself (e.g.
   inside a Formly field type) with `[ngModelOptions]="{ standalone: true }"`:
   Angular 22 warns when an `ngModel` sits in a parent form it cannot register

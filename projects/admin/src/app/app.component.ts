@@ -3,9 +3,9 @@
 
 import { AfterViewInit, Component, inject, OnInit } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { HotkeysService } from '@ngneat/hotkeys';
 import { LoadingBarModule } from '@ngx-loading-bar/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ConfirmDialog } from '@openng/optimus-ui/confirmdialog';
 import { DialogService } from '@openng/optimus-ui/dynamicdialog';
 import { Toast } from '@openng/optimus-ui/toast';
@@ -26,7 +26,7 @@ import { CustomShortcutHelpComponent } from './widgets/custom-shortcut-help/cust
     RemoteSearchComponent,
     MenuAppComponent,
     RouterOutlet,
-    TranslatePipe,
+    TranslocoPipe,
     NgxSpinnerComponent,
     Toast,
     ConfirmDialog,
@@ -37,7 +37,7 @@ export class AppComponent implements OnInit, AfterViewInit {
   private keyboardShortcutsService: KeyboardShortcutsService = inject(KeyboardShortcutsService);
   private hotKeysService: HotkeysService = inject(HotkeysService);
   private dialogService: DialogService = inject(DialogService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   /** user */
   get user(): User | null {
     return this.appStore.user();
@@ -52,7 +52,7 @@ export class AppComponent implements OnInit, AfterViewInit {
   ngAfterViewInit() {
     this.hotKeysService.registerHelpModal(() => {
       this.dialogService.open(CustomShortcutHelpComponent, {
-        header: this.translateService.instant('Available Shortcuts'),
+        header: this.transloco.translate('Available Shortcuts'),
         modal: true,
         closable: true,
       });

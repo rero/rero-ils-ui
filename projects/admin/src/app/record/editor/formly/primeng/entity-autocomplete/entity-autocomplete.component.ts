@@ -3,7 +3,7 @@
 import { NgClass } from '@angular/common';
 import { AfterViewInit, Component, inject, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { AutoComplete } from '@openng/optimus-ui/autocomplete';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -29,7 +29,7 @@ import { AddEntityLocalFormComponent } from './add-entity-local-form/add-entity-
             [ngModelOptions]="{ standalone: true }"
             (onChange)="changeFilter($event)">
             <ng-template let-selected #selectedItem>
-              {{ selected.untranslatedLabel | translate }}
+              {{ selected.untranslatedLabel | transloco }}
             </ng-template>
           </p-select>
         </div>
@@ -51,14 +51,14 @@ import { AddEntityLocalFormComponent } from './add-entity-local-form/add-entity-
           <ng-template #group let-data>
             <span class="ui:font-bold">
               @if (data.label === 'local' && isAuthorizedToAddLocalEntity) {
-                {{ 'link to local authority' | translate }}&nbsp;
+                {{ 'link to local authority' | transloco }}&nbsp;
                 <i
                   class="fa-regular fa-square-plus ui:text-xl ui:text-blue-500 ui:hover:text-blue-700 ui:cursor-pointer"
-                  [title]="'Add local entity' | translate"
+                  [title]="'Add local entity' | transloco"
                   aria-hidden="true"
                   (click)="addLocalEntity($event)"></i>
               } @else {
-                {{ 'link to authority {{ sourceName }}' | translate: { sourceName: data.label } }}
+                {{ 'link to authority {{ sourceName }}' | transloco: { sourceName: data.label } }}
               }
             </span>
           </ng-template>
@@ -91,7 +91,7 @@ import { AddEntityLocalFormComponent } from './add-entity-local-form/add-entity-
       </div>
     }
   </div>`,
-  imports: [Bind, Select, FormsModule, AutoComplete, NgClass, Button, TranslatePipe],
+  imports: [Bind, Select, FormsModule, AutoComplete, NgClass, Button, TranslocoPipe],
 })
 export class EntityAutocompleteComponent extends RemoteAutocompleteComponent implements OnDestroy, AfterViewInit {
   private appStore = inject(AppStore);
@@ -114,7 +114,7 @@ export class EntityAutocompleteComponent extends RemoteAutocompleteComponent imp
   addLocalEntity(event: Event): void {
     event.preventDefault();
     const dialog: DynamicDialogRef = this.dialogService.open(AddEntityLocalFormComponent, {
-      header: this.translateService.instant('Add local entity'),
+      header: this.transloco.translate('Add local entity'),
       focusOnShow: false,
       modal: true,
       width: '75vw',

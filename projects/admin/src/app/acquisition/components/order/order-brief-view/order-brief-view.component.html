@@ -17,7 +17,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         [
         <i
           class="fa-solid"
-          [title]="order.status | translate"
+          [title]="order.status | transloco"
           [ngClass]="{
             'fa-inbox': order.status === orderStatus.PENDING,
             'fa-paper-plane': order.status === orderStatus.ORDERED,
@@ -25,7 +25,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             'fa-circle-check text-success': order.status === orderStatus.RECEIVED,
             'fa-ban text-error': order.status === orderStatus.CANCELLED,
           }"></i>
-        {{ order.status | translate }}
+        {{ order.status | transloco }}
         @switch (order.status) {
           @case (orderStatus.ORDERED) {
             - {{ order.order_date | dateTranslate: 'shortDate' }}

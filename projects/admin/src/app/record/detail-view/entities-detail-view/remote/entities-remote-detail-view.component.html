@@ -9,15 +9,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <i class="{{ iconType.class }}" [title]="iconType.title" aria-hidden="true"></i>
     {{ $any(record).metadata | extractSourceField: 'authorized_access_point' }}
   </h1>
-  <small> {{ 'MEF ID' | translate }}: {{ $any(record).metadata.pid }} </small>
-  <p-tag severity="warn" [value]="'Remote' | translate" />
+  <small> {{ 'MEF ID' | transloco }}: {{ $any(record).metadata.pid }} </small>
+  <p-tag severity="warn" [value]="'Remote' | transloco" />
 
   <!-- SOURCES -->
   <div class="ui:mt-2 ui:flex ui:flex-col ui:gap-2">
     @for (source of $any(record).metadata.sources.sort(); track $index) {
       <p-panel class="ui:pb-3">
         <ng-template #header>
-          <span class="ui:font-medium ui:text-lg">{{ source | translate | uppercase }}</span>
+          <span class="ui:font-medium ui:text-lg">{{ source | transloco | uppercase }}</span>
         </ng-template>
         <div class="ui:mt-3 ui:mx-4">
           @switch ($any(record).metadata.type) {
@@ -39,14 +39,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               <admin-remote-topic-detail-view [record]="$any(record).metadata[source]" [source]="source" />
             }
             @default {
-              {{ 'Missing template for this entity type:' | translate }} {{ $any(record).metadata.type }}
+              {{ 'Missing template for this entity type:' | transloco }} {{ $any(record).metadata.type }}
             }
           }
           <!-- IDENTIFIED BY -->
           @if ($any(record).metadata[source].identifiedBy?.length) {
             @if (identifiedByFilter($any(record).metadata[source].identifiedBy).length > 0) {
               <dl class="metadata">
-                <dt>{{ 'Identified by' | translate }}</dt>
+                <dt>{{ 'Identified by' | transloco }}</dt>
                 <dd>
                   <ul class="ui:list-none">
                     @for (
@@ -69,7 +69,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             }
           }
           <dl class="metadata">
-            <dt>{{ 'Id' | translate }}</dt>
+            <dt>{{ 'Id' | transloco }}</dt>
             <dd>{{ $any(record).metadata[source].pid }}</dd>
           </dl>
         </div>

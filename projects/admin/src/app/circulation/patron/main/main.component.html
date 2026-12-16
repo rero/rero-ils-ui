@@ -13,7 +13,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <p-tablist>
       @for (item of menuItems(); track item.id) {
         <p-tab class="ui:flex ui:items-center ui:!gap-2" [value]="item.id" [routerLink]="item.routerLink">
-          <span>{{ item.label | translate }}</span>
+          <span>{{ item.label | transloco }}</span>
           @if ($any(store.statistics())[item.id] > 0) {
             @if (item.withCurrency) {
               <p-badge

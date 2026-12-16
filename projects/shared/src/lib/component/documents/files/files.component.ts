@@ -9,7 +9,7 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Carousel } from '@openng/optimus-ui/carousel';
 import { Dialog } from '@openng/optimus-ui/dialog';
@@ -55,13 +55,13 @@ export type File = {
     InputGroupAddon,
     InputText,
     AsyncPipe,
-    TranslatePipe,
+    TranslocoPipe,
     FaIconClassPipe,
   ],
 })
 export class FilesComponent {
   protected httpService: HttpClient = inject(HttpClient);
-  protected translateService: TranslateService = inject(TranslateService);
+  protected transloco: TranslocoService = inject(TranslocoService);
   protected apiService: ApiService = inject(ApiService);
   protected sanitizer: DomSanitizer = inject(DomSanitizer);
   protected breakpointObserver: BreakpointObserver = inject(BreakpointObserver);
@@ -154,11 +154,11 @@ export class FilesComponent {
   getResultsText(): Observable<string> {
     const total = this.filteredFiles().length;
     if (total === this.files().length) {
-      return this.translateService.stream('{{ total }} results', { total });
+      return this.transloco.selectTranslate('{{ total }} results', { total });
     }
     return total === 0
-      ? this.translateService.stream('no result')
-      : this.translateService.stream('{{ total }} results of {{ remoteTotal }}', {
+      ? this.transloco.selectTranslate('no result')
+      : this.transloco.selectTranslate('{{ total }} results of {{ remoteTotal }}', {
           total,
           remoteTotal: this.files().length,
         });

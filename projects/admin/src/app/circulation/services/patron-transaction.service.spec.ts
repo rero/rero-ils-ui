@@ -12,9 +12,8 @@ import {
   PatronTransactionStatus,
 } from '@app/admin/classes/patron-transaction';
 import { RouteToolService } from '@app/admin/routes/route-tool.service';
-import { provideTranslateService } from '@ngx-translate/core';
 import { MessageService, ToastMessageOptions } from '@openng/optimus-ui/api';
-import { RecordService } from '@rero/ng-core';
+import { provideCoreTranslateTesting, RecordService } from '@rero/ng-core';
 import { apiResponse, AppStore } from '@rero/shared';
 import { of } from 'rxjs';
 
@@ -92,7 +91,7 @@ describe('PatronTransactionService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         PatronTransactionService,
         RouteToolService,
         RecordService,

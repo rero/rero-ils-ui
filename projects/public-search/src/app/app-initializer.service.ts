@@ -1,12 +1,10 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
-
 import { inject, Injectable } from '@angular/core';
-import { InterpolatableTranslationObject } from '@ngx-translate/core';
-import { NgCoreTranslateService } from '@rero/ng-core';
+import { getBrowserLang, Translation, TranslocoService } from '@jsverse/transloco';
 import { AppStore, AppTranslateLanguageService } from '@rero/shared';
 import { from, Observable } from 'rxjs';
-import { switchMap } from 'rxjs/operators';
+import { switchMap, tap } from 'rxjs/operators';
 
 import { AppConfigService } from './app-config.service';
 
@@ -15,19 +13,19 @@ import { AppConfigService } from './app-config.service';
 })
 export class AppInitializerService {
   private appStore = inject(AppStore);
-  private translateService = inject(NgCoreTranslateService);
+  private transloco = inject(TranslocoService);
   private translateLanguageService = inject(AppTranslateLanguageService);
   private appConfigService = inject(AppConfigService);
 
-  load(): Observable<InterpolatableTranslationObject> {
+  load(): Observable<Translation> {
     return this.appStore.load().pipe(switchMap(() => this.initTranslateService()));
   }
 
-  private initTranslateService(): Observable<InterpolatableTranslationObject> {
+  private initTranslateService(): Observable<Translation> {
     let language = this.appStore.settings()?.language;
     if (language == null) {
       language = this.appConfigService.defaultLanguage;
-      const browserLang = this.translateService.getBrowserLang();
+      const browserLang = getBrowserLang();
       if (browserLang) {
         language = this.appStore.availableLanguageCodes().includes(browserLang)
           ? browserLang
@@ -35,7 +33,8 @@ export class AppInitializerService {
       }
     }
     return from(this.translateLanguageService.loadLanguageNow(language)).pipe(
-      switchMap(() => this.translateService.use(language)),
+      switchMap(() => this.transloco.load(language)),
+      tap(() => this.transloco.setActiveLang(language)),
     );
   }
 }

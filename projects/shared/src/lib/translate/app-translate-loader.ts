@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import {
   CORE_TRANSLATION_LOADERS,
   CoreConfigService,
@@ -20,7 +20,7 @@ export const ngCoreI18n =
       .then((r) => r.json())
       .then((data) => ({ default: data }));
 
-@Injectable()
+@Service({ autoProvided: false })
 export class AppTranslateLoader extends CoreTranslateLoader {
   constructor() {
     super();

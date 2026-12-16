@@ -4,13 +4,13 @@
 import { NgClass } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { OpeningHours } from '@app/admin/classes/library';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 
 @Component({
   selector: 'admin-day-opening-hours',
   template: `
     <dl class="metadata ui:mx-2">
-      <dt>{{ day().day | translate }}</dt>
+      <dt>{{ day().day | transloco }}</dt>
       <dd>
         <div class="ui:flex ui:gap-x-3 ui:items-center">
           <i
@@ -26,13 +26,13 @@ import { TranslatePipe } from '@ngx-translate/core';
               }
             }
           } @else {
-            <span class="text-error">{{ 'Closed' | translate }}</span>
+            <span class="text-error">{{ 'Closed' | transloco }}</span>
           }
         </div>
       </dd>
     </dl>
   `,
-  imports: [NgClass, TranslatePipe],
+  imports: [NgClass, TranslocoPipe],
 })
 export class DayOpeningHoursComponent {
   day = input.required<OpeningHours>();

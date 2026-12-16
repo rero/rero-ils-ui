@@ -4,7 +4,7 @@
 
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, Signal } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
 
@@ -13,7 +13,7 @@ import { Match, RawIdentifier, RawMatch } from './model/remote-topic-model';
 @Component({
   selector: 'admin-remote-topic-detail-view',
   templateUrl: './remote-topic-detail-view.component.html',
-  imports: [Bind, Tag, NgTemplateOutlet, TranslatePipe],
+  imports: [Bind, Tag, NgTemplateOutlet, TranslocoPipe],
 })
 export class RemoteTopicDetailViewComponent {
   /** Record metadata */

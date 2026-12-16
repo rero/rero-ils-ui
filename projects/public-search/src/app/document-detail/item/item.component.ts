@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: UCLouvain
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, computed, effect, inject, input } from '@angular/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Nl2brPipe, RecordData } from '@rero/ng-core';
 import { AppStore, AvailabilityComponent, NotesFilterPipe, SafeUrlPipe } from '@rero/shared';
 
@@ -18,13 +18,13 @@ import { ItemRequestComponent } from './item-request.component';
     Nl2brPipe,
     NotesFilterPipe,
     SafeUrlPipe,
-    TranslatePipe,
+    TranslocoPipe,
     ItemRequestComponent,
     PickupLocationComponent,
   ],
 })
 export class ItemComponent {
-  private translateService = inject(TranslateService);
+  private transloco = inject(TranslocoService);
   private appStore = inject(AppStore);
   public itemApiService = inject(ItemApiService);
 
@@ -60,7 +60,7 @@ export class ItemComponent {
         const { circulation_information } = (item.metadata as any).item_type;
         if (circulation_information) {
           const information = circulation_information.find(
-            (obj: any) => obj.language === this.translateService.getCurrentLang(),
+            (obj: any) => obj.language === this.transloco.getActiveLang(),
           );
           if (information) {
             this.circulationInformation = information.label;
@@ -72,6 +72,6 @@ export class ItemComponent {
 
   /** Current interface language */
   get language() {
-    return this.translateService.getCurrentLang();
+    return this.transloco.getActiveLang();
   }
 }

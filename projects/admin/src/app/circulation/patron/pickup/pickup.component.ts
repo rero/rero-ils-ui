@@ -3,7 +3,7 @@
 
 import { Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Card } from '@openng/optimus-ui/card';
 import { filter, switchMap } from 'rxjs/operators';
 
@@ -14,7 +14,7 @@ import { PickupItemComponent } from './pickup-item/pickup-item.component';
 @Component({
   selector: 'admin-pickup',
   templateUrl: './pickup.component.html',
-  imports: [TranslatePipe, PickupItemComponent, Card],
+  imports: [TranslocoPipe, PickupItemComponent, Card],
 })
 export class PickupComponent {
   private patronService: PatronService = inject(PatronService);

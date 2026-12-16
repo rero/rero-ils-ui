@@ -4,8 +4,8 @@
 import { NgClass } from '@angular/common';
 import { Component, inject, input, OnInit } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { LoadingBarModule } from '@ngx-loading-bar/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { MenuItem } from '@openng/optimus-ui/api';
 import { Ripple } from '@openng/optimus-ui/ripple';
 import { Tab, TabList, TabPanel, TabPanels, Tabs } from '@openng/optimus-ui/tabs';
@@ -19,7 +19,7 @@ import { ElectronicHoldingsComponent } from './holdings/electronic-holdings/elec
   selector: 'public-search-document-detail-vew',
   templateUrl: './document-detail-view.component.html',
   imports: [
-    TranslatePipe,
+    TranslocoPipe,
     LoadingBarModule,
     Tabs,
     TabList,
@@ -37,7 +37,7 @@ import { ElectronicHoldingsComponent } from './holdings/electronic-holdings/elec
 export class DocumentDetailViewComponent implements OnInit {
   private appStore = inject(AppStore);
   private documentApiService = inject(DocumentApiService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   viewcode = input.required<string>();
   documentpid = input.required<string>();
@@ -58,12 +58,12 @@ export class DocumentDetailViewComponent implements OnInit {
     this.exportItems = [
       {
         icon: 'fa-regular fa-file-code',
-        label: this.translateService.instant('JSON Data'),
+        label: this.transloco.translate('JSON Data'),
         url: `/api/documents/${this.documentpid()}?format=json`,
       },
       {
         icon: 'fa-regular fa-file-lines',
-        label: this.translateService.instant('RIS (Zotero...)'),
+        label: this.transloco.translate('RIS (Zotero...)'),
         url: `/api/documents/${this.documentpid()}?format=ris`,
       },
     ];

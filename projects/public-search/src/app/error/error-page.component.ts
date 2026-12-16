@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { _ as marker, TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { MessageModule } from '@openng/optimus-ui/message';
+import { _ as marker } from '@rero/ng-core';
 import { map } from 'rxjs/operators';
 
 export function _(str: string) {
@@ -18,11 +19,11 @@ export function _(str: string) {
       <div class="ui:w-full">
         <h3>{{ msg.summary }}</h3>
         <p>{{ msg.detail }}</p>
-        <em>{{ 'For any information please contact system administrator.' | translate }}</em>
+        <em>{{ 'For any information please contact system administrator.' | transloco }}</em>
       </div>
     </p-message>
   `,
-  imports: [TranslatePipe, MessageModule],
+  imports: [TranslocoPipe, MessageModule],
 })
 export class ErrorPageComponent implements OnInit {
   private route: ActivatedRoute = inject(ActivatedRoute);

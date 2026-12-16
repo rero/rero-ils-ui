@@ -6,9 +6,9 @@ import { DebugElement } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
-import { provideTranslateService } from '@ngx-translate/core';
 import { ButtonModule } from '@openng/optimus-ui/button';
 import { DynamicDialogModule, DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { CheckinActionComponent } from './checkin-action.component';
 
@@ -19,7 +19,7 @@ describe('CheckinActionComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [RouterModule, ButtonModule, DynamicDialogModule, CheckinActionComponent],
-      providers: [provideTranslateService(), DynamicDialogRef, provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideCoreTranslateTesting(), DynamicDialogRef, provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
   });
 

@@ -3,7 +3,7 @@
 import { NgClass } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { TruncateTextPipe } from '@rero/ng-core';
 
 @Component({
@@ -21,18 +21,18 @@ import { TruncateTextPipe } from '@rero/ng-core';
         <div [innerHTML]="record().metadata.description | truncateText: 30"></div>
       }
       <dl class="metadata">
-        <dt>{{ 'Category' | translate }}</dt>
-        <dd>{{ record().metadata.category.type | translate }}</dd>
+        <dt>{{ 'Category' | transloco }}</dt>
+        <dd>{{ record().metadata.category.type | transloco }}</dd>
 
-        <dt>{{ 'Indicator' | translate }}</dt>
-        <dd>{{ record().metadata.category.indicator.type | translate }}</dd>
+        <dt>{{ 'Indicator' | transloco }}</dt>
+        <dd>{{ record().metadata.category.indicator.type | transloco }}</dd>
       </dl>
     </div>
   `,
-  imports: [NgClass, RouterLink, TruncateTextPipe, TranslatePipe],
+  imports: [NgClass, RouterLink, TruncateTextPipe, TranslocoPipe],
 })
 export class StatisticsCfgBriefViewComponent {
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   /** Record data */
   record = input<any>();
@@ -48,8 +48,6 @@ export class StatisticsCfgBriefViewComponent {
    * @returns string - status
    */
   get activeLabel() {
-    return this.record().metadata.is_active
-      ? this.translateService.instant('Active')
-      : this.translateService.instant('Inactive');
+    return this.record().metadata.is_active ? this.transloco.translate('Active') : this.transloco.translate('Inactive');
   }
 }

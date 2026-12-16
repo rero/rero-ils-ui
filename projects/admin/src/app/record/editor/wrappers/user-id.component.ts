@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import { Component, inject, OnDestroy, OnInit, signal, WritableSignal } from '@angular/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { FieldWrapper } from '@ngx-formly/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DialogService, DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
@@ -23,18 +23,18 @@ import { UserIdEditorComponent } from '../../custom-editor/user-id-editor/user-i
             ({{ user().metadata.city }})
           }
         </strong>
-        <p-button size="small" [label]="'Edit' | translate" outlined (onClick)="openModal()" />
+        <p-button size="small" [label]="'Edit' | transloco" outlined (onClick)="openModal()" />
       } @else {
-        <p-button size="small" [label]="'Create' | translate" outlined (onClick)="openModal()" />
+        <p-button size="small" [label]="'Create' | transloco" outlined (onClick)="openModal()" />
       }
     </div>
   `,
-  imports: [Bind, Button, TranslatePipe],
+  imports: [Bind, Button, TranslocoPipe],
 })
 export class UserIdComponent extends FieldWrapper implements OnInit, OnDestroy {
   private dialogService: DialogService = inject(DialogService);
   private recordService: RecordService = inject(RecordService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   /** current user */
   user: WritableSignal<any> = signal(undefined);
@@ -61,7 +61,7 @@ export class UserIdComponent extends FieldWrapper implements OnInit, OnDestroy {
    */
   openModal(): void {
     const ref: DynamicDialogRef = this.dialogService.open(UserIdEditorComponent, {
-      header: this.translateService.instant('Personal informations'),
+      header: this.transloco.translate('Personal informations'),
       modal: true,
       focusOnShow: false,
       closable: true,

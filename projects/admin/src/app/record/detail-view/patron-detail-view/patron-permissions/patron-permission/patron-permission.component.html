@@ -23,7 +23,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         @for (role of permission().reasons | keyvalue; track $index) {
           <li>
             <div class="ui:grid ui:grid-cols-12 ui:gap-4">
-              <div class="ui:col-span-6">{{ role.key | translate }}</div>
+              <div class="ui:col-span-6">{{ role.key | transloco }}</div>
               <div>
                 <i
                   class="fa-solid fa-square"

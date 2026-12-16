@@ -9,7 +9,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <div class="ui:grid ui:grid-cols-12 ui:gap-4 ui:p-2 ui:items-center">
       <span class="ui:col-start-2 ui:col-span-8">{{ issue().issue }}</span>
       <span class="ui:col-span-3 ui:text-right">
-        {{ 'expected at' | translate }}
+        {{ 'expected at' | transloco }}
         {{ issue().expected_date | dateTranslate: 'shortDate' }}
       </span>
     </div>

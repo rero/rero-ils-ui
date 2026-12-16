@@ -5,6 +5,7 @@ import { computed, inject } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { HoldingsApiService } from '@app/admin/api/holdings-api.service';
 import { HoldingsService, PredictionIssue } from '@app/admin/service/holdings.service';
+import { TranslocoService } from '@jsverse/transloco';
 import {
   patchState,
   signalMethod,
@@ -16,10 +17,9 @@ import {
   withState,
 } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { _, TranslateService } from '@ngx-translate/core';
 import { MessageService } from '@openng/optimus-ui/api';
 import { PaginatorState } from '@openng/optimus-ui/paginator';
-import { CONFIG, RecordUiService } from '@rero/ng-core';
+import { _, CONFIG, RecordUiService } from '@rero/ng-core';
 import {
   AppStore,
   EsRecord,
@@ -76,7 +76,7 @@ export const HoldingsSerialStore = signalStore(
     holdingsService: inject(HoldingsService),
     holdingsApiService: inject(HoldingsApiService),
     messageService: inject(MessageService),
-    translateService: inject(TranslateService),
+    transloco: inject(TranslocoService),
     appStore: inject(AppStore),
     recordUiService: inject(RecordUiService),
   })),
@@ -167,7 +167,7 @@ export const HoldingsSerialStore = signalStore(
           } else {
             store.messageService.add({
               severity: 'error',
-              summary: store.translateService.instant(_('Issue creation failed!')),
+              summary: store.transloco.translate(_('Issue creation failed!')),
               sticky: true,
               closable: true,
             });
@@ -176,8 +176,8 @@ export const HoldingsSerialStore = signalStore(
         tap(() =>
           store.messageService.add({
             severity: 'success',
-            summary: store.translateService.instant(_('Issue')),
-            detail: store.translateService.instant(_('New issue created.')),
+            summary: store.transloco.translate(_('Issue')),
+            detail: store.transloco.translate(_('New issue created.')),
             life: CONFIG.MESSAGE_LIFE,
           }),
         ),

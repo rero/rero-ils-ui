@@ -4,21 +4,21 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
 @if (record(); as rec) {
-  <h1>{{ rec.metadata.name | translate }}</h1>
+  <h1>{{ rec.metadata.name | transloco }}</h1>
   <article class="ui:mt-4">
     <!-- DETAILS -->
     <section>
       <dl class="metadata">
-        <dt>{{ 'Name' | translate }}</dt>
+        <dt>{{ 'Name' | transloco }}</dt>
         <dd id="cipo-name">{{ rec.metadata.name }}</dd>
         @if (rec.metadata.description) {
-          <dt>{{ 'Description' | translate }}</dt>
+          <dt>{{ 'Description' | transloco }}</dt>
           <dd id="cipo-description">{{ rec.metadata.description }}</dd>
         }
-        <dt>{{ 'Level' | translate }}</dt>
+        <dt>{{ 'Level' | transloco }}</dt>
         <dd id="cipo-level">
           @if (rec.metadata.policy_library_level) {
-            {{ 'Library' | translate }}
+            {{ 'Library' | transloco }}
             <ul class="ui:list-none">
               @for (library of rec.metadata.libraries; track $index) {
                 <li>
@@ -28,7 +28,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               }
             </ul>
           } @else {
-            {{ 'Organisation' | translate }}
+            {{ 'Organisation' | transloco }}
           }
         </dd>
       </dl>
@@ -36,10 +36,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
     <!-- CIRCULATION SETTINGS -->
     <section class="ui:mt-4">
-      <p-panel [header]="'Circulation settings' | translate">
+      <p-panel [header]="'Circulation settings' | transloco">
         <dl class="metadata ui:my-4 ui:mx-4">
           <!-- IS DEFAULT -->
-          <dt>{{ 'Is default' | translate }}</dt>
+          <dt>{{ 'Is default' | transloco }}</dt>
           <dd>
             @if (rec.metadata.is_default) {
               <i id="cipo-is-default" class="fa-solid fa-check text-success" aria-hidden="true"></i>
@@ -48,26 +48,26 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             }
           </dd>
           <!-- CHECKOUT SETTINGS-->
-          <dt>{{ 'Allow checkout' | translate }}</dt>
+          <dt>{{ 'Allow checkout' | transloco }}</dt>
           @if (checkoutIsAllowed()) {
             <dd class="ui:flex ui:gap-2">
               <i id="cipo-allow-checkout" class="fa-solid fa-check text-success" aria-hidden="true"></i>
               <dl class="metadata" style="padding-top: 0 !important">
-                <dt>{{ 'Checkout duration' | translate }}</dt>
+                <dt>{{ 'Checkout duration' | transloco }}</dt>
                 <dd id="cipo-checkout-duration">
                   {{ rec.metadata.checkout_duration }}
-                  {{ rec.metadata.checkout_duration | i18nPlural: { '=1': 'day', other: 'days' } | translate }}
+                  {{ rec.metadata.checkout_duration | i18nPlural: { '=1': 'day', other: 'days' } | transloco }}
                 </dd>
-                <dt>{{ 'Number of renewals' | translate }}</dt>
+                <dt>{{ 'Number of renewals' | transloco }}</dt>
                 <dd id="cipo-cnumber-renewals">
                   {{ rec.metadata.number_renewals }}
                 </dd>
-                <dt>{{ 'Renewal duration' | translate }}</dt>
+                <dt>{{ 'Renewal duration' | transloco }}</dt>
                 <dd id="cipo-renewal-duration">
                   {{ rec.metadata.renewal_duration }}
-                  {{ rec.metadata.renewal_duration | i18nPlural: { '=1': 'day', other: 'days' } | translate }}
+                  {{ rec.metadata.renewal_duration | i18nPlural: { '=1': 'day', other: 'days' } | transloco }}
                 </dd>
-                <dt>{{ 'Automatic renewal' | translate }}</dt>
+                <dt>{{ 'Automatic renewal' | transloco }}</dt>
                 <dd id="cipo-auto-renewal">
                   @if (rec.metadata.automatic_renewal) {
                     <i class="fa-solid fa-check text-success" aria-hidden="true"></i>
@@ -82,7 +82,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               <i id="cipo-allow-checkout" class="fa-solid fa-xmark text-error" aria-hidden="true"></i>
             </dd>
           }
-          <dt>{{ 'Allow requests' | translate }}</dt>
+          <dt>{{ 'Allow requests' | transloco }}</dt>
           <dd>
             @if (rec.metadata.allow_requests) {
               <i id="cipo-allow-request" class="fa-solid fa-check text-success" aria-hidden="true"></i>
@@ -97,19 +97,19 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <!-- REMINDERS -->
     @if (reminders().length > 0) {
       <section class="ui:mt-4">
-        <p-panel [header]="'Reminders' | translate">
+        <p-panel [header]="'Reminders' | transloco">
           <p-table class="ui:m-1" stripedRows [value]="reminders()" size="small">
             <ng-template #header>
               <tr>
-                <th>{{ 'Type' | translate }}</th>
-                <th>{{ 'Days Delay' | translate }}</th>
-                <th>{{ 'Communication channel' | translate }}</th>
-                <th>{{ 'Amount' | translate }}</th>
+                <th>{{ 'Type' | transloco }}</th>
+                <th>{{ 'Days Delay' | transloco }}</th>
+                <th>{{ 'Communication channel' | transloco }}</th>
+                <th>{{ 'Amount' | transloco }}</th>
               </tr>
             </ng-template>
             <ng-template #body let-reminder>
               <tr>
-                <td>{{ reminder.type | translate }}</td>
+                <td>{{ reminder.type | transloco }}</td>
                 <td>
                   <i
                     class="fa-solid"
@@ -119,7 +119,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     }"></i>
                   {{ reminder.days_delay }}
                 </td>
-                <td>{{ reminder.communication_channel | translate }}</td>
+                <td>{{ reminder.communication_channel | transloco }}</td>
                 <td>
                   @if (reminder.fee_amount) {
                     {{ reminder.fee_amount | currency: org_currency() }}
@@ -137,12 +137,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <!-- OVERDUE FEES -->
     @if (overdues().length > 0) {
       <section class="ui:mt-4">
-        <p-panel [header]="'Overdue fees' | translate">
+        <p-panel [header]="'Overdue fees' | transloco">
           <p-table class="ui:m-1" stripedRows [value]="overdues()" size="small">
             <ng-template #header>
               <tr>
-                <th class="ui:pl-2">{{ 'Interval of days' | translate }}</th>
-                <th>{{ 'Amount/day' | translate }}</th>
+                <th class="ui:pl-2">{{ 'Interval of days' | transloco }}</th>
+                <th>{{ 'Amount/day' | transloco }}</th>
               </tr>
             </ng-template>
             <ng-template #body let-overdue>
@@ -156,7 +156,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     <span class="ui:text-muted-color">&infin;</span>
                   }
                 </td>
-                <td>{{ overdue.fee_amount | currency: org_currency() }} / {{ 'day' | translate }}</td>
+                <td>{{ overdue.fee_amount | currency: org_currency() }} / {{ 'day' | transloco }}</td>
               </tr>
             </ng-template>
           </p-table>
@@ -167,12 +167,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <!-- APPLICATION -->
     @if (rec.metadata.settings) {
       <section class="ui:mt-4">
-        <p-panel [header]="'Application' | translate">
+        <p-panel [header]="'Application' | transloco">
           <p-table class="ui:m-1" stripedRows [value]="settings() | keyvalue" size="small">
             <ng-template #header>
               <tr>
-                <th rowspan="2" class="ui:align-bottom ui:pl-2">{{ 'Patron types' | translate }}</th>
-                <th [attr.colspan]="itemTypes().size" class="ui:text-center">{{ 'Item types' | translate }}</th>
+                <th rowspan="2" class="ui:align-bottom ui:pl-2">{{ 'Patron types' | transloco }}</th>
+                <th [attr.colspan]="itemTypes().size" class="ui:text-center">{{ 'Item types' | transloco }}</th>
               </tr>
               <tr>
                 @for (itemType of itemTypes(); track $index) {

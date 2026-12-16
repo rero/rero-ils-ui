@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DynamicDialogConfig, DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
@@ -11,7 +11,7 @@ import { Message } from '@openng/optimus-ui/message';
 @Component({
   selector: 'admin-dialog-import',
   templateUrl: './dialog-import.component.html',
-  imports: [RouterLink, Bind, Button, TranslatePipe, Message],
+  imports: [RouterLink, Bind, Button, TranslocoPipe, Message],
 })
 export class DialogImportComponent implements OnInit {
   private dynamicDialogRef: DynamicDialogRef = inject(DynamicDialogRef);

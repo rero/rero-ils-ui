@@ -5,7 +5,7 @@ import { AsyncPipe } from '@angular/common';
 import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TransactionStatusPipe } from '@app/admin/pipe/transaction-status.pipe';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
 import { GetRecordPipe } from '@rero/ng-core';
@@ -23,7 +23,7 @@ import { CirculationLogComponent } from '../circulation-log.component';
     RouterLink,
     Tag,
     TransactionStatusPipe,
-    TranslatePipe,
+    TranslocoPipe,
   ],
 })
 export class CirculationLogLoanComponent {

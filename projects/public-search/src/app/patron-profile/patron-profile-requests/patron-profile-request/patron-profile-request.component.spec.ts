@@ -4,9 +4,8 @@ import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
 import { MessageService } from '@openng/optimus-ui/api';
-import { RecordService } from '@rero/ng-core';
+import { provideCoreTranslateTesting, RecordService } from '@rero/ng-core';
 import { AppStore, testUserPatronWithSettings, User } from '@rero/shared';
 import { cloneDeep } from 'lodash-es';
 import { of } from 'rxjs';
@@ -46,7 +45,7 @@ describe('PatronProfileRequestComponent', () => {
       schemas: [NO_ERRORS_SCHEMA],
       imports: [PatronProfileRequestComponent],
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         { provide: AppStore, useValue: appStoreSpy },
         {
           provide: LoanApiService,

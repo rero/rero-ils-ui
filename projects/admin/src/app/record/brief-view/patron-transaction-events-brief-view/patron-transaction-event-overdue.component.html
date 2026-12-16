@@ -7,12 +7,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   @if (parent().document) {
     {{ parent().document.title | mainTitle }}
   } @else if (parent().note) {
-    [{{ 'Note' | translate }}: {{ parent().note }}]
+    [{{ 'Note' | transloco }}: {{ parent().note }}]
   }
 </h5>
 <dl class="metadata">
   @if (parent().loan) {
-    <dt>{{ 'Call number' | translate }}</dt>
+    <dt>{{ 'Call number' | transloco }}</dt>
     <dd>
       @if (parent().loan.item) {
         <shared-inherited-call-number [item]="parent().loan?.item" />
@@ -23,7 +23,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       }
     </dd>
   }
-  <dt>{{ 'Patron' | translate }}</dt>
+  <dt>{{ 'Patron' | transloco }}</dt>
   <dd>
     @if (parent().patron.barcode) {
       <a

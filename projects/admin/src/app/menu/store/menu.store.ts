@@ -7,9 +7,9 @@ import {
   LIBRARIAN_STORAGE_KEYS,
   LIBRARIAN_STORAGE_KEYS_KEPT_ON_LOGOUT,
 } from '@app/admin/service/librarian-storage-keys';
+import { TranslocoService } from '@jsverse/transloco';
 import { patchState, signalStore, withComputed, withHooks, withMethods, withState } from '@ngrx/signals';
 import { rxMethod } from '@ngrx/signals/rxjs-interop';
-import { TranslateService } from '@ngx-translate/core';
 import { MenuItem } from '@openng/optimus-ui/api';
 import { LocalStorageService } from '@rero/ng-core';
 import { AppStore, EsResult, PERMISSION_OPERATOR } from '@rero/shared';
@@ -111,7 +111,7 @@ export const MenuStore = signalStore(
       appStore = inject(AppStore),
       librarySwitchStorageService = inject(LibrarySwitchStorageService),
       libraryApiService = inject(LibraryApiService),
-      translateService = inject(TranslateService),
+      transloco = inject(TranslocoService),
       httpClient = inject(HttpClient),
       localStorageService = inject(LocalStorageService),
       document = inject(DOCUMENT),
@@ -192,15 +192,15 @@ export const MenuStore = signalStore(
         },
 
         generateMenuLanguages(): MenuItem[] {
-          const currentLanguage = translateService.getCurrentLang();
+          const currentLanguage = transloco.getActiveLang();
           return appStore
             .availableLanguageCodes()
             .map((language: string) => ({
-              label: translateService.instant(`ui_language_${language}`),
+              label: transloco.translate(`ui_language_${language}`),
               translateLabel: `ui_language_${language}`,
               id: `lang-${language}`,
               styleClass: currentLanguage === language ? 'ui:font-bold' : '',
-              // Reload rather than translateService.use(): LOCALE_ID and the pipes
+              // Reload rather than setActiveLang(): LOCALE_ID and the pipes
               // depending on it are only resolved at startup.
               command: () =>
                 httpClient.post(`/language`, { lang: language }).subscribe(() => document.location.reload()),

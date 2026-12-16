@@ -4,7 +4,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { RouterModule } from '@angular/router';
 import { LoadingBarModule } from '@ngx-loading-bar/core';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { AppComponent } from './app.component';
 
@@ -12,7 +12,7 @@ describe('AppComponent', () => {
   beforeEach(async () => {
     TestBed.configureTestingModule({
       imports: [RouterModule.forRoot([]), LoadingBarModule, AppComponent],
-      providers: [provideTranslateService({}), provideHttpClient()],
+      providers: [provideCoreTranslateTesting(), provideHttpClient()],
     }).compileComponents();
   });
 

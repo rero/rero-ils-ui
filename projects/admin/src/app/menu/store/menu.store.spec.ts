@@ -8,9 +8,9 @@ import {
   LIBRARIAN_STORAGE_KEYS,
   LIBRARIAN_STORAGE_KEYS_KEPT_ON_LOGOUT,
 } from '@app/admin/service/librarian-storage-keys';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MenuItem, MenuItemCommandEvent } from '@openng/optimus-ui/api';
-import { CoreConfigService } from '@rero/ng-core';
+import { CoreConfigService, provideCoreTranslateTesting } from '@rero/ng-core';
 import { AppStore, testPermissions, testUserLibrarianWithSettings, User } from '@rero/shared';
 import { of } from 'rxjs';
 
@@ -56,8 +56,8 @@ describe('MenuStore', () => {
   };
 
   const translateServiceSpy = {
-    getCurrentLang: vi.fn(),
-    instant: vi.fn((key: string) => key),
+    getActiveLang: vi.fn(),
+    translate: vi.fn((key: string) => key),
     use: vi.fn().mockReturnValue(of({})),
   };
 
@@ -83,16 +83,16 @@ describe('MenuStore', () => {
     libraryApiSpy.findByLibrariesPidAndOrderBy$.mockReturnValue(of(esResult));
     librarySwitchStorageSpy.has.mockReturnValue(false);
     librarySwitchStorageSpy.save.mockReset();
-    translateServiceSpy.getCurrentLang.mockReturnValue('fr');
+    translateServiceSpy.getActiveLang.mockReturnValue('fr');
 
     store = TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         MenuStore,
         { provide: AppStore, useValue: appStoreSpy },
         { provide: LibraryApiService, useValue: libraryApiSpy },
         { provide: LibrarySwitchStorageService, useValue: librarySwitchStorageSpy },
-        { provide: TranslateService, useValue: translateServiceSpy },
+        { provide: TranslocoService, useValue: translateServiceSpy },
         { provide: CoreConfigService, useValue: coreConfigServiceSpy },
         { provide: DOCUMENT, useValue: documentSpy },
         provideHttpClient(),

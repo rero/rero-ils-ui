@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
-import { TranslateDirective, TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ButtonModule } from '@openng/optimus-ui/button';
 import { DateTranslatePipe, RecordData } from '@rero/ng-core';
 import { OpenCloseButtonComponent } from '@rero/shared';
@@ -16,8 +16,8 @@ import { PatronProfileStore } from '../../store/patron-profile.store';
   imports: [
     NgClass,
     NgTemplateOutlet,
-    TranslateDirective,
-    TranslatePipe,
+
+    TranslocoPipe,
     DateTranslatePipe,
     OpenCloseButtonComponent,
     ButtonModule,

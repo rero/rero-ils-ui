@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { CurrencyPipe, NgClass } from '@angular/common';
 import { Component, inject, input, OnInit, signal } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { TagModule } from '@openng/optimus-ui/tag';
 import { TimelineModule } from '@openng/optimus-ui/timeline';
 import { DateTranslatePipe, RecordData } from '@rero/ng-core';
@@ -14,7 +14,7 @@ import { PatronProfileStore } from '../../../store/patron-profile.store';
 @Component({
   selector: 'public-search-patron-profile-fee-event',
   templateUrl: './patron-profile-fee-event.component.html',
-  imports: [CurrencyPipe, NgClass, TranslatePipe, DateTranslatePipe, TagModule, TimelineModule],
+  imports: [CurrencyPipe, NgClass, TranslocoPipe, DateTranslatePipe, TagModule, TimelineModule],
 })
 export class PatronProfileFeeEventComponent implements OnInit {
   private patronTransactionEventApiService = inject(PatronTransactionEventApiService);

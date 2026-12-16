@@ -3,7 +3,7 @@
 
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { Tag } from '@openng/optimus-ui/tag';
@@ -11,7 +11,7 @@ import { Tag } from '@openng/optimus-ui/tag';
 @Component({
   selector: 'admin-migration',
   templateUrl: './migration.component.html',
-  imports: [Bind, Tag, Button, RouterLink, TranslatePipe],
+  imports: [Bind, Tag, Button, RouterLink, TranslocoPipe],
 })
 export class MigrationDetailComponent {
   record = input<any>();

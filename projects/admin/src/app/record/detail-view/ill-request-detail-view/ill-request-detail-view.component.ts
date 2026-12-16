@@ -4,7 +4,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { getTagSeverityFromStatus } from '@app/admin/utils/utils';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Panel } from '@openng/optimus-ui/panel';
 import { Tag } from '@openng/optimus-ui/tag';
@@ -14,7 +14,7 @@ import { catchError, map, of, switchMap } from 'rxjs';
 @Component({
   selector: 'admin-ill-request-detail-view',
   templateUrl: './ill-request-detail-view.component.html',
-  imports: [Bind, Panel, RouterLink, Tag, TruncateTextPipe, TranslatePipe, DateTranslatePipe, Nl2brPipe],
+  imports: [Bind, Panel, RouterLink, Tag, TruncateTextPipe, TranslocoPipe, DateTranslatePipe, Nl2brPipe],
 })
 export class IllRequestDetailViewComponent {
   private recordService: RecordService = inject(RecordService);

@@ -8,7 +8,7 @@ import { RouterLink } from '@angular/router';
 import { Item } from '@app/admin/classes/items';
 import { Loan, LoanOverduePreview } from '@app/admin/classes/loans';
 import { PatronTransactionEvent, PatronTransactionEventType } from '@app/admin/classes/patron-transaction';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { DateTranslatePipe, GetRecordPipe, RecordService, TruncateTextPipe } from '@rero/ng-core';
 import { AppStore, InheritedCallNumberComponent, MainTitlePipe, OpenCloseButtonComponent } from '@rero/shared';
 import { forkJoin, of } from 'rxjs';
@@ -20,7 +20,7 @@ import { PatronTransactionHistoryComponent } from '../patron-transaction/patron-
   selector: 'admin-overdue-transaction',
   templateUrl: './overdue-transaction.component.html',
   imports: [
-    TranslatePipe,
+    TranslocoPipe,
     OpenCloseButtonComponent,
     RouterLink,
     InheritedCallNumberComponent,

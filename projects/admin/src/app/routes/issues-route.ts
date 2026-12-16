@@ -3,8 +3,8 @@
 import { inject } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
 import { ResolveFn, Routes } from '@angular/router';
-import { _ } from '@ngx-translate/core';
 import {
+  _,
   Bucket,
   IFilter,
   RecordData,
@@ -104,10 +104,10 @@ class IssuesRoute extends BaseRoute implements RouteDataTypesInterface {
       case 'claims_count': {
         const count = Number(bucket.key);
         const key = count < 2 ? _('{{count}} claim') : _('{{count}} claims');
-        return this.routeToolService.translateService.stream(key, { count });
+        return this.routeToolService.transloco.selectTranslate(key, { count });
       }
       default:
-        return this.routeToolService.translateService.stream(bucket.key);
+        return this.routeToolService.transloco.selectTranslate(bucket.key);
     }
   }
 
@@ -117,7 +117,7 @@ class IssuesRoute extends BaseRoute implements RouteDataTypesInterface {
     }
     switch (filter.aggregationKey) {
       case 'claims_count':
-        return this.routeToolService.translateService.stream(_('Claims'));
+        return this.routeToolService.transloco.selectTranslate(_('Claims'));
       case 'item_type':
         return this.recordService
           .getRecord<{ metadata: { name: string } }>('item_types', filter.key)
@@ -135,7 +135,7 @@ class IssuesRoute extends BaseRoute implements RouteDataTypesInterface {
           .getRecord<{ metadata: { name: string } }>('vendors', filter.key)
           .pipe(map((record) => record.metadata.name));
       default:
-        return this.routeToolService.translateService.stream(filter.key);
+        return this.routeToolService.transloco.selectTranslate(filter.key);
     }
   }
 }

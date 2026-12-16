@@ -10,16 +10,16 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <div class="ui:flex ui:gap-6">
       <div class="ui:flex ui:gap-2 ui:items-center">
         @if (location().metadata.is_pickup) {
-          <i class="fa-solid fa-truck-fast" [pTooltip]="'Pickup location' | translate" tooltipPosition="top"></i>
+          <i class="fa-solid fa-truck-fast" [pTooltip]="'Pickup location' | transloco" tooltipPosition="top"></i>
         }
         @if (location().metadata.is_ill_pickup) {
           <i
             class="fa-solid fa-truck-fast ui:text-primary"
-            [pTooltip]="'ILL pickup location' | translate"
+            [pTooltip]="'ILL pickup location' | transloco"
             tooltipPosition="top"></i>
         }
         @if (location().metadata.is_online) {
-          <i class="fa-solid fa-globe" [pTooltip]="'Online location' | translate" tooltipPosition="top"></i>
+          <i class="fa-solid fa-globe" [pTooltip]="'Online location' | transloco" tooltipPosition="top"></i>
         }
       </div>
       <div class="ui:flex ui:gap-1">
@@ -28,7 +28,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <p-button
             size="small"
             icon="fa-solid fa-pencil"
-            [title]="'Edit' | translate"
+            [title]="'Edit' | transloco"
             [outlined]="true"
             [routerLink]="['/records', 'locations', 'edit', location().metadata.pid]" />
         }
@@ -38,7 +38,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           class="ui:pointer-events-auto"
           icon="fa-solid fa-trash-can"
           severity="danger"
-          [title]="'Delete' | translate"
+          [title]="'Delete' | transloco"
           [outlined]="true"
           (onClick)="delete(location().metadata.pid)"
           [pTooltip]="tooltipContent"

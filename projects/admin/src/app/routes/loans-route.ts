@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject } from '@angular/core';
 import { ResolveFn, Routes } from '@angular/router';
-import { _ } from '@ngx-translate/core';
 import {
+  _,
   ActionStatus,
   Bucket,
   IFilter,
@@ -105,7 +105,7 @@ class LoansRoute extends BaseRoute implements RouteDataTypesInterface {
       default:
         return bucketOrFilter.name
           ? of(bucketOrFilter.name)
-          : this.routeToolService.translateService.stream(bucketOrFilter.key);
+          : this.routeToolService.transloco.selectTranslate(bucketOrFilter.key);
     }
   }
 }

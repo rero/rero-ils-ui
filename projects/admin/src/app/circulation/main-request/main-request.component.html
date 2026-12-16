@@ -4,7 +4,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <div class="ui:mb-6 ui:flex ui:flex-col ui:gap-2 ui:print:hidden">
   <ng-core-search-input
-    [placeholder]="placeholder | translate"
+    [placeholder]="placeholder | transloco"
     [searchText]="searchText()"
     (searchQuery)="searchValueUpdated($event)"
     [focus]="searchInputFocus()"
@@ -16,7 +16,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         id="auto-refresh"
         [ngModel]="refreshInterval() > 0"
         (onChange)="enableAutoRefresh($event.checked)" />
-      <label class="ui:whitespace-nowrap" for="auto-refresh">{{ 'Auto refresh' | translate }}</label>
+      <label class="ui:whitespace-nowrap" for="auto-refresh">{{ 'Auto refresh' | transloco }}</label>
       @if (refreshInterval() > 0) {
         <p-select
           [options]="refreshOptions"

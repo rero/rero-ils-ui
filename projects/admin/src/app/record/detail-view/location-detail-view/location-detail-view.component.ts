@@ -3,13 +3,13 @@
 
 import { AsyncPipe, NgClass, NgStyle } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { GetRecordPipe } from '@rero/ng-core';
 
 @Component({
   selector: 'admin-location-detail-view',
   templateUrl: './location-detail-view.component.html',
-  imports: [NgClass, NgStyle, AsyncPipe, TranslatePipe, GetRecordPipe],
+  imports: [NgClass, NgStyle, AsyncPipe, TranslocoPipe, GetRecordPipe],
 })
 export class LocationDetailViewComponent {
   readonly record = input<any>();

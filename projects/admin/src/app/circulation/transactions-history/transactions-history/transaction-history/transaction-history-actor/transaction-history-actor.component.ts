@@ -11,13 +11,13 @@ import {
   TransactionScan,
 } from '@app/admin/circulation/model/circulation.model';
 import { Item } from '@app/admin/classes/items';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Tag } from '@openng/optimus-ui/tag';
 import { DateTranslatePipe } from '@rero/ng-core';
 
 @Component({
   selector: 'admin-transaction-history-actor',
-  imports: [CurrencyPipe, DateTranslatePipe, I18nPluralPipe, RouterLink, Tag, TranslatePipe],
+  imports: [CurrencyPipe, DateTranslatePipe, I18nPluralPipe, RouterLink, Tag, TranslocoPipe],
   templateUrl: './transaction-history-actor.component.html',
 })
 export class TransactionHistoryActorComponent {

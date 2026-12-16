@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { ResolveFn, Routes } from '@angular/router';
 import { FormlyFieldConfig } from '@ngx-formly/core';
-import { _ } from '@ngx-translate/core';
 import {
+  _,
   ActionStatus,
   DetailComponent,
   JSONSchema7,
@@ -198,7 +198,7 @@ class CirculationPoliciesRoute extends BaseRoute implements RouteDataTypesInterf
     const org = this.routeToolService.appStore.organisation();
     if (org) {
       field.props!.addonLeft = [
-        Tools.currencySymbol(this.routeToolService.translateService.getCurrentLang(), org.default_currency!),
+        Tools.currencySymbol(this.routeToolService.transloco.getActiveLang(), org.default_currency!),
       ];
     }
     return field;

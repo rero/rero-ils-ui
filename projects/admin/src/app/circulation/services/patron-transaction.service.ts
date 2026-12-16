@@ -7,7 +7,7 @@ import {
   PatronTransactionEventType,
 } from '@app/admin/classes/patron-transaction';
 import { RouteToolService } from '@app/admin/routes/route-tool.service';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { MessageService } from '@openng/optimus-ui/api';
 import { CONFIG, RecordService } from '@rero/ng-core';
 import { AppStore, EsResult } from '@rero/shared';
@@ -21,7 +21,7 @@ export class PatronTransactionService {
   private recordService: RecordService = inject(RecordService);
   private appStore = inject(AppStore);
   private routeToolService: RouteToolService = inject(RouteToolService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private messageService: MessageService = inject(MessageService);
 
   /**
@@ -141,11 +141,11 @@ export class PatronTransactionService {
   private _createTransactionEvent(record: any): Observable<void> {
     return this.recordService.create('patron_transaction_events', record).pipe(
       tap(() => {
-        const translateType = this.translateService.instant(record.type);
+        const translateType = this.transloco.translate(record.type);
         this.messageService.add({
           severity: 'success',
-          summary: this.translateService.instant('Patron'),
-          detail: this.translateService.instant('{{ type }} registered', { type: translateType }),
+          summary: this.transloco.translate('Patron'),
+          detail: this.transloco.translate('{{ type }} registered', { type: translateType }),
           life: CONFIG.MESSAGE_LIFE,
         });
       }),
@@ -156,10 +156,10 @@ export class PatronTransactionService {
             ? error.message.message
             : 'Server error :: ' + (error.title || error.toString());
         const message = '[' + error.status + ' - ' + error.statusText + '] ' + errorMessage;
-        const translateType = this.translateService.instant(record.type);
+        const translateType = this.transloco.translate(record.type);
         this.messageService.add({
           severity: 'error',
-          summary: this.translateService.instant('{{ type }} creation failed!', { type: translateType }),
+          summary: this.transloco.translate('{{ type }} creation failed!', { type: translateType }),
           detail: message,
           sticky: true,
           closable: true,

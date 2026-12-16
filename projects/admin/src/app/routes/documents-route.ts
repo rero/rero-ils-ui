@@ -3,8 +3,7 @@
 
 import { inject } from '@angular/core';
 import { ResolveFn, Routes } from '@angular/router';
-import { _ } from '@ngx-translate/core';
-import { Bucket, IFilter, RecordData, RecordService, RecordType, unsavedChangesGuard } from '@rero/ng-core';
+import { _, Bucket, IFilter, RecordData, RecordService, RecordType, unsavedChangesGuard } from '@rero/ng-core';
 import { AppStore, PERMISSION_OPERATOR, PERMISSIONS } from '@rero/shared';
 import { map, Observable, of } from 'rxjs';
 
@@ -215,10 +214,8 @@ class DocumentsRoute extends BaseRoute {
         key: 'holdings',
         deleteMessage: (): string[] => {
           return [
-            this.routeToolService.translateService.instant(_('Do you really want to delete this record?')),
-            this.routeToolService.translateService.instant(
-              _('This will also delete all items and issues of the holdings.'),
-            ),
+            this.routeToolService.transloco.translate(_('Do you really want to delete this record?')),
+            this.routeToolService.transloco.translate(_('This will also delete all items and issues of the holdings.')),
           ];
         },
         hideInTabs: true,
@@ -247,7 +244,7 @@ class DocumentsRoute extends BaseRoute {
     }
     switch (filter.aggregationKey) {
       case 'language':
-        return this.routeToolService.translateService.stream(`lang_${filter.key}`);
+        return this.routeToolService.transloco.selectTranslate(`lang_${filter.key}`);
       case 'library':
         return this.recordService
           .getRecord<{ metadata: { name: string } }>('libraries', filter.key)
@@ -261,7 +258,7 @@ class DocumentsRoute extends BaseRoute {
           .getRecord<{ metadata: { name: string } }>('organisations', filter.key)
           .pipe(map((record) => record.metadata.name));
       default:
-        return this.routeToolService.translateService.stream(filter.key);
+        return this.routeToolService.transloco.selectTranslate(filter.key);
     }
   }
 
@@ -271,9 +268,9 @@ class DocumentsRoute extends BaseRoute {
     }
     switch (bucket.aggregationKey) {
       case 'language':
-        return this.routeToolService.translateService.stream(`lang_${bucket.key}`);
+        return this.routeToolService.transloco.selectTranslate(`lang_${bucket.key}`);
       default:
-        return this.routeToolService.translateService.stream(bucket.key);
+        return this.routeToolService.transloco.selectTranslate(bucket.key);
     }
   }
 }

@@ -16,7 +16,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <ng-container beforeButton>
         @if (record()) {
           @if (resolvedRecordPermissions()?.update?.can && isIssue && isClaimAllowed) {
-            <p-button outlined (click)="openClaimEmailDialog()" [label]="'Add a claim' | translate" />
+            <p-button outlined (click)="openClaimEmailDialog()" [label]="'Add a claim' | transloco" />
           }
           @if (appStore.isLogVisible('items') && record()?.metadata.pid) {
             <shared-operation-logs-dialog resourceType="items" [resourcePid]="$any(record()?.metadata.pid)" />

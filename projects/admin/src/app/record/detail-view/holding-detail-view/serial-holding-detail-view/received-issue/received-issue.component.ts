@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
 import { HoldingsService } from '@app/admin/service/holdings.service';
 import { IssueService } from '@app/admin/service/issue.service';
 import { RecordPermissionService } from '@app/admin/service/record-permission.service';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
@@ -40,7 +40,7 @@ import { HoldingsSerialStore } from '../../holdings-serial-store';
     NgPluralCase,
     Button,
     Tooltip,
-    TranslatePipe,
+    TranslocoPipe,
     DateTranslatePipe,
   ],
 })
@@ -48,7 +48,7 @@ export class ReceivedIssueComponent implements OnInit, OnDestroy {
   protected store = inject(HoldingsSerialStore);
 
   private holdingService: HoldingsService = inject(HoldingsService);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private recordPermissionService: RecordPermissionService = inject(RecordPermissionService);
   private issueService: IssueService = inject(IssueService);
   private appStore = inject(AppStore);
@@ -79,8 +79,8 @@ export class ReceivedIssueComponent implements OnInit, OnDestroy {
    */
   get iconTitle(): string {
     return this.issue().metadata._masked
-      ? this.translateService.instant('Masked')
-      : this.translateService.instant(this.issue().metadata.issue.status);
+      ? this.transloco.translate('Masked')
+      : this.transloco.translate(this.issue().metadata.issue.status);
   }
 
   /** @return last claim date */

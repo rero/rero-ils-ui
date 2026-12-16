@@ -26,7 +26,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       @if (loan().metadata.request_expire_date) {
         {{ loan().metadata.request_expire_date | dateTranslate: 'shortDate' }}
       } @else {
-        {{ 'Unknown' | translate }}
+        {{ 'Unknown' | transloco }}
       }
     </div>
     <div class="ui:col-span-1 ui:flex ui:justify-end">

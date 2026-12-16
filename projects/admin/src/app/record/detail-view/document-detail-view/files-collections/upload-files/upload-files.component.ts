@@ -4,7 +4,7 @@ import { Component, computed, DestroyRef, effect, inject, input, signal, untrack
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ResourcesFilesService } from '@app/admin/service/resources-files.service';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { ConfirmationService, MessageService } from '@openng/optimus-ui/api';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
@@ -49,7 +49,7 @@ export type UploadedFile = {
     Tooltip,
     Button,
     FilesizePipe,
-    TranslatePipe,
+    TranslocoPipe,
     DateTranslatePipe,
     NgxSpinnerComponent,
     Message,
@@ -59,7 +59,7 @@ export class UploadFilesComponent {
   private messageService = inject(MessageService);
   private destroyRef = inject(DestroyRef);
   fileService = inject(ResourcesFilesService);
-  translateService = inject(TranslateService);
+  transloco = inject(TranslocoService);
   spinner = inject(NgxSpinnerService);
   confirmationService = inject(ConfirmationService);
 
@@ -133,8 +133,8 @@ export class UploadFilesComponent {
         this.files.update((files) => (files ?? []).map((f) => (f.key === file.key ? { ...f, label: newLabel } : f)));
         this.messageService.add({
           severity: 'success',
-          summary: this.translateService.instant('File'),
-          detail: this.translateService.instant('Metadata have been saved successfully.'),
+          summary: this.transloco.translate('File'),
+          detail: this.transloco.translate('Metadata have been saved successfully.'),
           life: CONFIG.MESSAGE_LIFE,
         });
       });
@@ -145,11 +145,11 @@ export class UploadFilesComponent {
     const remoteTotal = this.files()!.length;
     const totalFiltered = this.filteredFiles().length;
     if (totalFiltered === remoteTotal) {
-      return this.translateService.instant('{{ total }} results', { total: remoteTotal });
+      return this.transloco.translate('{{ total }} results', { total: remoteTotal });
     }
     return totalFiltered === 0
-      ? this.translateService.instant('no result')
-      : this.translateService.instant('{{ total }} results of {{ remoteTotal }}', {
+      ? this.transloco.translate('no result')
+      : this.transloco.translate('{{ total }} results of {{ remoteTotal }}', {
           total: totalFiltered,
           remoteTotal,
         });
@@ -177,13 +177,13 @@ export class UploadFilesComponent {
       obs
         .pipe(
           catchError((e: { error?: { message?: string } }) => {
-            let msg = this.translateService.instant('Server error');
+            let msg = this.transloco.translate('Server error');
             if (e.error?.message) {
               msg = `${msg}: ${e.error.message}`;
             }
             this.messageService.add({
               severity: 'error',
-              summary: this.translateService.instant('File'),
+              summary: this.transloco.translate('File'),
               detail: msg,
               sticky: true,
               closable: true,
@@ -195,8 +195,8 @@ export class UploadFilesComponent {
             this.fileUpload()?.clear();
             this.messageService.add({
               severity: 'success',
-              summary: this.translateService.instant('File'),
-              detail: this.translateService.instant('File uploaded successfully.'),
+              summary: this.transloco.translate('File'),
+              detail: this.transloco.translate('File uploaded successfully.'),
               life: CONFIG.MESSAGE_LIFE,
             });
             this.nUploadedFiles.set(0);
@@ -262,10 +262,10 @@ export class UploadFilesComponent {
    */
   deleteFile(file: UploadedFile): void {
     this.confirmationService.confirm({
-      header: this.translateService.instant('Confirmation'),
-      message: this.translateService.instant('Do you really want to remove this file?'),
-      acceptLabel: this.translateService.instant('OK'),
-      rejectLabel: this.translateService.instant('Cancel'),
+      header: this.transloco.translate('Confirmation'),
+      message: this.transloco.translate('Do you really want to remove this file?'),
+      acceptLabel: this.transloco.translate('OK'),
+      rejectLabel: this.transloco.translate('Cancel'),
       icon: 'fa-solid fa-triangle-exclamation fa-2x core:text-red-500',
       acceptButtonStyleClass: 'core:bg-red-500 core:border-red-500',
       rejectButtonStyleClass: 'p-button-text',
@@ -281,8 +281,8 @@ export class UploadFilesComponent {
               this.filterText.set('');
               this.messageService.add({
                 severity: 'success',
-                summary: this.translateService.instant('File'),
-                detail: this.translateService.instant('File removed successfully.'),
+                summary: this.transloco.translate('File'),
+                detail: this.transloco.translate('File removed successfully.'),
                 life: CONFIG.MESSAGE_LIFE,
               });
               return true;

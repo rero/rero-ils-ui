@@ -15,12 +15,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         [showAdditionalInformation]="!isCollapsed"
         [isAnimated]="true">
         <dl class="ui:md:grid ui:grid-cols-4" additional-metadata>
-          <dt class="ui:font-bold ui:mr-2">{{ 'Library' | translate }}</dt>
+          <dt class="ui:font-bold ui:mr-2">{{ 'Library' | transloco }}</dt>
           <dd class="ui:col-span-3">{{ record()?.metadata.library.name }}</dd>
         </dl>
       </public-search-patron-profile-document>
       <dl class="ui:md:hidden">
-        <dt>{{ 'Due date' | translate }}</dt>
+        <dt>{{ 'Due date' | transloco }}</dt>
         <dd [ngClass]="{ 'ui:font-bold text-success': record()?.renewed }">
           {{ record()?.metadata.end_date | dateTranslate: 'shortDate' }}
         </dd>
@@ -49,7 +49,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       [tooltipDisabled]="canExtend().can"
       (onClick)="renew()"
       [disabled]="store.renewingLoans() || record()?.renewed || !canExtend().can"
-      [label]="'Renew' | translate"
+      [label]="'Renew' | transloco"
       [icon]="renewInProgress() ? 'fa-solid fa-spin fa-spinner' : 'fa-solid fa-arrows-rotate'" />
   </div>
 </div>
@@ -58,15 +58,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   @if (record()?.metadata.extension_count && record()?.metadata.extension_count > 0) {
     <p-tag class="ui:mt-1" severity="secondary">
       {{ record()?.metadata.extension_count }}
-      {{ record()?.metadata.extension_count | i18nPlural: { '=1': 'renewal', other: 'renewals' } | translate }}
+      {{ record()?.metadata.extension_count | i18nPlural: { '=1': 'renewal', other: 'renewals' } | transloco }}
     </p-tag>
   }
   @if (record()?.metadata.overdue) {
     <div class="ui:mt-1">
-      <p-tag severity="warn">{{ 'overdue' | translate }}</p-tag>
+      <p-tag severity="warn">{{ 'overdue' | transloco }}</p-tag>
     </div>
   }
   @if (isDueSoon) {
-    <p-tag class="ui:mt-1" severity="info">{{ 'approaching due date' | translate }}</p-tag>
+    <p-tag class="ui:mt-1" severity="info">{{ 'approaching due date' | transloco }}</p-tag>
   }
 </ng-template>

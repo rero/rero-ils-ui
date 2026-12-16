@@ -3,13 +3,13 @@
 import { AsyncPipe } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { GetRecordPipe, Nl2brPipe } from '@rero/ng-core';
 
 @Component({
   selector: 'admin-template-detail-view',
   templateUrl: './template-detail-view.component.html',
-  imports: [TranslatePipe, AsyncPipe, GetRecordPipe, Nl2brPipe],
+  imports: [TranslocoPipe, AsyncPipe, GetRecordPipe, Nl2brPipe],
 })
 export class TemplateDetailViewComponent {
   private route: ActivatedRoute = inject(ActivatedRoute);

@@ -4,7 +4,7 @@
 import { AsyncPipe, I18nPluralPipe, NgClass } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from '@openng/optimus-ui/accordion';
 import { Bind } from '@openng/optimus-ui/bind';
 import { ButtonDirective } from '@openng/optimus-ui/button';
@@ -49,7 +49,7 @@ type PatronPhone = {
     PatronPermissionsComponent,
     AsyncPipe,
     I18nPluralPipe,
-    TranslatePipe,
+    TranslocoPipe,
     DateTranslatePipe,
     GetRecordPipe,
     JoinPipe,

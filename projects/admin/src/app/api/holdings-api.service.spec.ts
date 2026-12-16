@@ -3,8 +3,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
-import { RecordService, RecordUiService } from '@rero/ng-core';
+import { provideCoreTranslateTesting, RecordService, RecordUiService } from '@rero/ng-core';
 import { of } from 'rxjs';
 
 import { HoldingsApiService } from './holdings-api.service';
@@ -33,7 +32,7 @@ describe('HoldingsApiService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         { provide: RecordService, useValue: recordServiceSpy },
         { provide: RecordUiService, useValue: {} },
         provideHttpClient(),

@@ -10,7 +10,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <dl class="metadata">
         <!-- VENDOR -->
         @if (vendor) {
-          <dt>{{ 'Vendor' | translate }}</dt>
+          <dt>{{ 'Vendor' | transloco }}</dt>
           <dd>
             <a [routerLink]="['/acquisition', 'records', 'vendors', 'detail', $any(vendor).metadata.pid]">{{
               $any(vendor).metadata.name
@@ -18,18 +18,18 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             @if ($any(vendor).metadata.notes) {
               <ul>
                 @for (note of $any(vendor).metadata.notes; track $index) {
-                  <li><p-tag severity="secondary" [value]="note.type | translate" />&nbsp;{{ note.content }}</li>
+                  <li><p-tag severity="secondary" [value]="note.type | transloco" />&nbsp;{{ note.content }}</li>
                 }
               </ul>
             }
           </dd>
         }
         <!-- ORDER STATUS -->
-        <dt>{{ 'Order status' | translate }}</dt>
-        <dd>{{ order().status | translate }}</dd>
+        <dt>{{ 'Order status' | transloco }}</dt>
+        <dd>{{ order().status | transloco }}</dd>
         <!-- ORDER DATE -->
         @if (order().order_date) {
-          <dt>{{ 'Order date' | translate }}</dt>
+          <dt>{{ 'Order date' | transloco }}</dt>
           <dd>{{ order().order_date | dateTranslate: 'shortDate' }}</dd>
         }
         <!-- NOTES (optional) -->
@@ -43,7 +43,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         [ngTemplateOutletContext]="{
           quantity: order().account_statement.provisional.quantity,
           total: order().account_statement.provisional.total_amount,
-          label: 'Ordered' | translate,
+          label: 'Ordered' | transloco,
           icon: 'fa-cart-shopping',
         }" />
       @if (order().account_statement.expenditure.quantity > 0) {
@@ -52,7 +52,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           [ngTemplateOutletContext]="{
             quantity: order().account_statement.expenditure.quantity,
             total: order().account_statement.expenditure.total_amount,
-            label: 'Received' | translate,
+            label: 'Received' | transloco,
             icon: 'fa-circle-check',
           }" />
       }

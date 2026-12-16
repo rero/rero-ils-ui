@@ -5,7 +5,7 @@ CHANGELOG.md
 build
 dist
 coverage
-# Translations: written by ngx-translate-extract and Weblate
+# Translations: written by the Transloco keys manager and Weblate
 projects/*/src/assets/rero-ils-ui/*/i18n
 projects/*/translations
 # Agent skills shared with the other RERO projects, kept identical to their source

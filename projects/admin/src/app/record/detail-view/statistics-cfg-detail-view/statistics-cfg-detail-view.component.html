@@ -7,19 +7,19 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <span [innerHTML]="rec.metadata.description | nl2br"></span>
   <section class="ui:mt-4">
     <dl class="metadata">
-      <dt>{{ 'Library' | translate }}</dt>
+      <dt>{{ 'Library' | transloco }}</dt>
       <dd>{{ rec.metadata.library.$ref | getRecord: 'libraries' : 'field' : 'name' | async }}</dd>
 
-      <dt>{{ 'Is active' | translate }}</dt>
+      <dt>{{ 'Is active' | transloco }}</dt>
       <dd>
         <i
           class="fa-solid fa-circle"
           [ngClass]="{ 'text-success': rec.metadata.is_active, 'text-error': !rec.metadata.is_active }"></i>
       </dd>
-      <dt>{{ 'Frequency' | translate }}</dt>
-      <dd>{{ rec.metadata.frequency | translate }}</dd>
+      <dt>{{ 'Frequency' | transloco }}</dt>
+      <dd>{{ rec.metadata.frequency | transloco }}</dd>
       @if (rec.metadata.filter_by_libraries?.length > 0) {
-        <dt>{{ 'Filter numbers by libraries' | translate }}</dt>
+        <dt>{{ 'Filter numbers by libraries' | transloco }}</dt>
         <dd>
           <ul class="ui:list-none">
             @for (lib of rec.metadata.filter_by_libraries; track lib.$ref) {
@@ -34,39 +34,39 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   </section>
 
   <section class="ui:mt-4">
-    <p-fieldset [legend]="'Configuration' | translate">
+    <p-fieldset [legend]="'Configuration' | transloco">
       <dl class="metadata">
-        <dt>{{ 'Category' | translate }}</dt>
-        <dd>{{ rec.metadata.category.type | translate }}</dd>
+        <dt>{{ 'Category' | transloco }}</dt>
+        <dd>{{ rec.metadata.category.type | transloco }}</dd>
 
-        <dt>{{ 'Indicator' | translate }}</dt>
-        <dd>{{ rec.metadata.category.indicator.type | translate }}</dd>
+        <dt>{{ 'Indicator' | transloco }}</dt>
+        <dd>{{ rec.metadata.category.indicator.type | transloco }}</dd>
 
         @if (rec.metadata.category.indicator.period) {
-          <dt>{{ 'Period' | translate }}</dt>
-          <dd>{{ rec.metadata.category.indicator.period | translate }}</dd>
+          <dt>{{ 'Period' | transloco }}</dt>
+          <dd>{{ rec.metadata.category.indicator.period | transloco }}</dd>
         }
 
         @if (rec.metadata.category.indicator.distributions) {
-          <dt>{{ 'Distributions' | translate }}</dt>
+          <dt>{{ 'Distributions' | transloco }}</dt>
           <dd>
             <ul class="ui:list-none">
               @for (dist of rec.metadata.category.indicator.distributions; track $index; let last = $last) {
-                <li class="ui:inline">{{ dist | translate }}{{ last ? '' : ' / ' }}</li>
+                <li class="ui:inline">{{ dist | transloco }}{{ last ? '' : ' / ' }}</li>
               }
             </ul>
           </dd>
         }
         @if (rec.metadata.category.indicator.filter) {
-          <dt>{{ 'Filter' | translate }}</dt>
+          <dt>{{ 'Filter' | transloco }}</dt>
           <dd>{{ rec.metadata.category.indicator.filter }}</dd>
         }
         @if (rec.created) {
-          <dt>{{ 'Created at' | translate }}</dt>
+          <dt>{{ 'Created at' | transloco }}</dt>
           <dd>{{ rec.created | dateTranslate: 'medium' }}</dd>
         }
         @if (rec.updated) {
-          <dt>{{ 'Updated at' | translate }}</dt>
+          <dt>{{ 'Updated at' | transloco }}</dt>
           <dd>{{ rec.updated | dateTranslate: 'medium' }}</dd>
         }
       </dl>
@@ -76,8 +76,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <section class="ui:mt-4">
     <p-tabs value="report">
       <p-tablist>
-        <p-tab value="report">{{ 'Reports' | translate }}</p-tab>
-        <p-tab value="live" (click)="requestLiveValues()">{{ 'Live Values' | translate }}</p-tab>
+        <p-tab value="report">{{ 'Reports' | transloco }}</p-tab>
+        <p-tab value="live" (click)="requestLiveValues()">{{ 'Live Values' | transloco }}</p-tab>
       </p-tablist>
       <p-tabpanels>
         <p-tabpanel value="report">
@@ -89,7 +89,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           }
           @if (liveData.error()) {
             <p-message severity="error" showTransitionOptions="0ms">
-              {{ 'Data loading error' | translate }}
+              {{ 'Data loading error' | transloco }}
             </p-message>
           }
         </p-tabpanel>

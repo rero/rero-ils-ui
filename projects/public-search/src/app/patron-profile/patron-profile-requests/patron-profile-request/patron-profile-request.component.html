@@ -17,11 +17,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           [showAdditionalInformation]="!isCollapsed"
           [isAnimated]="true" />
         <dl class="ui:grid ui:grid-cols-4">
-          <dt class="ui:hidden ui:md:block ui:font-bold ui:mr-2">{{ 'Pickup location' | translate }}</dt>
+          <dt class="ui:hidden ui:md:block ui:font-bold ui:mr-2">{{ 'Pickup location' | transloco }}</dt>
           <dd class="ui:col-span-3">{{ m.pickup_name }}</dd>
         </dl>
         <dl class="ui:md:hidden ui:grid ui:grid-cols-4">
-          <dt class="ui:hidden">{{ 'Status' | translate }}</dt>
+          <dt class="ui:hidden">{{ 'Status' | transloco }}</dt>
           <dd class="ui:col-span-3">
             <ng-container [ngTemplateOutlet]="status" />
           </dd>
@@ -40,7 +40,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           id="request-cancel-{{ m.pid }}"
           (onClick)="cancel()"
           [disabled]="store.cancellingRequestPid() !== null"
-          [label]="'Cancel' | translate"
+          [label]="'Cancel' | transloco"
           outlined
           severity="danger"
           [icon]="cancelInProgress() ? 'fa-solid fa-spinner' : 'fa-solid fa-trash-can'" />
@@ -53,21 +53,21 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   @let ms = $any(record()?.metadata);
   <!-- ITEM AT DESK -->
   @if (ms?.state === 'ITEM_AT_DESK') {
-    <i class="fa-solid fa-check text-success" title="{{ 'item at desk' | translate }}" aria-hidden="true"></i>
-    {{ 'to pick up' | translate }}
+    <i class="fa-solid fa-check text-success" title="{{ 'item at desk' | transloco }}" aria-hidden="true"></i>
+    {{ 'to pick up' | transloco }}
     @if (ms?.request_expire_date) {
-      {{ 'until' | translate }} {{ ms.request_expire_date | dateTranslate: 'shortDate' }}
+      {{ 'until' | transloco }} {{ ms.request_expire_date | dateTranslate: 'shortDate' }}
     }
   }
   <!-- PENDING OR ITEM IN TRANSIT FOR PICKUP -->
   @if (['PENDING', 'ITEM_IN_TRANSIT_FOR_PICKUP'].includes(ms?.state)) {
-    <i class="fa-solid fa-ellipsis ui:pr-1" title="{{ 'pending' | translate }}" aria-hidden="true"></i>
+    <i class="fa-solid fa-ellipsis ui:pr-1" title="{{ 'pending' | transloco }}" aria-hidden="true"></i>
     <!-- TODO: Add expired date and remove "waiting" text
     expected availability 00.00.0000  -->
-    {{ 'waiting' | translate }}
+    {{ 'waiting' | transloco }}
   }
   <!-- PENDING -->
   @if (ms?.state === 'PENDING' && ms?.rank && ms?.rank > 0) {
-    <div [translate]="'(position {{ rank }} in waiting list)'" [translateParams]="{ rank: ms.rank }"></div>
+    <div>{{ '(position {{ rank }} in waiting list)' | transloco: { rank: ms.rank } }}</div>
   }
 </ng-template>

@@ -4,7 +4,7 @@ import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { IssueService } from '@app/admin/service/issue.service';
 import { RecordPermissionService } from '@app/admin/service/record-permission.service';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
@@ -15,7 +15,7 @@ import { of, switchMap, tap } from 'rxjs';
 @Component({
   selector: 'admin-item-page-detail',
   templateUrl: './item-page-detail.component.html',
-  imports: [DetailButtonComponent, Bind, Button, OperationLogsDialogComponent, ErrorComponent, TranslatePipe],
+  imports: [DetailButtonComponent, Bind, Button, OperationLogsDialogComponent, ErrorComponent, TranslocoPipe],
 })
 export class ItemPageDetailComponent extends DetailComponent {
   private readonly _destroyRef = inject(DestroyRef);

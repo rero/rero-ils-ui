@@ -2,14 +2,15 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { EntityLinkComponent } from './entity-link.component';
 
 describe('EntityLinkComponent', () => {
   let component: EntityLinkComponent;
   let fixture: ComponentFixture<EntityLinkComponent>;
-  let translateService: TranslateService;
+  let transloco: TranslocoService;
 
   const rousseau = {
     authorized_access_point: 'Rousseau, Jean-Jacques',
@@ -22,10 +23,10 @@ describe('EntityLinkComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [EntityLinkComponent],
-      providers: [provideTranslateService(), provideRouter([])],
+      providers: [provideCoreTranslateTesting(), provideRouter([])],
     }).compileComponents();
-    translateService = TestBed.inject(TranslateService);
-    translateService.use('fr');
+    transloco = TestBed.inject(TranslocoService);
+    transloco.setActiveLang('fr');
     fixture = TestBed.createComponent(EntityLinkComponent);
     component = fixture.componentInstance;
     fixture.componentRef.setInput('resourceName', 'contribution');
@@ -42,7 +43,7 @@ describe('EntityLinkComponent', () => {
   });
 
   it('should follow a language change', () => {
-    translateService.use('en');
+    transloco.setActiveLang('en');
     expect(component.linkName()).toEqual('Rousseau, Jean-Jacques (en)');
   });
 

@@ -4,7 +4,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 import { AppStore, AppTranslateLanguageService } from '@rero/shared';
 import { of } from 'rxjs';
 
@@ -16,7 +16,7 @@ describe('AppInitializerService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting(),
         provideHttpClient(),
         provideHttpClientTesting(),
         {

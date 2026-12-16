@@ -9,13 +9,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <i class="{{ iconType.class }}" [title]="iconType.title" aria-hidden="true"></i>
     {{ $any(record).metadata.authorized_access_point }}
   </h1>
-  <small> {{ 'Local ID' | translate }}: {{ $any(record).metadata.pid }} </small>
-  <p-tag severity="info" [value]="'Local' | translate" />
+  <small> {{ 'Local ID' | transloco }}: {{ $any(record).metadata.pid }} </small>
+  <p-tag severity="info" [value]="'Local' | transloco" />
 
   <div class="ui:pt-2">
     <p-panel class="ui:pb-3">
       <ng-template #header>
-        <span class="ui:font-medium ui:text-lg">{{ 'Local' | translate }}</span>
+        <span class="ui:font-medium ui:text-lg">{{ 'Local' | transloco }}</span>
       </ng-template>
       <div class="ui:mx-4">
         @switch ($any(record).metadata.type) {
@@ -38,7 +38,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             <admin-local-work-detail-view [record]="$any(record).metadata" />
           }
           @default {
-            {{ 'Missing template for this entity type:' | translate }} {{ $any(record).metadata.type }}
+            {{ 'Missing template for this entity type:' | transloco }} {{ $any(record).metadata.type }}
           }
         }
       </div>

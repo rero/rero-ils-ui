@@ -2,8 +2,7 @@
 // SPDX-FileCopyrightText: UCLouvain
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { ResolveFn, Routes } from '@angular/router';
-import { _ } from '@ngx-translate/core';
-import { RecordData, RecordType, RouteDataTypesInterface } from '@rero/ng-core';
+import { _, RecordData, RecordType, RouteDataTypesInterface } from '@rero/ng-core';
 import { EditorComponent } from '@rero/ng-core/editor';
 import { PERMISSIONS } from '@rero/shared';
 import { of } from 'rxjs';

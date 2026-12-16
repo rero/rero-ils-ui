@@ -4,7 +4,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 @let status = record() | transactionStatus;
 <admin-circulation-log [record]="record()" [isHighlight]="isHighlight()" [separator]="separator()">
-  <p-tag badge severity="info" [icon]="status.icon" [value]="status.label | translate" />
+  <p-tag badge severity="info" [icon]="status.icon" [value]="status.label | transloco" />
   <div collapsedContent class="ui:grid ui:grid-cols-12 ui:gap-4">
     <div class="ui:col-span-8">
       <i class="fa-solid fa-globe"></i>&nbsp;
@@ -21,7 +21,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <!-- Library -->
     <div class="ui:grid ui:grid-cols-12 ui:gap-x-2">
       <div class="ui:col-span-3 ui:font-bold">
-        <i class="fa-solid fa-building-columns"></i>&nbsp;{{ 'Library' | translate }}
+        <i class="fa-solid fa-building-columns"></i>&nbsp;{{ 'Library' | transloco }}
       </div>
       <div class="ui:col-span-9">
         @if (record().metadata.scan.transaction_location) {
@@ -36,7 +36,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <!-- Operator -->
     <div class="ui:grid ui:grid-cols-12 ui:gap-x-2">
       <div class="ui:col-span-3 ui:font-bold">
-        <i class="fa-solid fa-circle-user"></i>&nbsp;{{ 'Operator' | translate }}
+        <i class="fa-solid fa-circle-user"></i>&nbsp;{{ 'Operator' | transloco }}
       </div>
       <div class="ui:col-span-9">
         {{ record().metadata.user_name }}
@@ -46,7 +46,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     @if (record().metadata.scan.note) {
       <div class="ui:grid ui:grid-cols-12 ui:gap-x-2">
         <div class="ui:col-span-3 ui:font-bold">
-          <i class="fa-regular fa-note-sticky"></i>&nbsp;{{ 'Note' | translate }}
+          <i class="fa-regular fa-note-sticky"></i>&nbsp;{{ 'Note' | transloco }}
         </div>
         <div class="ui:col-span-9">
           {{ record().metadata.scan.note }}

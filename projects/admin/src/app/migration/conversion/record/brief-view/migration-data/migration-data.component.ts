@@ -3,7 +3,7 @@
 
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Tag } from '@openng/optimus-ui/tag';
 import { DateTranslatePipe } from '@rero/ng-core';
 import { MainTitlePipe } from '@rero/shared';
@@ -11,7 +11,7 @@ import { MainTitlePipe } from '@rero/shared';
 @Component({
   selector: 'admin-migration-data',
   templateUrl: './migration-data.component.html',
-  imports: [RouterLink, Tag, DateTranslatePipe, MainTitlePipe, TranslatePipe],
+  imports: [RouterLink, Tag, DateTranslatePipe, MainTitlePipe, TranslocoPipe],
 })
 export class MigrationDataBriefComponent {
   record = input<any>();

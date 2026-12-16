@@ -4,7 +4,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <ngx-spinner name="file-upload" color="#fff" size="medium" type="ball-zig-zag" [fullScreen]="true">
   <p class="ui:text-white">
-    {{ 'Loading...' | translate }}
+    {{ 'Loading...' | transloco }}
     @if (fileUpload()?.files?.length > 0) {
       ({{ nUploadedFiles() }} / {{ fileUpload()!.files.length }})
     }
@@ -15,14 +15,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <div class="ui:flex ui:flex-col ui:gap-2 ui:py-2">
     <admin-files-collections />
     <div>
-      <h5>{{ 'Upload Files' | translate }}</h5>
+      <h5>{{ 'Upload Files' | transloco }}</h5>
       <p-fileUpload
         [disabled]="reachMaxFileLimit()"
         #fileUpload
         [auto]="true"
         [multiple]="true"
         name="uploadFiles"
-        [chooseLabel]="'Add file' | translate"
+        [chooseLabel]="'Add file' | transloco"
         [customUpload]="true"
         (uploadHandler)="uploadHandler($event, '')"
         mode="advanced"
@@ -36,7 +36,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 'By uploading a file, I declare that I am aware of the terms and
             conditions of the copyright transfer agreement governing the
             publication of the respective document, and that the deposit of its
-            full-text content in the current platform is compatible with those.' | translate
+            full-text content in the current platform is compatible with those.' | transloco
               }}
             </p>
           </div>
@@ -45,10 +45,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <ng-template #content let-file>
           @if (reachMaxFileLimit()) {
             <p-message severity="error" showTransitionOptions="0ms">
-              {{ 'The maximum number of files is reached. No additional upload is allowed.' | translate }}
+              {{ 'The maximum number of files is reached. No additional upload is allowed.' | transloco }}
             </p-message>
           } @else {
-            <span>{{ 'Drag and drop files.' | translate }}</span>
+            <span>{{ 'Drag and drop files.' | transloco }}</span>
           }
         </ng-template>
       </p-fileUpload>
@@ -56,13 +56,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
     @if ((files()?.length ?? 0) > 0) {
       <div>
-        <h5>{{ 'Uploaded Files' | translate }}</h5>
+        <h5>{{ 'Uploaded Files' | transloco }}</h5>
         <p-inputGroup>
           <input
             id="filter"
             type="text"
             pInputText
-            [placeholder]="'filter' | translate"
+            [placeholder]="'filter' | transloco"
             [ngModel]="filterText()"
             (ngModelChange)="filterText.set($event)" />
           <p-inputGroupAddon>
@@ -99,7 +99,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                       #inputLabel
                       [value]="file.label"
                       type="text"
-                      [placeholder]="'label' | translate"
+                      [placeholder]="'label' | transloco"
                       aria-label="label"
                       (keyup.enter)="updateLabel(file, inputLabel.value)" />
                     <p-button
@@ -116,7 +116,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     tabindex="-1"
                     severity="danger"
                     (onClick)="deleteFile(file)"
-                    [title]="'remove' | translate"
+                    [title]="'remove' | transloco"
                     icon="fa-solid fa-trash-can" />
                 </div>
               </div>

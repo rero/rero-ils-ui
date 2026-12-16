@@ -1,8 +1,9 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { AbstractControl, ValidationErrors } from '@angular/forms';
+import { TranslocoService } from '@jsverse/transloco';
 import { FormlyFieldConfig } from '@ngx-formly/core';
-import { _, TranslateService } from '@ngx-translate/core';
+import { _ } from '@rero/ng-core';
 
 /**
  * Receipt Quantity Max Validator
@@ -19,17 +20,17 @@ export function receiptQuantityMaxValidator(control: AbstractControl): Validatio
 
 /**
  * Register Formly Extension
- * @param translate - TranslateService
+ * @param transloco - TranslocoService
  * @returns Object
  */
-export function registerFormlyExtension(translate: TranslateService) {
+export function registerFormlyExtension(transloco: TranslocoService) {
   return {
     validators: [{ name: 'receiveQuantityMax', validation: receiptQuantityMaxValidator }],
     validationMessages: [
       {
         name: 'receiptQuantityMax',
         message: (err, field: FormlyFieldConfig) =>
-          translate.stream(_('Max. quantity: {{ max }}'), { max: field.parent.formControl.value.quantityMax }),
+          transloco.selectTranslate(_('Max. quantity: {{ max }}'), { max: field.parent.formControl.value.quantityMax }),
       },
     ],
   };

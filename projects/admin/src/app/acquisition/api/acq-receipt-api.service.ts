@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { RecordService, RecordUiService } from '@rero/ng-core';
 import { BaseApi, EsResult } from '@rero/shared';
 import { Observable, of } from 'rxjs';
@@ -23,7 +23,7 @@ export class AcqReceiptApiService {
   private apiService: RecordService = inject(RecordService);
   private recordUiService: RecordUiService = inject(RecordUiService);
   private httpClient: HttpClient = inject(HttpClient);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
 
   // SERVICES ATTRIBUTES ======================================================
   /** The resource name for an acquisition receipt */
@@ -127,7 +127,7 @@ export class AcqReceiptApiService {
    * @returns the list of performed data. Each line has a status to specify if the creation was well done.
    */
   createReceiptLines(receiptPid: string, lines: IAcqReceiptLine[]): Observable<ICreateLineMessage> {
-    const generalErrorMessage = this.translateService.instant('Error proceeding receipt lines creation');
+    const generalErrorMessage = this.transloco.translate('Error proceeding receipt lines creation');
     const url = `/api/acq_receipt/${receiptPid}/lines`;
     return this.httpClient.post<any>(url, lines).pipe(
       map((response: IResponseReceiptLine) => response.response),

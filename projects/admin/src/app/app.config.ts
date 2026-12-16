@@ -10,27 +10,28 @@ import {
   provideZonelessChangeDetection,
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
+import { TranslocoService } from '@jsverse/transloco';
 import { FORMLY_CONFIG, FormlyModule } from '@ngx-formly/core';
 import { provideLoadingBarInterceptor } from '@ngx-loading-bar/http-client';
-import { provideTranslateLoader, provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { provideOptimus } from '@openng/optimus-ui/config';
 import {
   CoreConfigService,
   RecordHandleErrorService as CoreRecordHandleErrorService,
   httpPendingInterceptor,
-  NgCoreTranslateService,
   noCacheInterceptor,
   optimusUIConfig,
   provideCore,
   TranslateLanguageService,
   TruncateTextPipe,
   withPageTitle,
+  withTranslations,
 } from '@rero/ng-core';
 import { PasswordGeneratorComponent, provideCoreFormly, RemoteAutocompleteService } from '@rero/ng-core/editor';
 import {
+  APP_LANGUAGES,
+  APP_LOCALES,
   AppTranslateLanguageService,
   AppTranslateLoader,
-  AppTranslateService,
   ItemHoldingsCallNumberPipe,
   MainTitlePipe,
 } from '@rero/shared';
@@ -77,8 +78,8 @@ export const appConfig: ApplicationConfig = {
     { provide: CoreConfigService, useExisting: AppConfigService },
     {
       provide: LOCALE_ID,
-      useFactory: (translate: TranslateService) => translate.getCurrentLang(),
-      deps: [TranslateService],
+      useFactory: (transloco: TranslocoService) => transloco.getActiveLang(),
+      deps: [TranslocoService],
     },
     MainTitlePipe,
     TruncateTextPipe,
@@ -92,18 +93,18 @@ export const appConfig: ApplicationConfig = {
       withInterceptorsFromDi(),
     ),
     provideLoadingBarInterceptor(),
-    provideCore(withPageTitle()),
+    provideCore(
+      withTranslations({ availableLangs: APP_LANGUAGES, loader: AppTranslateLoader, locales: APP_LOCALES }),
+      withPageTitle(),
+    ),
     provideCoreFormly(),
     {
       provide: FORMLY_CONFIG,
       multi: true,
       useFactory: registerFormlyExtension,
-      deps: [TranslateService],
+      deps: [TranslocoService],
     },
     provideOptimus(optimusUIConfig),
-    provideTranslateService({
-      loader: provideTranslateLoader(AppTranslateLoader),
-    }),
     importProvidersFrom(
       FormlyModule.forChild({
         types: [
@@ -123,8 +124,6 @@ export const appConfig: ApplicationConfig = {
         ],
       }),
     ),
-    { provide: TranslateService, useExisting: NgCoreTranslateService },
-    { provide: NgCoreTranslateService, useExisting: AppTranslateService },
     { provide: TranslateLanguageService, useExisting: AppTranslateLanguageService },
   ],
 };

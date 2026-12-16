@@ -15,7 +15,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <div class="ui:md:col-span-2 ui:col-span-12 ui:text-end">
     @if (record()?.metadata.loan_status) {
       <p-tag [severity]="$any($any(record()?.metadata.loan_status) | loanStatusBadge)">
-        {{ $any(record()?.metadata.loan_status) | translate }}
+        {{ $any(record()?.metadata.loan_status) | transloco }}
       </p-tag>
     }
   </div>
@@ -26,22 +26,22 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       <dl class="metadata ui:pt-4">
         <!-- PUBLISHER -->
         @if ($any(record()?.metadata.document).publisher) {
-          <dt>{{ 'Publisher' | translate }}</dt>
+          <dt>{{ 'Publisher' | transloco }}</dt>
           <dd>{{ $any(record()?.metadata.document).publisher }}</dd>
         }
         <!-- YEAR -->
         @if ($any(record()?.metadata.document).year) {
-          <dt>{{ 'Year' | translate }}</dt>
+          <dt>{{ 'Year' | transloco }}</dt>
           <dd>{{ $any(record()?.metadata.document).year }}</dd>
         }
         <!-- IDENTIFIER -->
         @if ($any(record()?.metadata.document).identifier) {
-          <dt>{{ 'Identifier' | translate }}</dt>
+          <dt>{{ 'Identifier' | transloco }}</dt>
           <dd>{{ $any(record()?.metadata.document).identifier }}</dd>
         }
         <!-- SOURCE -->
         @if ($any(record()?.metadata.document).source) {
-          <dt>{{ 'Source' | translate }}</dt>
+          <dt>{{ 'Source' | transloco }}</dt>
           <dd>
             @if ($any(record()?.metadata.document).source.volume || $any(record()?.metadata.document).source.number) {
               {{ $any(record()?.metadata.document).source | journalVolume }}
@@ -49,25 +49,25 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           </dd>
         }
         <!-- PICKUP LOCATION -->
-        <dt>{{ 'Pickup location' | translate }}</dt>
+        <dt>{{ 'Pickup location' | transloco }}</dt>
         <dd>{{ $any(record()?.metadata.pickup_location).name }}</dd>
         <!-- SCOPE -->
-        <dt>{{ 'Scope' | translate }}</dt>
+        <dt>{{ 'Scope' | transloco }}</dt>
         <dd>
           @if (record()?.metadata.copy) {
-            {{ 'Copy' | translate }}
+            {{ 'Copy' | transloco }}
           } @else {
-            {{ 'Loan' | translate }}
+            {{ 'Loan' | transloco }}
           }
         </dd>
         <!-- PAGES -->
         @if (record()?.metadata.copy && record()?.metadata.pages) {
-          <dt>{{ 'Pages' | translate }}</dt>
+          <dt>{{ 'Pages' | transloco }}</dt>
           <dd>{{ record()?.metadata.pages }}</dd>
         }
         <!-- FOUND IN -->
         @if (record()?.metadata.found_in) {
-          <dt>{{ 'Found in' | translate }}</dt>
+          <dt>{{ 'Found in' | transloco }}</dt>
           <dd class="ui:flex ui:gap-2 ui:items-start">
             @if ($any(record()?.metadata?.found_in).url) {
               <a [title]="$any(record()?.metadata.found_in).url" href="{{ $any(record()?.metadata.found_in).url }}">
@@ -79,7 +79,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         }
         <!-- NOTES -->
         @if (record()?.metadata.notes && $any(record()?.metadata.notes).length > 0) {
-          <dt>{{ 'Note' | translate }}</dt>
+          <dt>{{ 'Note' | transloco }}</dt>
           <dd>
             <ul class="ui:list-none">
               @for (note of $any(record()?.metadata.notes) | notesFilter: ['public_note']; track $index) {

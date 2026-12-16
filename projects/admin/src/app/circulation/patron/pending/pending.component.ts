@@ -3,7 +3,7 @@
 
 import { Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Card } from '@openng/optimus-ui/card';
 import { filter, switchMap } from 'rxjs/operators';
 
@@ -14,7 +14,7 @@ import { PendingItemComponent } from './pending-item/pending-item.component';
 @Component({
   selector: 'admin-pending',
   templateUrl: './pending.component.html',
-  imports: [TranslatePipe, PendingItemComponent, Card],
+  imports: [TranslocoPipe, PendingItemComponent, Card],
 })
 export class PendingComponent {
   private patronService: PatronService = inject(PatronService);

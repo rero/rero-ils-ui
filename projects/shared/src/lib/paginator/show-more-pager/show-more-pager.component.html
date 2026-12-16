@@ -5,11 +5,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 @if (paginator() && paginator()?.getRecordsCount() > 0 && paginator()?.isShowMore()) {
   <div class="ui:flex ui:items-center">
     <p-button severity="secondary" [text]="true" (onClick)="paginator().next()">
-      <i class="fa-regular fa-square-plus"></i>&nbsp;{{ 'Show more' | translate }}
+      <i class="fa-regular fa-square-plus"></i>&nbsp;{{ 'Show more' | transloco }}
       @if (paginator().getHiddenInfo()) {
-        &nbsp;<small
-          [translate]="paginator().getHiddenInfo()"
-          [translateParams]="{ count: paginator().getHiddenCount() }"></small>
+        &nbsp;<small>{{ paginator().getHiddenInfo() | transloco: { count: paginator().getHiddenCount() } }}</small>
       }
     </p-button>
   </div>

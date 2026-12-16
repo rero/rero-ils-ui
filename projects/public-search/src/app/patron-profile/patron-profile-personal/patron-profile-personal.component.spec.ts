@@ -7,9 +7,8 @@ import localeEnGb from '@angular/common/locales/en-GB';
 import { Pipe, PipeTransform } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, RouterModule } from '@angular/router';
-import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { ButtonModule } from '@openng/optimus-ui/button';
-import { DateTranslatePipe } from '@rero/ng-core';
+import { DateTranslatePipe, provideCoreTranslateTesting } from '@rero/ng-core';
 import { AppStore, testUserPatronWithSettings } from '@rero/shared';
 import { cloneDeep } from 'lodash-es';
 
@@ -32,7 +31,6 @@ class MockDateTranslatePipe implements PipeTransform {
 describe('PatronProfilePersonalComponent', () => {
   let component: PatronProfilePersonalComponent;
   let fixture: ComponentFixture<PatronProfilePersonalComponent>;
-  let translate: TranslateService;
 
   const catalog = {
     country_it: 'italia',
@@ -62,7 +60,7 @@ describe('PatronProfilePersonalComponent', () => {
     await TestBed.configureTestingModule({
       imports: [PatronProfilePersonalComponent, CommonModule, RouterModule.forRoot([]), ButtonModule],
       providers: [
-        provideTranslateService(),
+        provideCoreTranslateTesting({ en: catalog }),
         { provide: ActivatedRoute, useValue: fakeActivatedRoute },
         { provide: AppStore, useValue: appStoreSpy },
         provideHttpClient(),
@@ -77,9 +75,6 @@ describe('PatronProfilePersonalComponent', () => {
   });
 
   beforeEach(() => {
-    translate = TestBed.inject(TranslateService);
-    translate.setTranslation('en', catalog);
-    translate.use('en');
     fixture = TestBed.createComponent(PatronProfilePersonalComponent);
     component = fixture.componentInstance;
     fixture.componentRef.setInput('patron', testUserPatronWithSettings.patrons[0]);

@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { TranslocoService } from '@jsverse/transloco';
 import { signalStore, withMethods, withProps } from '@ngrx/signals';
-import { TranslateService } from '@ngx-translate/core';
 import { MessageService } from '@openng/optimus-ui/api';
 import { CONFIG } from '@rero/ng-core';
 import { of, Subject, throwError } from 'rxjs';
@@ -35,8 +35,8 @@ describe('LoansFeature', () => {
     canExtend: vi.fn(),
     renew: vi.fn(),
   };
-  const translateService = {
-    instant: vi.fn((value: string) => value),
+  const transloco = {
+    translate: vi.fn((value: string) => value),
   };
   const messageService = {
     add: vi.fn(),
@@ -58,7 +58,7 @@ describe('LoansFeature', () => {
       providers: [
         LoansFeatureStore,
         { provide: LoanApiService, useValue: loanApiService },
-        { provide: TranslateService, useValue: translateService },
+        { provide: TranslocoService, useValue: transloco },
         { provide: MessageService, useValue: messageService },
       ],
     }).inject(LoansFeatureStore);

@@ -4,20 +4,21 @@
 import { provideHttpClient } from '@angular/common/http';
 import { ApplicationConfig, inject, provideAppInitializer, provideZonelessChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { provideTranslateLoader, provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { provideOptimus } from '@openng/optimus-ui/config';
 import {
   CoreConfigService,
-  NgCoreTranslateService,
   optimusUIConfig,
+  provideCore,
   TranslateLanguageService,
   TruncateTextPipe,
+  withTranslations,
 } from '@rero/ng-core';
 import {
+  APP_LANGUAGES,
+  APP_LOCALES,
   AppStore,
   AppTranslateLanguageService,
   AppTranslateLoader,
-  AppTranslateService,
   MainTitlePipe,
 } from '@rero/shared';
 
@@ -29,12 +30,8 @@ export const appConfig: ApplicationConfig = {
     { provide: CoreConfigService, useExisting: AppConfigService },
     provideZonelessChangeDetection(),
     provideHttpClient(),
+    provideCore(withTranslations({ availableLangs: APP_LANGUAGES, loader: AppTranslateLoader, locales: APP_LOCALES })),
     provideOptimus(optimusUIConfig),
-    provideTranslateService({
-      loader: provideTranslateLoader(AppTranslateLoader),
-    }),
-    { provide: TranslateService, useExisting: NgCoreTranslateService },
-    { provide: NgCoreTranslateService, useExisting: AppTranslateService },
     { provide: TranslateLanguageService, useExisting: AppTranslateLanguageService },
     provideAppInitializer(() => {
       return inject(AppStore).load();

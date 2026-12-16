@@ -7,18 +7,18 @@ SPDX-License-Identifier: AGPL-3.0-or-later
     <ng-template #header>
       <div class="ui:flex ui:w-full ui:items-center">
         <div class="p-panel-title ui:grow">
-          {{ 'Fees' | translate }}
+          {{ 'Fees' | transloco }}
         </div>
         <div class="ui:order-2">
-          <span class="ui:font-bold">{{ 'Total' | translate }}</span>&nbsp;
+          <span class="ui:font-bold">{{ 'Total' | transloco }}</span>&nbsp;
           <p-tag severity="danger">{{ total() | currency: organisation.default_currency }}</p-tag>
         </div>
       </div>
     </ng-template>
     <div class="ui:flex ui:gap-2 ui:flex-col ui:py-4">
       <div class="ui:flex ui:px-4">
-        <div class="ui:grow ui:font-bold">{{ 'Patron' | translate }}</div>
-        <div class="ui:font-bold">{{ 'Amount' | translate }}</div>
+        <div class="ui:grow ui:font-bold">{{ 'Patron' | transloco }}</div>
+        <div class="ui:font-bold">{{ 'Amount' | transloco }}</div>
       </div>
       <div>
         @for (fee of fees(); track $index) {

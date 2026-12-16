@@ -4,7 +4,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 @if (checkedOutItems() && checkedOutItems().length === 0 && patron()) {
   <div class="ui:mb-2">
-    <span>{{ 'No loan for the current patron.' | translate }}</span>
+    <span>{{ 'No loan for the current patron.' | transloco }}</span>
   </div>
 }
 @if ((checkedOutItems() && checkedOutItems().length > 0) || (checkedInItems() && checkedInItems().length > 0)) {
@@ -16,15 +16,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <div>
             <shared-open-close-button (status)="allCollapsed.set($event)" />
           </div>
-          <div>{{ 'Item' | translate }}</div>
+          <div>{{ 'Item' | transloco }}</div>
         </div>
-        <div class="ui:col-span-5">{{ 'Document' | translate }}</div>
-        <div class="ui:col-span-2">{{ 'Circulation info' | translate }}</div>
+        <div class="ui:col-span-5">{{ 'Document' | transloco }}</div>
+        <div class="ui:col-span-2">{{ 'Circulation info' | transloco }}</div>
         <div class="ui:col-span-2 ui:flex ui:justify-end">
           @if (patron()) {
             <p-button
               id="renew-all-button"
-              [label]="'Renew all' | translate"
+              [label]="'Renew all' | transloco"
               [disabled]="loansToExtend.length < 1"
               (onClick)="extendAllLoansClick()" />
           }

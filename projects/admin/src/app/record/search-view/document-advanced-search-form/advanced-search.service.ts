@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { inject, Injectable } from '@angular/core';
 import { DocumentApiService } from '@app/admin/api/document-api.service';
-import { _ } from '@ngx-translate/core';
+import { _ } from '@rero/ng-core';
 import { Observable, of } from 'rxjs';
 import { tap } from 'rxjs/operators';
 

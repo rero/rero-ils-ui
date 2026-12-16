@@ -3,12 +3,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { KeyValuePipe } from '@angular/common';
 import { Component, computed, inject, input, Signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { LangChangeEvent, TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
-import { CallbackArrayFilterPipe, TranslateLanguagePipe, UpperCaseFirstPipe } from '@rero/ng-core';
-import { map } from 'rxjs';
+import { CallbackArrayFilterPipe, CoreLocaleService, TranslateLanguagePipe, UpperCaseFirstPipe } from '@rero/ng-core';
 
 import { DocumentProvisionActivityPipe } from '../../../pipe/document-provision-activity.pipe';
 import { IdAttributePipe } from '../../../pipe/id-attribute.pipe';
@@ -42,7 +40,7 @@ import { OtherEditionComponent } from './other-edition/other-edition.component';
     CallbackArrayFilterPipe,
     KeyValuePipe,
     TranslateLanguagePipe,
-    TranslatePipe,
+    TranslocoPipe,
     UpperCaseFirstPipe,
     DocumentProvisionActivityPipe,
     IdAttributePipe,
@@ -50,7 +48,7 @@ import { OtherEditionComponent } from './other-edition/other-edition.component';
   ],
 })
 export class DocumentDescriptionComponent {
-  public translateService: TranslateService = inject(TranslateService);
+  public transloco: TranslocoService = inject(TranslocoService);
 
   /** Document record */
   readonly record = input<any>();
@@ -62,10 +60,7 @@ export class DocumentDescriptionComponent {
   readonly isPublicView = input(false);
 
   /** Current interface language */
-  private readonly language = toSignal(
-    this.translateService.onLangChange.pipe(map((event: LangChangeEvent) => event.lang)),
-    { initialValue: this.translateService.getCurrentLang() },
-  );
+  private readonly language = inject(CoreLocaleService).lang;
 
   /**
    * Metadata of the current record.
@@ -240,11 +235,11 @@ export class DocumentDescriptionComponent {
     this.language();
     return (this.metadata().contentMediaCarrier ?? [])
       .map(({ carrierType, contentType }: ContentMediaCarrier) => {
-        const contents = (contentType ?? []).map((type: string) => this.translateService.instant(type)).join(', ');
+        const contents = (contentType ?? []).map((type: string) => this.transloco.translate(type)).join(', ');
         if (!carrierType) {
           return contents;
         }
-        const carrier = this.translateService.instant(carrierType);
+        const carrier = this.transloco.translate(carrierType);
         return contents ? `${carrier} (${contents})` : carrier;
       })
       .filter((label: string) => label)
@@ -256,7 +251,7 @@ export class DocumentDescriptionComponent {
    * @return string - language
    */
   get currentLanguage() {
-    return this.translateService.getCurrentLang();
+    return this.transloco.getActiveLang();
   }
 
   /**
@@ -274,7 +269,7 @@ export class DocumentDescriptionComponent {
    * @returns the available qualifiers, joined by a comma
    */
   classificationQualifiers(classification: { type: string; edition?: string; assigner?: string }): string {
-    return [this.translateService.instant(classification.type), classification.edition, classification.assigner]
+    return [this.transloco.translate(classification.type), classification.edition, classification.assigner]
       .filter((qualifier: string) => qualifier)
       .join(', ');
   }
@@ -306,7 +301,7 @@ export class DocumentDescriptionComponent {
     parts.push(
       ...(workAccess.form_subdivision ?? []),
       workAccess.miscellaneous_information,
-      workAccess.language ? this.translateService.instant('lang_' + workAccess.language) : undefined,
+      workAccess.language ? this.transloco.translate('lang_' + workAccess.language) : undefined,
       ...(workAccess.medium_of_performance_for_music ?? []),
       workAccess.key_for_music,
       workAccess.arranged_statement_for_music,

@@ -3,6 +3,6 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   resolve: {
     // An ng-core linked via pnpm-workspace.yaml must not bring its own copies.
-    dedupe: ['@angular/core', '@angular/common', '@ngx-translate/core', '@openng/optimus-ui', 'rxjs'],
+    dedupe: ['@angular/core', '@angular/common', '@jsverse/transloco', '@openng/optimus-ui', 'rxjs'],
   },
 });

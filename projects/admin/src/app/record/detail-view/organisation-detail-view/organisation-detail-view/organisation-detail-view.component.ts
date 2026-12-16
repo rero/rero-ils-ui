@@ -1,12 +1,13 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { Component, input } from '@angular/core';
-import { _, TranslateDirective, TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Accordion, AccordionContent, AccordionHeader, AccordionPanel } from '@openng/optimus-ui/accordion';
+import { _ } from '@rero/ng-core';
 
 @Component({
   selector: 'admin-organisation-detail-view',
-  imports: [TranslatePipe, TranslateDirective, Accordion, AccordionPanel, AccordionHeader, AccordionContent],
+  imports: [TranslocoPipe, Accordion, AccordionPanel, AccordionHeader, AccordionContent],
   templateUrl: './organisation-detail-view.component.html',
 })
 export class OrganisationDetailViewComponent {

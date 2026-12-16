@@ -6,7 +6,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <dl class="metadata">
   @for (note of notes(); track $index) {
     <dt>
-      {{ note.type | translate }}
+      {{ note.type | transloco }}
     </dt>
     <dd [innerHTML]="note.content | nl2br"></dd>
   }

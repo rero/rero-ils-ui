@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Fondation RERO+
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideTranslateService } from '@ngx-translate/core';
+import { provideCoreTranslateTesting } from '@rero/ng-core';
 
 import { ContributionComponent } from './contribution.component';
 
@@ -19,7 +19,7 @@ describe('ContributionComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ContributionComponent],
-      providers: [provideTranslateService()],
+      providers: [provideCoreTranslateTesting()],
     }).compileComponents();
     fixture = TestBed.createComponent(ContributionComponent);
     fixture.componentRef.setInput('contributions', contributions);

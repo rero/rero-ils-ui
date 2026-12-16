@@ -3,7 +3,7 @@ SPDX-FileCopyrightText: Fondation RERO+
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 @if (currentParentRecord()) {
-  <h5>{{ 'Digital collections' | translate }}</h5>
+  <h5>{{ 'Digital collections' | transloco }}</h5>
   <form [formGroup]="formGroup">
     <p-autocomplete
       #autocomplete
@@ -11,7 +11,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       [typeahead]="false"
       [pTooltip]="
         'Comma-separated list of digital collection names. Digital collections allow the searching/grouping of related documents containing files.'
-          | translate
+          | transloco
       "
       tooltipPosition="top"
       formControlName="collections"

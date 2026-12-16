@@ -5,7 +5,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { getTagSeverityFromStatus } from '@app/admin/utils/utils';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Tag } from '@openng/optimus-ui/tag';
 import { DateTranslatePipe, RecordService } from '@rero/ng-core';
@@ -40,7 +40,7 @@ type PatronRecord = {
 @Component({
   selector: 'admin-ill-requests-brief-view',
   templateUrl: './ill-requests-brief-view.component.html',
-  imports: [RouterLink, Bind, Tag, TranslatePipe, DateTranslatePipe],
+  imports: [RouterLink, Bind, Tag, TranslocoPipe, DateTranslatePipe],
 })
 export class IllRequestsBriefViewComponent {
   private recordService: RecordService = inject(RecordService);

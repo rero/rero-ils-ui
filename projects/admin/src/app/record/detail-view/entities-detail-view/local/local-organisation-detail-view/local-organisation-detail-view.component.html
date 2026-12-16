@@ -7,12 +7,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 <admin-entities-local-global [record]="record()">
   <!-- NAME -->
   @if (record().name) {
-    <dt>{{ 'Name' | translate }}</dt>
+    <dt>{{ 'Name' | transloco }}</dt>
     <dd>{{ record().name }}</dd>
   }
   <!-- SUBORDINATE UNIT -->
   @if (record().subordinate_unit) {
-    <dt>{{ 'Subordinate unit' | translate }}</dt>
+    <dt>{{ 'Subordinate unit' | transloco }}</dt>
     <dd>
       <ul class="ui:list-none">
         @for (name of record().subordinate_unit; track $index) {
@@ -23,22 +23,22 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   }
   <!-- CONFERENCE PLACE -->
   @if (record().conference_place) {
-    <dt>{{ 'Conference place' | translate }}</dt>
+    <dt>{{ 'Conference place' | transloco }}</dt>
     <dd>{{ record().conference_place }}</dd>
   }
   <!-- CONFERENCE NUMBERING -->
   @if (record().conference_numbering) {
-    <dt>{{ 'Conference numbering' | translate }}</dt>
+    <dt>{{ 'Conference numbering' | transloco }}</dt>
     <dd>{{ record().conference_numbering }}</dd>
   }
   <!-- CONFERENCE DATE -->
   @if (record().conference_date) {
-    <dt>{{ 'Conference date' | translate }}</dt>
+    <dt>{{ 'Conference date' | transloco }}</dt>
     <dd>{{ record().conference_date }}</dd>
   }
   <!-- CONFERENCE -->
   @if (record().conference) {
-    <dt>{{ 'Conference' | translate }}</dt>
+    <dt>{{ 'Conference' | transloco }}</dt>
     <dd>
       <i
         class="fa-solid ui:mr-2"
@@ -50,17 +50,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   }
   <!-- START DATE -->
   @if (record().start_date) {
-    <dt>{{ 'Start date' | translate }}</dt>
+    <dt>{{ 'Start date' | transloco }}</dt>
     <dd>{{ record().start_date }}</dd>
   }
   <!-- END DATE -->
   @if (record().end_date) {
-    <dt>{{ 'End date' | translate }}</dt>
+    <dt>{{ 'End date' | transloco }}</dt>
     <dd>{{ record().end_date }}</dd>
   }
   <!-- ALTERNATIVE NAMES -->
   @if (record().alternative_names && record().alternative_names.length > 0) {
-    <dt>{{ 'Alternative names' | translate }}</dt>
+    <dt>{{ 'Alternative names' | transloco }}</dt>
     <dd>
       <ul class="ui:list-none">
         @for (name of record().alternative_names; track $index) {

@@ -22,31 +22,31 @@ SPDX-License-Identifier: AGPL-3.0-or-later
       @if (formGroup.controls.endDate.valid || !formGroup.controls.endDate.touched) {
         <span class="text-warning ui:flex ui:gap-1">
           <i class="fa-solid fa-triangle-exclamation"></i>
-          {{ 'This date will override the circulation policy behavior' | translate }}
+          {{ 'This date will override the circulation policy behavior' | transloco }}
         </span>
       }
       @if (formGroup.controls.endDate.touched && formGroup.controls.endDate.hasError('required')) {
         <ng-container
           [ngTemplateOutlet]="errorMessage"
-          [ngTemplateOutletContext]="{ message: 'The field is required' | translate }">
+          [ngTemplateOutletContext]="{ message: 'The field is required' | transloco }">
         </ng-container>
       }
       @if (formGroup.controls.endDate.touched && formGroup.controls.endDate.hasError('minimum-date')) {
         <ng-container
           [ngTemplateOutlet]="errorMessage"
-          [ngTemplateOutletContext]="{ message: 'Selected date cannot be in the past.' | translate }">
+          [ngTemplateOutletContext]="{ message: 'Selected date cannot be in the past.' | transloco }">
         </ng-container>
       }
     </div>
     <div class="ui:flex ui:gap-1">
       <p-checkbox [binary]="true" inputId="remember" formControlName="remember" />
-      <label for="remember">{{ 'Remember this date in current session' | translate }}</label>
+      <label for="remember">{{ 'Remember this date in current session' | transloco }}</label>
     </div>
   </div>
 
   <div class="ui:mt-4 ui:flex ui:gap-1 ui:justify-end">
-    <p-button [label]="'Cancel' | translate" severity="danger" outlined (onClick)="closeModal()" />
-    <p-button type="submit" [label]="'Apply' | translate" [disabled]="this.formGroup.invalid || isSending()" />
+    <p-button [label]="'Cancel' | transloco" severity="danger" outlined (onClick)="closeModal()" />
+    <p-button type="submit" [label]="'Apply' | transloco" [disabled]="this.formGroup.invalid || isSending()" />
   </div>
 </form>
 

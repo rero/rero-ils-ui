@@ -5,8 +5,8 @@ import { Component, inject, OnInit } from '@angular/core';
 import { FormsModule, ReactiveFormsModule, UntypedFormGroup } from '@angular/forms';
 import { PatronTransactionService } from '@app/admin/circulation/services/patron-transaction.service';
 import { PatronTransaction } from '@app/admin/classes/patron-transaction';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { FormlyFieldConfig, FormlyModule } from '@ngx-formly/core';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Bind } from '@openng/optimus-ui/bind';
 import { Button } from '@openng/optimus-ui/button';
 import { DynamicDialogConfig, DynamicDialogRef } from '@openng/optimus-ui/dynamicdialog';
@@ -26,14 +26,14 @@ import { forkJoin, Observable } from 'rxjs';
     Button,
     CurrencyPipe,
     DateTranslatePipe,
-    TranslatePipe,
+    TranslocoPipe,
     Panel,
   ],
 })
 export class PatronTransactionEventFormComponent implements OnInit {
   private dynamicDialogConfig: DynamicDialogConfig = inject(DynamicDialogConfig);
   private dynamicDialogRef: DynamicDialogRef = inject(DynamicDialogRef);
-  private translateService: TranslateService = inject(TranslateService);
+  private transloco: TranslocoService = inject(TranslocoService);
   private appStore = inject(AppStore);
   private patronTransactionService: PatronTransactionService = inject(PatronTransactionService);
   readonly httpPending = inject(HttpPendingService);
@@ -76,7 +76,7 @@ export class PatronTransactionEventFormComponent implements OnInit {
         method: 'cash',
       };
     } else if (this.action === 'cancel') {
-      const placeholder = this.translateService.instant('Cancellation reason');
+      const placeholder = this.transloco.translate('Cancellation reason');
       this.formFields.push(this._amountFormFieldDefinition());
       this.formFields.push(this._commentFormFieldDefinition(placeholder));
       this.model = {
@@ -84,7 +84,7 @@ export class PatronTransactionEventFormComponent implements OnInit {
         method: 'cash',
       };
     } else {
-      const placeholder = this.translateService.instant('Reason of dispute');
+      const placeholder = this.transloco.translate('Reason of dispute');
       this.formFields.push(this._commentFormFieldDefinition(placeholder));
     }
   }
@@ -96,14 +96,14 @@ export class PatronTransactionEventFormComponent implements OnInit {
       type: 'input',
       focus: true,
       props: {
-        label: this.translateService.instant('Amount'),
+        label: this.transloco.translate('Amount'),
         type: 'number',
         min: 0.01,
         max: this._computeTotalAmount(),
         step: 0.01,
         required: true,
         addonLeft: [
-          Tools.currencySymbol(this.translateService.getCurrentLang(), this.appStore.organisation().default_currency),
+          Tools.currencySymbol(this.transloco.getActiveLang(), this.appStore.organisation().default_currency),
         ],
       },
     };
@@ -115,14 +115,14 @@ export class PatronTransactionEventFormComponent implements OnInit {
       key: 'method',
       type: 'select',
       props: {
-        label: this.translateService.instant('Payment method'),
+        label: this.transloco.translate('Payment method'),
         required: true,
-        placeholder: this.translateService.instant('Select…'),
+        placeholder: this.transloco.translate('Select…'),
         options: [
-          { value: 'cash', label: this.translateService.instant('Cash') },
-          { value: 'invoice', label: this.translateService.instant('Invoice') },
-          { value: 'debit_card', label: this.translateService.instant('Debit card') },
-          { value: 'credit_card', label: this.translateService.instant('Credit card') },
+          { value: 'cash', label: this.transloco.translate('Cash') },
+          { value: 'invoice', label: this.transloco.translate('Invoice') },
+          { value: 'debit_card', label: this.transloco.translate('Debit card') },
+          { value: 'credit_card', label: this.transloco.translate('Credit card') },
           { value: 'paypal', label: 'Paypal' },
         ],
       },
@@ -135,7 +135,7 @@ export class PatronTransactionEventFormComponent implements OnInit {
       key: 'comment',
       type: 'textarea',
       props: {
-        label: this.translateService.instant('Comment'),
+        label: this.transloco.translate('Comment'),
         required: true,
         placeholder,
         rows: 4,

@@ -6,7 +6,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 @if (holding()) {
   @if (holding().metadata.call_number || holding().metadata.second_call_number) {
     <dl class="metadata">
-      <dt>{{ 'Call number' | translate }}</dt>
+      <dt>{{ 'Call number' | transloco }}</dt>
       <dd>
         @if (holding().metadata.call_number) {
           {{ holding().metadata.call_number }}
@@ -24,7 +24,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- AVAILABLE COLLECTION -->
   @if (holding().metadata.enumerationAndChronology) {
     <dl class="metadata">
-      <dt>{{ 'Available collection' | translate }}</dt>
+      <dt>{{ 'Available collection' | transloco }}</dt>
       <dd [innerHTML]="holding().metadata.enumerationAndChronology | nl2br"></dd>
     </dl>
   }
@@ -32,7 +32,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- SUPPLEMENTARY CONTENT -->
   @if (holding().metadata.supplementaryContent) {
     <dl class="metadata">
-      <dt>{{ 'Supplementary content' | translate }}</dt>
+      <dt>{{ 'Supplementary content' | transloco }}</dt>
       <dt>
         {{ holding().metadata.supplementaryContent }}
       </dt>
@@ -42,7 +42,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
   <!-- INDEXES -->
   @if (holding().metadata.index) {
     <dl class="metadata">
-      <dt>{{ 'Indexes' | translate }}</dt>
+      <dt>{{ 'Indexes' | transloco }}</dt>
       <dd>
         {{ holding().metadata.index }}
       </dd>

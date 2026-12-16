@@ -3,18 +3,18 @@ SPDX-FileCopyrightText: Fondation RERO+
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 @if (libForm()) {
-  <h1>{{ 'Library' | translate }}</h1>
+  <h1>{{ 'Library' | transloco }}</h1>
   <form [formGroup]="libForm()!" (ngSubmit)="onSubmit()">
     <p-accordion [value]="['0']" [multiple]="true">
       <!-- DESCRIPTIVE METADATA TAB ===================================== -->
       <p-accordion-panel value="0">
         <p-accordion-header>
-          <div><i class="fa-solid fa-bars"></i>&nbsp;{{ 'Descriptive data' | translate }}</div>
+          <div><i class="fa-solid fa-bars"></i>&nbsp;{{ 'Descriptive data' | transloco }}</div>
         </p-accordion-header>
         <p-accordion-content>
           <div class="ui:grid ui:grid-cols-12 ui:gap-4 ui:items-center">
             <label for="code" class="ui:col-span-3"
-              ><span>{{ 'Code' | translate }}</span
+              ><span>{{ 'Code' | transloco }}</span
               >&nbsp;*</label
             >
             <div class="ui:col-span-9">
@@ -24,24 +24,24 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 formControlName="code"
                 class="ui:w-full"
                 [class.ng-invalid]="code.invalid"
-                placeholder="{{ 'Please insert a code' | translate }}"
+                placeholder="{{ 'Please insert a code' | transloco }}"
                 required />
               @if (code.invalid && (code.dirty || code.touched)) {
                 <div class="text-error">
                   @if (code.errors?.alreadyTaken) {
-                    <span>{{ 'Code is already taken.' | translate }}</span>
+                    <span>{{ 'Code is already taken.' | transloco }}</span>
                   }
                   @if (code.errors?.required) {
-                    <span>{{ 'Code is required.' | translate }}</span>
+                    <span>{{ 'Code is required.' | transloco }}</span>
                   }
                   @if (code.pending) {
-                    <span>{{ 'Validating…' | translate }}</span>
+                    <span>{{ 'Validating…' | transloco }}</span>
                   }
                 </div>
               }
             </div>
             <label for="name" class="ui:col-span-3"
-              ><span>{{ 'Name' | translate }}</span
+              ><span>{{ 'Name' | transloco }}</span
               >&nbsp;*</label
             >
             <div class="ui:col-span-9">
@@ -51,20 +51,20 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 formControlName="name"
                 class="ui:w-full"
                 [class.ng-invalid]="name.invalid"
-                [placeholder]="'Please insert a name' | translate"
+                [placeholder]="'Please insert a name' | transloco"
                 required />
               @if (name.invalid && (name.dirty || name.touched)) {
                 <div class="text-error">
                   @if (name.errors?.required) {
-                    <span>{{ 'Name is required.' | translate }}</span>
+                    <span>{{ 'Name is required.' | transloco }}</span>
                   }
                   @if (name.errors?.minlength) {
-                    <span>{{ 'Name must be at least 4 characters long.' | translate }}</span>
+                    <span>{{ 'Name must be at least 4 characters long.' | transloco }}</span>
                   }
                 </div>
               }
             </div>
-            <label for="address" class="ui:col-span-3">{{ 'Address' | translate }}</label>
+            <label for="address" class="ui:col-span-3">{{ 'Address' | transloco }}</label>
             <div class="ui:col-span-9">
               <p-inputgroup>
                 <p-inputgroup-addon>
@@ -79,13 +79,13 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 @if (address.invalid && (address.dirty || address.touched)) {
                   <div class="text-error">
                     @if (address.errors?.minlength) {
-                      <span>{{ 'Address must be at least 4 characters long.' | translate }}</span>
+                      <span>{{ 'Address must be at least 4 characters long.' | transloco }}</span>
                     }
                   </div>
                 }
               </p-inputgroup>
             </div>
-            <label for="email" class="ui:col-span-3">{{ 'Email' | translate }}</label>
+            <label for="email" class="ui:col-span-3">{{ 'Email' | transloco }}</label>
             <div class="ui:col-span-9">
               <p-inputgroup>
                 <p-inputgroup-addon>
@@ -100,14 +100,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 @if (email.invalid && (email.dirty || email.touched)) {
                   <div class="text-error">
                     @if (email.errors?.email) {
-                      <span>{{ 'Email format is not correct.' | translate }}</span>
+                      <span>{{ 'Email format is not correct.' | transloco }}</span>
                     }
                   </div>
                 }
               </p-inputgroup>
             </div>
             <label for="communication_language" class="ui:col-span-3"
-              ><span>{{ 'Communication language' | translate }}</span
+              ><span>{{ 'Communication language' | transloco }}</span
               >&nbsp;*</label
             >
             <div class="ui:col-span-9">
@@ -119,7 +119,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               @if (communicationLanguage.invalid && (communicationLanguage.dirty || communicationLanguage.touched)) {
                 <div class="text-error">
                   @if (communicationLanguage.errors?.required) {
-                    <span>{{ 'Communication language is required.' | translate }}</span>
+                    <span>{{ 'Communication language is required.' | transloco }}</span>
                   }
                 </div>
               }
@@ -133,7 +133,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <div class="ui:flex ui:w-full ui:items-center ui:justify-between ui:mr-2">
             <div>
               <i class="fa-regular fa-clock"></i>&nbsp;
-              <span>{{ 'Opening Hours' | translate }}</span>
+              <span>{{ 'Opening Hours' | transloco }}</span>
             </div>
             <div class="ui:flex ui:gap-1">
               @for (day of openingHours.controls; track $index) {
@@ -154,7 +154,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                   <div class="ui:col-span-2 ui:pt-3">
                     <div class="ui:flex ui:items-start ui:gap-1">
                       <p-toggleswitch formControlName="is_open" [id]="day.value.day" [(ngModel)]="day.value.is_open" />
-                      <label [for]="day.value.day">{{ day.value.day | translate | titlecase }}</label>
+                      <label [for]="day.value.day">{{ day.value.day | transloco | titlecase }}</label>
                     </div>
                   </div>
                   <div class="ui:col-span-10">
@@ -194,7 +194,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                                       (onClick)="addTime(i)"
                                       outlined
                                       icon="fa-regular fa-square-plus"
-                                      [label]="'period' | translate" />
+                                      [label]="'period' | transloco" />
                                   }
                                   @if (count > 1) {
                                     <p-button
@@ -211,10 +211,10 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                                   (time.controls.start_time.dirty || time.controls.start_time.touched)
                                 ) {
                                   @if (time.controls.start_time.errors?.required) {
-                                    <div>{{ 'Start time is required.' | translate }}</div>
+                                    <div>{{ 'Start time is required.' | transloco }}</div>
                                   }
                                   @if (time.controls.start_time.errors?.pattern) {
-                                    <div>{{ 'Start time format is not correct.' | translate }}</div>
+                                    <div>{{ 'Start time format is not correct.' | transloco }}</div>
                                   }
                                 }
                                 @if (
@@ -222,15 +222,15 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                                   (time.controls.end_time.dirty || time.controls.end_time.touched)
                                 ) {
                                   @if (time.controls.end_time.errors?.required) {
-                                    <div>{{ 'End time is required.' | translate }}</div>
+                                    <div>{{ 'End time is required.' | transloco }}</div>
                                   }
                                   @if (time.controls.end_time.errors?.pattern) {
-                                    <div>{{ 'End time format is not correct.' | translate }}</div>
+                                    <div>{{ 'End time format is not correct.' | transloco }}</div>
                                   }
                                 }
                                 @if (time.invalid && (time.dirty || time.touched)) {
                                   @if (time.errors && time.errors.lessThan) {
-                                    <div>{{ 'End time is less than start time.' | translate }}</div>
+                                    <div>{{ 'End time is less than start time.' | transloco }}</div>
                                   }
                                 }
                               </div>
@@ -242,7 +242,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                     @if (day.invalid && (day.dirty || day.touched)) {
                       <div class="text-error">
                         @if (day.errors && day.errors.rangeLessThan) {
-                          <div>{{ 'The two periods are overlapping.' | translate }}</div>
+                          <div>{{ 'The two periods are overlapping.' | transloco }}</div>
                         }
                       </div>
                     }
@@ -259,7 +259,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <div class="ui:flex ui:w-full ui:items-center ui:justify-between ui:mr-2">
             <div>
               <i class="fa-solid fa-triangle-exclamation"></i>&nbsp;
-              <span>{{ 'Exceptions (holidays, etc.)' | translate }}</span>
+              <span>{{ 'Exceptions (holidays, etc.)' | transloco }}</span>
             </div>
 
             <div class="ui:flex ui:gap-2 ui:items-center">
@@ -269,7 +269,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                 outlined
                 (onClick)="$event.stopPropagation(); addException()"
                 icon="fa-regular fa-square-plus"
-                [label]="'Add' | translate" />
+                [label]="'Add' | transloco" />
               <p-badge [value]="exceptionDates().length || '0'" />
             </div>
           </div>
@@ -283,7 +283,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <p-accordion-header>
           <div>
             <i class="fa-regular fa-envelope"></i>&nbsp;
-            <span>{{ 'Notification settings' | translate }}</span>
+            <span>{{ 'Notification settings' | transloco }}</span>
           </div>
         </p-accordion-header>
         <p-accordion-content>
@@ -296,7 +296,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                   }
                   <!-- eslint-disable-next-line @angular-eslint/template/label-has-associated-control -->
                   <label class="ui:font-bold">
-                    {{ $any(setting).controls.type.value | translate | ucfirst }}
+                    {{ $any(setting).controls.type.value | transloco | ucfirst }}
                   </label>
                 </div>
                 <div class="ui:col-span-9 ui:flex ui:gap-3">
@@ -316,7 +316,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                         formControlName="delay"
                         [inputId]="$any(setting).controls.type.value + '-delay'"
                         [min]="0"
-                        pTooltip="{{ 'Sending how many minutes after the item is available' | translate }}"
+                        pTooltip="{{ 'Sending how many minutes after the item is available' | transloco }}"
                         tooltipPosition="top" />
                     </p-inputGroup>
                   }
@@ -324,14 +324,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
               </div>
             }
             <p-divider align="left">
-              <small>{{ 'Legend' | translate }}</small>
+              <small>{{ 'Legend' | transloco }}</small>
             </p-divider>
             <div class="ui:grid ui:grid-cols-12 ui:gap-4">
               <i class="fa-solid fa-info text-info ui:col-span-1"></i>
               <small class="ui:col-span-11 ui:text-muted-color ui:italic">
                 {{
                   'The notifications for patrons without e-mail are sent to this
-              address.' | translate
+              address.' | transloco
                 }}
               </small>
             </div>
@@ -343,7 +343,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         <p-accordion-header>
           <div>
             <i class="fa-solid fa-cart-arrow-down ui:mr-2"></i>&nbsp;
-            <span>{{ 'Acquisition settings' | translate }}</span>
+            <span>{{ 'Acquisition settings' | transloco }}</span>
           </div>
         </p-accordion-header>
         <p-accordion-content>
@@ -351,11 +351,11 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             <p-tablist>
               <p-tab class="ui:flex ui:items-center ui:!gap-2" value="0">
                 <i class="fa-solid fa-book"></i>
-                <span>{{ 'Default acquisition settings' | translate }}</span>
+                <span>{{ 'Default acquisition settings' | transloco }}</span>
               </p-tab>
               <p-tab class="ui:flex ui:items-center ui:!gap-2" value="1">
                 <i class="fa-solid fa-newspaper"></i>
-                <span>{{ 'Serial acquisition settings' | translate }}</span>
+                <span>{{ 'Serial acquisition settings' | transloco }}</span>
               </p-tab>
             </p-tablist>
             <p-tabpanels>
@@ -365,7 +365,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                   [ngTemplateOutletContext]="{
                     formGroup: libForm()!.get('acquisition_settings')!.get('shipping_informations'),
                     icon: 'fa-solid fa-truck-fast',
-                    name: 'Shipping informations' | translate,
+                    name: 'Shipping informations' | transloco,
                     fieldPrefix: 'shipping',
                   }" />
                 <ng-container
@@ -373,7 +373,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                   [ngTemplateOutletContext]="{
                     formGroup: libForm()!.get('acquisition_settings')!.get('billing_informations'),
                     icon: 'fa-solid fa-money-bill-wave',
-                    name: 'Billing informations' | translate,
+                    name: 'Billing informations' | transloco,
                     fieldPrefix: 'billing',
                   }" />
               </p-tabpanel>
@@ -383,7 +383,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                   [ngTemplateOutletContext]="{
                     formGroup: libForm()!.get('serial_acquisition_settings')!.get('shipping_informations'),
                     icon: 'fa-solid fa-truck-fast',
-                    name: 'Shipping informations' | translate,
+                    name: 'Shipping informations' | transloco,
                     fieldPrefix: 'shipping',
                   }" />
                 <ng-container
@@ -391,7 +391,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
                   [ngTemplateOutletContext]="{
                     formGroup: libForm()!.get('serial_acquisition_settings')!.get('billing_informations'),
                     icon: 'fa-solid fa-money-bill-wave',
-                    name: 'Billing informations' | translate,
+                    name: 'Billing informations' | transloco,
                     fieldPrefix: 'billing',
                   }" />
               </p-tabpanel>
@@ -405,7 +405,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
           <div class="ui:flex ui:w-full ui:items-center ui:justify-between ui:mr-2">
             <div>
               <i class="fa-solid fa-wrench ui:mr-2"></i>&nbsp;
-              <span>{{ 'Rollover settings' | translate }}</span>
+              <span>{{ 'Rollover settings' | transloco }}</span>
             </div>
             <i
               class="fa-solid"
@@ -417,7 +417,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         </p-accordion-header>
         <p-accordion-content>
           <div formGroupName="rollover_settings" class="ui:grid ui:grid-cols-12 ui:gap-4 ui:items-center ui:mt-2">
-            <label for="account-transfer" class="ui:col-span-3">{{ 'Account transfer' | translate }}</label>
+            <label for="account-transfer" class="ui:col-span-3">{{ 'Account transfer' | transloco }}</label>
             <div class="ui:col-span-9">
               <p-select
                 appendTo="body"
@@ -438,14 +438,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         size="small"
         (onClick)="onCancel()"
         icon="fa-solid fa-xmark"
-        [label]="'Cancel' | translate" />
+        [label]="'Cancel' | transloco" />
       <p-button
         type="submit"
         size="small"
         severity="primary"
         [disabled]="libForm()!.invalid || isSaving"
         icon="fa-solid fa-floppy-disk"
-        [label]="'Save' | translate" />
+        [label]="'Save' | transloco" />
     </div>
   </form>
 }
@@ -465,21 +465,21 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
       <!-- body -->
       <div class="ui:grid ui:grid-cols-12 ui:gap-4">
-        <label [for]="fieldPrefix + '_name'" class="ui:col-span-3">{{ 'Contact name' | translate }}</label>
+        <label [for]="fieldPrefix + '_name'" class="ui:col-span-3">{{ 'Contact name' | transloco }}</label>
         <p-inputGroup class="ui:col-span-9">
           <p-inputGroupAddon>
             <i class="fa-solid fa-user"></i>
           </p-inputGroupAddon>
           <input pInputText formControlName="name" [id]="fieldPrefix + '_name'" class="ui:w-full" />
         </p-inputGroup>
-        <label [for]="fieldPrefix + '_email'" class="ui:col-span-3">{{ 'Contact email' | translate }}</label>
+        <label [for]="fieldPrefix + '_email'" class="ui:col-span-3">{{ 'Contact email' | transloco }}</label>
         <p-inputGroup class="ui:col-span-9">
           <p-inputGroupAddon>
             <i class="fa-solid fa-at"></i>
           </p-inputGroupAddon>
           <input pInputText formControlName="email" [id]="fieldPrefix + '_email'" class="ui:w-full" />
         </p-inputGroup>
-        <label [for]="fieldPrefix + '_phone'" class="ui:col-span-3">{{ 'Contact phone' | translate }}</label>
+        <label [for]="fieldPrefix + '_phone'" class="ui:col-span-3">{{ 'Contact phone' | transloco }}</label>
         <p-inputGroup class="ui:col-span-9">
           <p-inputGroupAddon>
             <i class="fa-solid fa-phone"></i>
@@ -488,14 +488,14 @@ SPDX-License-Identifier: AGPL-3.0-or-later
         </p-inputGroup>
       </div>
       <div class="ui:grid ui:grid-cols-12 ui:gap-4 ui:mt-4" formGroupName="address">
-        <label [for]="fieldPrefix + '_street'" class="ui:col-span-3">{{ 'Address' | translate }}</label>
+        <label [for]="fieldPrefix + '_street'" class="ui:col-span-3">{{ 'Address' | transloco }}</label>
         <div class="ui:col-span-9">
           <input
             pInputText
             class="ui:w-full"
             formControlName="street"
             [id]="fieldPrefix + '_street'"
-            placeholder="{{ 'Street' | translate }}" />
+            placeholder="{{ 'Street' | transloco }}" />
         </div>
         <div class="ui:col-span-3 ui:col-start-4">
           <input
@@ -503,7 +503,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             formControlName="zip_code"
             class="ui:w-full"
             [id]="fieldPrefix + '_zip-code'"
-            placeholder="{{ 'Zip code' | translate }}" />
+            placeholder="{{ 'Zip code' | transloco }}" />
         </div>
         <div class="ui:col-span-6">
           <input
@@ -511,7 +511,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             formControlName="city"
             class="ui:w-full"
             [id]="fieldPrefix + '_city'"
-            placeholder="{{ 'City' | translate }}" />
+            placeholder="{{ 'City' | transloco }}" />
         </div>
         <div class="ui:col-span-9 ui:col-start-4">
           <p-select
@@ -522,12 +522,12 @@ SPDX-License-Identifier: AGPL-3.0-or-later
             class="ui:w-full"
             [filter]="true"
             [showClear]="true"
-            [placeholder]="'Select a country' | translate"></p-select>
+            [placeholder]="'Select a country' | transloco"></p-select>
         </div>
       </div>
       <!-- extra field -->
       <div class="ui:grid ui:grid-cols-12 ui:gap-4 ui:mt-4">
-        <label [for]="fieldPrefix + '_extra'" class="ui:col-span-3">{{ 'Extra information' | translate }}</label>
+        <label [for]="fieldPrefix + '_extra'" class="ui:col-span-3">{{ 'Extra information' | transloco }}</label>
         <p-inputGroup class="ui:col-span-9">
           <p-inputGroupAddon>
             <i class="fa-regular fa-note-sticky"></i>
