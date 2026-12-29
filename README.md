@@ -33,9 +33,9 @@ This interface aims to be simple and clear. It's made with [Angular](https://ang
 
 ## Requirements
 
-- [Node.js 24](https://nodejs.org/)
+- [Node.js 26](https://nodejs.org/)
 - [Angular 22](https://angular.dev)
-- [pnpm 12](https://pnpm.io/) (the exact version is set in the `packageManager` field of `package.json`; [Corepack](https://nodejs.org/api/corepack.html) installs it)
+- [pnpm 12](https://pnpm.io/) (the exact version is set in the `packageManager` field of `package.json`; any pnpm switches to it)
 - [rero-ils](https://github.com/rero/rero-ils/blob/master/INSTALL.rst) installed and [running](https://github.com/rero/rero-ils/blob/master/INSTALL.rst#running)
 
 Optionally, for development purposes, you can install an IDE such as Visual Studio Code, WebStorm, etc.
@@ -45,11 +45,11 @@ Optionally, for development purposes, you can install an IDE such as Visual Stud
 After [having launched RERO-ILS server](https://github.com/rero/rero-ils/blob/master/INSTALL.rst#running):
 
 ```bash
-# Install Node.js 24 (nvm is recommended: https://github.com/nvm-sh/nvm)
-$ nvm install 24
+# Install Node.js 26 (nvm is recommended: https://github.com/nvm-sh/nvm)
+$ nvm install 26
 
-# Enable Corepack (ships with Node.js, manages the pnpm version pinned in package.json)
-$ corepack enable
+# Install pnpm (it switches to the version pinned in package.json)
+$ npm install --global pnpm
 
 # Get RERO-ILS-UI
 $ git clone https://github.com/rero/rero-ils-ui.git
