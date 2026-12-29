@@ -52,13 +52,14 @@ jobs:
           git fetch origin staging
           git merge --no-edit origin/staging # MERGE (never rebase) -> translations is never rewritten
 
+      # pnpm version from the `packageManager` field of package.json
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6
         with:
-          node-version: 24
-
-      - name: Enable Corepack
-        run: corepack enable
+          node-version: 26
 
       # No .ng-core-ref dance (unlike build): extraction only parses this
       # repository's own sources, so the published @rero/ng-core is enough.

@@ -32,13 +32,14 @@ jobs:
           fetch-depth: 0
           token: ${{ steps.app-token.outputs.token }}
 
+      # pnpm version from the `packageManager` field of package.json
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
       - name: Set up Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6
         with:
-          node-version: 24
-
-      - name: Enable Corepack
-        run: corepack enable
+          node-version: 26
 
       - name: Install dependencies
         run: pnpm ci
