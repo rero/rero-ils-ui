@@ -10,16 +10,16 @@ pnpm install
 ## Development servers
 
 Each app is served over HTTPS, with its API calls proxied to the rero-ils
-backend on `https://localhost:5000`. Build the shared library first
+backend on `https://localhost:5050`. Build the shared library first
 (`pnpm exec ng build shared --watch` in a separate terminal).
 
 | Command                                      | App                   | URL                      |
 | -------------------------------------------- | --------------------- | ------------------------ |
-| `pnpm run start-admin-proxy`                 | admin                 | `https://localhost:4200` |
-| `pnpm run start-public-holdings-items-proxy` | public-holdings-items | `https://localhost:4201` |
-| `pnpm run start-public-search-proxy`         | public-search         | `https://localhost:4202` |
-| `pnpm run start-search-bar-proxy`            | search-bar            | `https://localhost:4203` |
-| `pnpm run start-public-patron-profile-proxy` | public-patron-profile | `https://localhost:4204` |
+| `pnpm run start-admin-proxy`                 | admin                 | `https://localhost:4250` |
+| `pnpm run start-public-holdings-items-proxy` | public-holdings-items | `https://localhost:4251` |
+| `pnpm run start-public-search-proxy`         | public-search         | `https://localhost:4252` |
+| `pnpm run start-search-bar-proxy`            | search-bar            | `https://localhost:4253` |
+| `pnpm run start-public-patron-profile-proxy` | public-patron-profile | `https://localhost:4254` |
 
 ## Build
 

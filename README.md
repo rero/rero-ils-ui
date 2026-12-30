@@ -62,13 +62,13 @@ $ pnpm ci
 # Keep this running in a separate terminal so changes rebuild automatically
 $ pnpm exec ng build shared --watch
 
-# Launch a local server using a proxy for https://localhost:5000 (rero-ils server)
+# Launch a local server using a proxy for https://localhost:5050 (rero-ils server)
 $ pnpm run start-admin-proxy
 ```
 
 ## Development server
 
-Run the `rero-ils` dev server on `https://localhost:5000` and run one of the `pnpm run start-*-proxy` scripts for a dev server: admin on `https://localhost:4200/`, the other apps on the ports 4201 to 4204 (see `.ai/dev-commands.md`). The app will automatically reload if you change any of the source files.
+Run the `rero-ils` dev server on `https://localhost:5050` and run one of the `pnpm run start-*-proxy` scripts for a dev server: admin on `https://localhost:4250/`, the other apps on the ports 4251 to 4254 (see `.ai/dev-commands.md`). The app will automatically reload if you change any of the source files.
 
 ## Production mode
 
