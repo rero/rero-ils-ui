@@ -91,6 +91,7 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
+            "port": 4250,
             "buildTarget": "admin:build"
           },
           "configurations": {
@@ -216,7 +217,7 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "port": 4201,
+            "port": 4251,
             "buildTarget": "public-holdings-items:build"
           },
           "configurations": {
@@ -329,7 +330,7 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "port": 4202,
+            "port": 4252,
             "buildTarget": "public-search:build"
           },
           "configurations": {
@@ -447,7 +448,7 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "port": 4203,
+            "port": 4253,
             "buildTarget": "search-bar:build"
           },
           "configurations": {
@@ -601,7 +602,7 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "port": 4204,
+            "port": 4254,
             "buildTarget": "public-patron-profile:build"
           },
           "configurations": {

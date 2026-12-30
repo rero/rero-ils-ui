@@ -1,95 +1,95 @@
 {
   "/patrons/**": {
-    "target": "https://localhost:5000",
+    "target": "https://localhost:5050",
     "secure": false,
     "logLevel": "debug",
     "changeOrigin": true,
     "pathRewrite": {
-      "^/patrons": "https://localhost:5000/patrons"
+      "^/patrons": "https://localhost:5050/patrons"
     },
     "headers": {
       "Connection": "keep-alive"
     }
   },
   "/records/preview/**": {
-    "target": "https://localhost:5000",
+    "target": "https://localhost:5050",
     "secure": false,
     "logLevel": "debug",
     "changeOrigin": true,
     "pathRewrite": {
-      "^/records": "https://localhost:5000/records"
+      "^/records": "https://localhost:5050/records"
     },
     "headers": {
       "Connection": "keep-alive"
     }
   },
   "/schemas": {
-    "target": "https://localhost:5000",
+    "target": "https://localhost:5050",
     "secure": false,
     "logLevel": "debug",
     "changeOrigin": true,
     "pathRewrite": {
-      "^/schemas": "https://localhost:5000/schemas"
+      "^/schemas": "https://localhost:5050/schemas"
     },
     "headers": {
       "Connection": "keep-alive"
     }
   },
   "/api/**": {
-    "target": "https://localhost:5000",
+    "target": "https://localhost:5050",
     "secure": false,
     "logLevel": "debug",
     "changeOrigin": true,
     "pathRewrite": {
-      "^/api": "https://localhost:5000/api"
+      "^/api": "https://localhost:5050/api"
     },
     "headers": {
       "Connection": "keep-alive"
     }
   },
   "/notifications/**": {
-    "target": "https://localhost:5000",
+    "target": "https://localhost:5050",
     "secure": false,
     "logLevel": "debug",
     "changeOrigin": true,
     "pathRewrite": {
-      "^/notifications": "https://localhost:5000/notifications"
+      "^/notifications": "https://localhost:5050/notifications"
     },
     "headers": {
       "Connection": "keep-alive"
     }
   },
   "/static/**": {
-    "target": "https://localhost:5000",
+    "target": "https://localhost:5050",
     "secure": false,
     "logLevel": "debug",
     "changeOrigin": true,
     "pathRewrite": {
-      "^/static": "https://localhost:5000/static"
+      "^/static": "https://localhost:5050/static"
     },
     "headers": {
       "Connection": "keep-alive"
     }
   },
   "/lang/**": {
-    "target": "https://localhost:5000",
+    "target": "https://localhost:5050",
     "secure": false,
     "logLevel": "debug",
     "changeOrigin": true,
     "pathRewrite": {
-      "^/api": "https://localhost:5000/lang"
+      "^/api": "https://localhost:5050/lang"
     },
     "headers": {
       "Connection": "keep-alive"
     }
   },
   "/language": {
-    "target": "https://localhost:5000",
+    "target": "https://localhost:5050",
     "secure": false,
     "logLevel": "debug",
     "changeOrigin": true,
     "pathRewrite": {
-      "^/api": "https://localhost:5000/language"
+      "^/api": "https://localhost:5050/language"
     },
     "headers": {
       "Connection": "keep-alive"
