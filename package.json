@@ -130,7 +130,7 @@
     "bootstrap": "^5.3.9",
     "conventional-changelog-conventionalcommits": "^9.3.1",
     "eslint": "^10.15.0",
-    "glob": "^14.0.6",
+    "glob": "^15.0.14",
     "jsdom": "^31.0.1",
     "katex": "^0.19.1",
     "ng-packagr": "^22.3.0",
