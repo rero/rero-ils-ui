@@ -3,7 +3,6 @@
 
 const fs = require('fs');
 const path = require('path');
-const glob = require('glob');
 
 var argv = require('yargs/yargs')(process.argv.slice(2))
   .usage('Usage: $0 <command> [options]')

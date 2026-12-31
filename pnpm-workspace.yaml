@@ -5,3 +5,8 @@ allowBuilds:
   msgpackr-extract: true
 minimumReleaseAgeExclude:
   - '@rero/ng-core'
+
+overrides:
+  # glob 13 has no fix for its vulnerabilities, and keeps minimatch on version 10.
+  # To remove once ngx-translate-extract accepts glob 15.
+  '@vendure/ngx-translate-extract>glob': ^15.0.14
